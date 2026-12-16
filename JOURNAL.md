@@ -197,6 +197,15 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Estimation du nombre de visiteurs
+
+- Événement GoatCounter `visiteur` envoyé une fois à l'ouverture du site
+  (dans le `onload` du chargeur). GoatCounter le compte une fois par
+  personne sur environ 8 h : on obtient une estimation des visiteurs par
+  jour (une personne revenue le lendemain compte deux fois). Mentions
+  légales complétées d'une phrase.
+- Tableau de bord : carte « Visiteurs (estimation) », à partir du 16 déc.
+
 ## 16 décembre 2026 – Export GoatCounter : jour en cours inclus
 
 - L'API exclut le jour de fin : l'export s'arrêtait à hier et renvoyait 0

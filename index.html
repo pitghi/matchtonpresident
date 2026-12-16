@@ -1128,7 +1128,7 @@ const TAGM={hollande:"pas candidat déclaré"};
 const GC="matchtonpresident";
 let gcOn=false;
 function stat(path,title,ev){if(gcOn&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:!!ev})}
-if(GC){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.onload=()=>{gcOn=true;stat(location.pathname+(location.hash||"#accueil"),document.title)};document.head.appendChild(g)}
+if(GC){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.onload=()=>{gcOn=true;stat("visiteur","Visiteur (une fois par ouverture du site)",1);stat(location.pathname+(location.hash||"#accueil"),document.title)};document.head.appendChild(g)}
 const M={phase:"start",N:0,qs:[],i:0,A:[]};
 
 function mStart(n){stat("match-"+n,"Match lancé ("+n+" questions)",1);M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
