@@ -625,8 +625,8 @@ const PROG={
      imm:["Sortie de Schengen, 10 000 agents aux frontières, regroupement familial très limité, asile traité à la frontière, fin de l’AME","10 000 policiers et gendarmes de plus en 5 ans, présomption de légitime défense, perpétuité réelle, majorité pénale à 16 ans"],
      eur:["Sortie de l’Union européenne et du commandement intégré de l’OTAN","Référendum d’initiative citoyenne, retour au septennat, 500 députés au lieu de 577"],
      soc:["Uniforme et vouvoiement à l’école, +15 % de salaire net pour les enseignants en 4 ans","Un hôpital avec urgences à moins de 45 minutes de chaque Français, fin des fermetures de maternités"]},
-  note:"554 mesures selon la page consultée, qui ne donne pas de date de mise à jour.",
-  src:[["Votons 2027","https://votons-2027.fr/candidats/dupont-aignan/programme"]]},
+  note:"Votons 2027 annonce 554 mesures. Sur le site du parti, 20 thèmes sont marqués « Projet 2027 » (483 mesures) ; les autres pages sont en cours de mise à jour.",
+  src:[["Debout la France","https://www.debout-la-france.fr/notre-projet/"],["Votons 2027","https://votons-2027.fr/candidats/dupont-aignan/programme"]]},
  glucksmann:{p:"PS – Place publique",st:"Présente son projet pour la présidentielle",
   t:{eco:["200 Md€ d’investissement écologique dès les premiers jours, financés notamment par une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 M€ (une seule année)","Taxe sur le 1 % des plus gros héritages pour financer une hausse du salaire net","Baisse de la CSG sur les bas salaires, leasing social d’un million de voitures électriques à 100 €/mois, chèque énergie exceptionnel"],
      ret:["Réforme « juste » sans retour à 60 ans : départ plus tôt pour carrières hachées et métiers pénibles, plus tard pour ceux qui vivent plus longtemps en bonne santé (peu de détails)"],
@@ -749,7 +749,7 @@ const REAL={
  zemmour:{c:["280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]}
 };
 // Badge « Programme publié » : le candidat ou son parti a publié un programme complet (document de mesures couvrant l’ensemble des thèmes), d’après les sources de la fiche au 12 décembre 2026. Pas de badge = programme partiel, orientations générales ou rien trouvé.
-const PUB={dupont:"554 mesures",melenchon:"L’Avenir en commun, 1 069 mesures",philippe:"livret de 142 mesures",villepin:"258 propositions"};
+const PUB={dupont:"projet 2027, 483 mesures",melenchon:"L’Avenir en commun, 1 069 mesures",philippe:"livret de 142 mesures",villepin:"258 propositions"};
 const RLV={"Exigeant":"r1","Très incertain":"r2","Peu crédible en l’état":"r3"};
 // Mon analyse de la faisabilité de la promesse phare. n = niveau, m = promesse analysée, w = raisons. Même grille pour tous.
 const REF=["Public Sénat, 2025 : Cour des comptes sur le budget 2026","https://www.publicsenat.fr/actualites/economie/budget-2026-la-cour-des-comptes-estime-que-lobjectif-de-reduction-du-deficit-est-loin-detre-garanti"];
@@ -840,8 +840,8 @@ function render3(){
 
 // ---------- Programme complet (fenêtre plein écran) ----------
 // FULL : programmes complets reformulés, chargés à la demande (prog/<id>.json).
-const FULL={melenchon:"prog/melenchon.json",philippe:"prog/philippe.json",villepin:"prog/villepin.json"};
-const FULLN={melenchon:"Voir tout le programme (1 069 mesures)",philippe:"Voir les 110 propositions phares",villepin:"Voir tout le programme (258 mesures)"};
+const FULL={dupont:"prog/dupont.json",melenchon:"prog/melenchon.json",philippe:"prog/philippe.json",villepin:"prog/villepin.json"};
+const FULLN={dupont:"Voir les 483 mesures du projet 2027",melenchon:"Voir tout le programme (1 069 mesures)",philippe:"Voir les 110 propositions phares",villepin:"Voir tout le programme (258 mesures)"};
 const PTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["san","Santé"],["ecole","École et recherche"],["eng","Écologie et énergie"],["log","Logement"],["terr","Territoires et transports"],["imm","Immigration"],["sec","Sécurité et justice"],["ins","Institutions"],["eur","Europe et international"],["soc","Société et égalités"],["cult","Culture et sport"],["fut","Numérique, espace et mer"]];
 const PCACHE={};
 function pmDlg(){let d=document.getElementById("pm");if(!d){d=el("dialog",{id:"pm","aria-labelledby":"pmt"});document.body.appendChild(d);d.addEventListener("close",()=>document.documentElement.classList.remove("pmopen"))}return d}

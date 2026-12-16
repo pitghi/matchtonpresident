@@ -147,6 +147,23 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   (certaines pages datent de 2022, d'autres de décembre 2026). Le chiffre de
   554 mesures vient de Votons 2027, pas du parti.
 
+## 16 décembre 2026 – Projet 2027 de Dupont-Aignan
+
+- `prog/dupont.json` : 483 mesures, reformulées, issues des 20 pages de
+  debout-la-france.fr qui portent le badge « Projet 2027 » (choix de
+  l'utilisateur : le parti dit que les autres pages sont en cours de mise à
+  jour). « Produire en France » est exclue car elle reprend les 10 premières
+  mesures de l'économie. Dans l'économie, les deux exonérations listées à part
+  sont rattachées à la mesure « Exonérer de charges patronales » (30 mesures,
+  comme sur la page).
+- Une section par sous-titre de page, la page comme partie, un lien vers la
+  page officielle. Numérotation propre à chaque page. L'éducation compte 58
+  mesures (la page annonce 60 mais sa numérotation saute des numéros).
+- Contrôle des chiffres : les seuls écarts restants sont des nombres écrits en
+  toutes lettres.
+- Badge de la liste : « projet 2027, 483 mesures ». Note de la fiche mise à jour
+  (554 selon Votons 2027) et source officielle ajoutée.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
