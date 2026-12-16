@@ -136,9 +136,13 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   « Territoires et transports » (`terr`) dans `PTH`.
 - Reformulation par Claude, contrôle des nombres (les 6 écarts restants sont
   des nombres écrits en lettres ou des détails de contexte).
-- Philippe : le site de campagne publie 122 « propositions phares » réparties
-  en 18 thèmes. Le livret de 142 mesures n'est envoyé qu'en échange de ses
-  coordonnées (formulaire), donc il n'a pas été récupéré.
+- Philippe : bouton « Voir les 110 propositions phares » (`prog/philippe.json`).
+  Ce sont les propositions phares des 18 pages thématiques d'edouardphilippe.fr,
+  reformulées. Le livret de 142 mesures n'est envoyé qu'en échange de ses
+  coordonnées (formulaire), donc il n'a pas été récupéré. Le libellé du bouton
+  est maintenant dans `FULLN` (texte complet).
+- Fiche Philippe à revoir : elle dit que la santé n'est « pas détaillée », or
+  la page santé du site a été mise à jour le 30 novembre.
 - Dupont-Aignan : debout-la-france.fr est en cours d'actualisation pour 2027
   (certaines pages datent de 2022, d'autres de décembre 2026). Le chiffre de
   554 mesures vient de Votons 2027, pas du parti.

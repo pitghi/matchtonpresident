@@ -800,7 +800,7 @@ function render3(){
     d.appendChild(s);
     const b=el("div",{class:"pb"});
     b.appendChild(el("p",{class:"st"},P.st));
-    if(FULL[id]){const fb=el("button",{class:"pfull",type:"button"},"Voir tout le programme ("+FULLN[id]+" mesures) →");fb.onclick=()=>openProg(id);b.appendChild(fb)}
+    if(FULL[id]){const fb=el("button",{class:"pfull",type:"button"},FULLN[id]+" →");fb.onclick=()=>openProg(id);b.appendChild(fb)}
     themes.forEach(t=>{
       const items=P.t[t[0]];
       b.appendChild(el("div",{class:"th"},t[2]));
@@ -840,8 +840,8 @@ function render3(){
 
 // ---------- Programme complet (fenêtre plein écran) ----------
 // FULL : programmes complets reformulés, chargés à la demande (prog/<id>.json).
-const FULL={melenchon:"prog/melenchon.json",villepin:"prog/villepin.json"};
-const FULLN={melenchon:"1 069",villepin:"258"};
+const FULL={melenchon:"prog/melenchon.json",philippe:"prog/philippe.json",villepin:"prog/villepin.json"};
+const FULLN={melenchon:"Voir tout le programme (1 069 mesures)",philippe:"Voir les 110 propositions phares",villepin:"Voir tout le programme (258 mesures)"};
 const PTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["san","Santé"],["ecole","École et recherche"],["eng","Écologie et énergie"],["log","Logement"],["terr","Territoires et transports"],["imm","Immigration"],["sec","Sécurité et justice"],["ins","Institutions"],["eur","Europe et international"],["soc","Société et égalités"],["cult","Culture et sport"],["fut","Numérique, espace et mer"]];
 const PCACHE={};
 function pmDlg(){let d=document.getElementById("pm");if(!d){d=el("dialog",{id:"pm","aria-labelledby":"pmt"});document.body.appendChild(d);d.addEventListener("close",()=>document.documentElement.classList.remove("pmopen"))}return d}
@@ -890,7 +890,7 @@ async function openProg(id){
         if(m.s){const u=el("ul");m.s.forEach(y=>{u.appendChild(el("li",null,y));shown++});li.appendChild(u)}
         (m.k?c:ol).appendChild(li)});
       if(ol.childNodes.length)c.appendChild(ol);body.appendChild(c)});
-    const F=x=>x.toLocaleString("fr-FR");n.textContent=shown?(shown===tot?F(tot)+" mesures":F(shown)+" mesures sur "+F(tot)):"Aucune mesure ne correspond.";
+    const F=x=>x.toLocaleString("fr-FR");n.textContent=shown?(shown===tot?F(tot)+" mesures":F(shown)+(shown>1?" mesures":" mesure")+" sur "+F(tot)):"Aucune mesure ne correspond.";
   }
   let tm;sr.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(draw,150)});
   draw();
