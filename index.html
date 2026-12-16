@@ -1,0 +1,1109 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivi des sondages 2027</title>
+<meta name="claude:search" content="Tableau de bord neutre des sondages de la présidentielle française de 2027. Compare tous les candidats testés, avec l’historique des intentions de vote au premier tour, les duels de second tour, un filtre par candidat et un tableau détaillé par sondage.">
+<style>
+:root{
+  --bg:#f6f5f1;--card:#fff;--fg:#1c1b19;--muted:#6a675f;--line:#e2dfd6;--chipbg:#eef0f4;--cl:40%;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15161a;--card:#1e2026;--fg:#ecebe6;--muted:#9a978e;--line:#33353d;--chipbg:#2a2d36;--cl:64%;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15161a;--card:#1e2026;--fg:#ecebe6;--muted:#9a978e;--line:#33353d;--chipbg:#2a2d36;--cl:64%;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+h2{font-size:1rem;margin:0 0 2px}
+.hint{color:var(--muted);font-size:.82rem;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.35}
+.chip[aria-pressed="true"]{background:var(--chipbg);border-color:var(--fg)}
+.chip[aria-pressed="true"] i{opacity:1}
+.tools{display:flex;gap:12px;margin:10px 0 0;font-size:.82rem}
+.link{background:none;border:0;color:var(--fg);text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.ro{font-size:.82rem;min-height:2.6em;margin-top:6px;color:var(--muted)}
+.ro b{color:var(--fg)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:.74rem}
+td.n,th.n{text-align:right}
+.nc{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.84rem}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.duel{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.duel small{color:var(--muted);display:block}
+.note{font-size:.8rem;color:var(--muted)}
+.note p{margin:0 0 6px}
+.tab{padding:10px 2px;font-size:.9rem;white-space:nowrap}
+.tabs.sub{grid-template-columns:1fr 1fr;margin:-4px 0 14px}
+.tabs.sub .tab{padding:7px 2px;font-size:.84rem;font-weight:500;border-radius:999px}
+.mbtn{display:block;width:100%;text-align:left;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 14px;font:inherit;margin:0 0 8px;cursor:pointer}
+.mbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mbtn .mhint{display:block;color:var(--muted);font-size:.8rem}
+.mskip{text-align:center;color:var(--muted);border-style:dashed}
+.mstar{font-size:.88rem;min-height:40px}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.qq{font-size:1.15rem;font-weight:600;line-height:1.35;margin:4px 0 10px}
+.expl{background:var(--chipbg);border-radius:10px;padding:10px 12px;font-size:.84rem;margin:0 0 12px;line-height:1.45}
+.pc{margin:8px 0 0}
+.qai{margin:8px 0 0;font-size:.76rem;color:var(--muted);font-style:italic}
+.qsrc{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.qsl a{display:block;margin-top:4px;word-break:break-word}
+.qsn{color:var(--muted);font-size:.78rem}
+.pc .pl{color:#2e7d32}
+.pc .mo{color:#c62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pc .pl{color:#7fd48a}:root:not([data-theme="light"]) .pc .mo{color:#ff8a80}}
+:root[data-theme="dark"] .pc .pl{color:#7fd48a}
+:root[data-theme="dark"] .pc .mo{color:#ff8a80}
+.real{margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.vd{background:var(--chipbg);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.vh{margin:4px 0 6px;font-size:.88rem;font-weight:600}
+.vp{font-weight:700;margin-right:4px}
+.rl{font-size:.82rem;font-weight:600;margin:8px 0 2px}
+.pie{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:6px 0 4px}
+.pie svg{width:190px;height:190px;color:var(--fg);flex:0 0 190px}
+.lg{list-style:none;margin:0;padding:0;flex:1 1 170px;min-width:160px}
+.lg li{display:flex;align-items:center;gap:6px;font-size:.88rem;padding:2px 0}
+.lg .ln{flex:1}
+.fbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:2px 0 8px;background:var(--chipbg)}
+.fbar span{display:block;height:100%}
+.trow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
+.trow .tn{font-weight:600}
+.trow .tw{grid-column:1;color:var(--fg)}
+.trow .tp{grid-column:2;grid-row:1/3;align-self:center;color:var(--muted);font-size:.8rem;text-align:right}
+.al{list-style:none;margin:0;padding:0}
+.al li{padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}
+.al .aq{font-weight:600;margin-bottom:2px}
+.al .ar{color:var(--muted)}
+.al .aw{margin-top:2px}
+.hero{text-align:center;padding:18px 14px}
+.hname{font-size:1.7rem;font-weight:700;margin:6px 0 2px}
+.hname .dot{width:14px;height:14px}
+.hpct{margin:0 0 6px;color:var(--muted)}
+details.p{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card)}
+details.p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:44px}
+details.p>summary::-webkit-details-marker{display:none}
+.pn{font-weight:600}
+.pp{color:var(--muted);font-size:.8rem}
+.pill{font-size:.72rem;border:1px solid var(--line);background:var(--chipbg);border-radius:999px;padding:1px 8px}
+.pb{padding:0 12px 12px}
+.st{font-size:.82rem;color:var(--muted);margin:0 0 2px}
+.th{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px}
+.pb ul{margin:0;padding-left:18px;font-size:.86rem}
+.pb li{margin:2px 0}
+.src{font-size:.76rem;color:var(--muted);margin:10px 0 0}
+.src a{color:inherit}
+.upd{font-size:.84rem;margin:0 0 4px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Suivi des sondages – présidentielle 2027</h1>
+  <p class="sub">Tous les candidats testés · mis à jour le 13 décembre 2026 · 1er tour prévu le 18 avril 2027</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-selected="true">Sondages</button>
+    <button class="tab" role="tab" id="t3" aria-selected="false">Programmes</button>
+    <button class="tab" role="tab" id="t4" aria-selected="false">Match ❤️‍🔥</button>
+  </div>
+  <div class="tabs sub" role="tablist" id="subtabs">
+    <button class="tab" role="tab" id="s1" aria-selected="true">1er tour</button>
+    <button class="tab" role="tab" id="s2" aria-selected="false">2d tour</button>
+  </div>
+
+  <div id="v1">
+    <section>
+      <h2>Candidats</h2>
+      <p class="hint">Touche un nom pour l’afficher ou le masquer. Au départ : les 5 premiers du dernier sondage.</p>
+      <div class="chips" id="chips1"></div>
+      <div class="tools"><button class="link" id="top1">5 premiers</button><button class="link" id="all1">Tous</button><button class="link" id="none1">Aucun</button></div>
+    </section>
+    <section>
+      <h2>Évolution au 1er tour</h2>
+      <p class="hint">Ifop, hypothèse principale de chaque vague. Touche le graphique pour lire les valeurs d’une date.</p>
+      <svg id="c1" role="img" aria-label="Évolution des intentions de vote au premier tour"></svg>
+      <div class="ro" id="ro1"></div>
+    </section>
+    <section>
+      <h2>Historique par vague</h2>
+      <p class="hint">« — » : candidat non testé dans cette vague.</p>
+      <div class="wrap"><table id="tb1"></table></div>
+    </section>
+    <section>
+      <h2>Moyenne des sondages</h2>
+      <p class="hint">Moyenne publiée par franceinfo (44 enquêtes de 8 instituts depuis août), consultée le 12 décembre.</p>
+      <div id="avg"></div>
+    </section>
+  </div>
+
+  <div id="v2" class="hide">
+    <section>
+      <h2>Candidat observé</h2>
+      <p class="hint">Choisis un candidat : tu vois son score dans chaque duel de second tour testé.</p>
+      <div class="chips" id="chips2"></div>
+    </section>
+    <section>
+      <h2>Évolution dans les duels</h2>
+      <p class="hint">Part du candidat observé face à chaque adversaire. Le trait pointillé marque 50 %. Touche un adversaire pour le masquer.</p>
+      <div class="chips" id="opp"></div>
+      <svg id="c2" role="img" aria-label="Évolution des duels de second tour" style="margin-top:10px"></svg>
+      <div class="ro" id="ro2"></div>
+    </section>
+    <section>
+      <h2>Dernière mesure de chaque duel</h2>
+      <div id="last"></div>
+    </section>
+    <section>
+      <h2>Tous les sondages du candidat</h2>
+      <div class="wrap" style="max-height:360px;overflow-y:auto"><table id="tb2"></table></div>
+    </section>
+  </div>
+
+  <div id="v3" class="hide">
+    <section>
+      <h2>Programmes des candidats</h2>
+      <p class="upd"><b>Programmes mis à jour le 12 décembre 2026.</b></p>
+      <p class="hint">Résumés succincts, par ordre alphabétique, à partir de la presse et de sites de synthèse. Ils sont à rafraîchir à ta demande, car les programmes évoluent. Chaque fiche contient un encart « Réalisme du programme » : ce que le candidat chiffre lui-même, ce qu’en disent des tiers (économistes, organismes) et les obstacles juridiques signalés. Ce ne sont pas des notes : si aucune analyse n’existe, c’est écrit. Les analyses indépendantes sont encore rares ; l’Institut Montaigne annonce son chiffrage pour le premier trimestre 2027.</p>
+      <details class="p" style="margin:0 0 8px"><summary><b>Comment je juge la faisabilité</b></summary><div class="pb"><p class="st">Je compare l’effort annoncé au repère de 2026 : 0,4 point de PIB de réduction du déficit (environ 11 Md€ d’économies au budget), que la Cour des comptes juge déjà « loin d’être garanti ». Un point de PIB représente environ 30 Md€. Revenir à 3 % de déficit exigerait environ 80 Md€ d’ajustement, selon la Cour des comptes.</p><p class="st">Niveaux, identiques pour tous : <b>Exigeant</b> (jusqu’à environ 2 fois l’effort de 2026, ou mesure ciblée dont les effets sont débattus) ; <b>Très incertain</b> (de 2 à 4 fois cet effort, ou financement en grande partie non chiffré) ; <b>Peu crédible en l’état</b> (plus de 4 fois cet effort, ou écart important établi par des analyses indépendantes). Sans chiffrage trouvé, je ne juge pas.</p><p class="st">Je juge si la promesse peut être tenue, pas si elle est souhaitable. L’écart de traitement entre candidats vient surtout du nombre d’analyses disponibles : peu d’analyses ne veut pas dire moins de critiques possibles.</p></div></details>
+      <div class="th" style="margin-top:4px">Thème</div>
+      <div class="chips" id="thm"></div>
+      <div class="th">Candidats</div>
+      <div class="chips" id="chips3"></div>
+      <div class="tools"><button class="link" id="all3">Tous</button><button class="link" id="none3">Aucun</button></div>
+    </section>
+    <div id="plist"></div>
+  </div>
+
+  <div id="v4" class="hide"><div id="mroot"></div></div>
+
+  <section class="note">
+    <p>Un sondage mesure un rapport de force à un moment donné ; ce n’est pas une prévision.</p>
+    <p>1er tour : l’évolution suit un seul institut (Ifop) pour rester comparable, mais les candidats testés changent d’une vague à l’autre. La liste officielle des candidats ne sera connue qu’après la clôture des parrainages, le 12 mars 2027.</p>
+    <p>2d tour : mesures publiées par Ifop, Harris Interactive, Odoxa, OpinionWay, Elabe, YouGov et Cluster17, à la date de fin de terrain.</p>
+    <p>Programmes : ce sont des résumés non exhaustifs. Une rubrique vide signifie « non trouvé dans mes sources », pas « le candidat n’a rien proposé ». Pour les statuts de candidature, la situation peut changer vite.</p>
+    <p>Réalisme : les chiffrages viennent des candidats (relayés par l’iFRAP, un cercle de réflexion libéral) ; les analyses viennent de think tanks de différentes sensibilités, d’économistes et d’organismes publics, tels que cités par la presse. L’absence d’analyse sur un candidat ne dit rien sur son programme.</p>
+    <p>Match ton président : jeu fondé sur mon résumé des programmes (positions parfois incomplètes ou déduites), sans valeur de consigne de vote.</p>
+    <p>Sources : sondax.fr (d’après la liste Wikipédia des sondages, CC BY-SA), franceinfo pour la moyenne ; sources de chaque programme listées sous chaque candidat.</p>
+  </section>
+</main>
+
+<script>
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const T=d=>Date.parse(d+"T12:00:00Z");
+const ISO=t=>new Date(t).toISOString().slice(0,10);
+const F=d=>{const j=+d.slice(8);return (j===1?"1er":j)+" "+MOIS[+d.slice(5,7)-1]};
+const N=v=>String(v).replace(".",",");
+
+// Candidats, par ordre alphabétique (les couleurs sont attribuées dans cet ordre, sans signification)
+const NAMES={arthaud:"Arthaud",attal:"Attal",dupont:"Dupont-Aignan",glucksmann:"Glucksmann",hollande:"Hollande",lepen:"Le Pen",lisnard:"Lisnard",melenchon:"Mélenchon",philippe:"Philippe",polony:"Polony",retailleau:"Retailleau",riner:"Riner",roussel:"Roussel",ruffin:"Ruffin",tondelier:"Tondelier",villepin:"de Villepin",zemmour:"Zemmour"};
+const IDS=Object.keys(NAMES);
+const COL=id=>"hsl("+Math.round((IDS.indexOf(id)*137.5)%360)+" 62% var(--cl))";
+
+// 1er tour : Ifop, hypothèse principale de chaque vague
+const R1=[
+ {d:"2026-10-19",s:{lepen:34,melenchon:15,glucksmann:12,philippe:12,lisnard:5.5,retailleau:5.5,attal:4,zemmour:3,tondelier:2.5,roussel:2,dupont:1.5,ruffin:1.5,villepin:1.5,arthaud:0}},
+ {d:"2026-11-04",s:{lepen:37,philippe:19,melenchon:18,glucksmann:13,zemmour:5,roussel:3,tondelier:3,dupont:1.5,arthaud:0.5}},
+ {d:"2026-11-16",s:{lepen:32,melenchon:17,philippe:10,glucksmann:8,lisnard:8,attal:4.5,retailleau:4,riner:4,zemmour:3,ruffin:2,tondelier:2,roussel:1.5,villepin:1.5,dupont:1.5,polony:1,arthaud:0}},
+ {d:"2026-11-30",s:{lepen:34,melenchon:17,lisnard:15,glucksmann:8,philippe:8,attal:3,retailleau:3,tondelier:2,villepin:2,zemmour:2,roussel:1.5,dupont:1.5,riner:1.5,polony:1,arthaud:0.5}},
+ {d:"2026-12-09",s:{lepen:31,melenchon:18,lisnard:17,glucksmann:10,philippe:7,attal:3,zemmour:3,roussel:2,retailleau:2,tondelier:1.5,villepin:1.5,dupont:1.5,riner:1.5,polony:1,arthaud:0}}
+];
+const AVG={lepen:32.2,melenchon:18.4,lisnard:16.3,glucksmann:11.4,philippe:9.3,retailleau:5.2,attal:5,zemmour:3.5,villepin:2.9,tondelier:2.2,riner:2.1,dupont:1.9,roussel:1.9,polony:0.9,arthaud:0.7};
+
+// 2d tour : score du premier nommé (a) ; celui de b = 100 - score
+const D2=[
+ {a:"lepen",b:"melenchon",p:[["12-11","Elabe",67.5],["12-09","Ifop",67],["12-03","Harris",69],["12-03","Odoxa",64],["11-30","Ifop",68],["11-26","OpinionWay",69],["11-19","Harris",65],["11-17","YouGov",63],["11-13","Elabe",68.5],["11-12","OpinionWay",68],["11-05","Harris",68],["10-22","OpinionWay",69],["10-21","Harris",70],["10-19","Ifop",68],["10-16","Elabe",69],["10-15","YouGov",68],["10-14","OpinionWay",68],["10-08","Harris",67],["10-07","Odoxa",68],["09-24","Harris",69],["09-21","YouGov",64],["09-10","OpinionWay",67],["09-10","Harris",67],["09-03","OpinionWay",66],["08-28","Elabe",69.5],["08-25","Ifop",67],["08-19","Harris",68],["07-24","Cluster17",61],["07-10","Elabe",67.5],["07-08","Ifop",70],["07-08","Harris",67],["05-27","Harris",67]]},
+ {a:"lepen",b:"philippe",p:[["12-11","Elabe",56],["12-09","Ifop",57],["12-03","Odoxa",53.5],["11-30","Ifop",57],["11-26","OpinionWay",59],["11-17","YouGov",54],["11-13","Elabe",55],["11-12","OpinionWay",56],["11-05","Harris",58],["10-22","OpinionWay",56],["10-21","Harris",57],["10-19","Ifop",56],["10-16","Elabe",52.5],["10-15","YouGov",52],["10-14","OpinionWay",56],["10-08","Harris",56],["10-07","Odoxa",53],["09-24","Harris",57],["09-21","YouGov",55],["09-10","OpinionWay",55],["09-10","Harris",55],["09-03","OpinionWay",52],["08-28","Elabe",52.5],["08-25","Ifop",52],["08-19","Harris",55],["07-24","Cluster17",52],["07-10","Elabe",52],["07-08","Ifop",54],["07-08","Harris",51],["05-27","Harris",52],["03-27","Elabe",47]]},
+ {a:"lepen",b:"glucksmann",p:[["12-11","Elabe",56],["12-09","Ifop",56],["12-03","Odoxa",54],["11-30","Ifop",59],["11-26","OpinionWay",58],["11-17","YouGov",58],["11-13","Elabe",55],["11-12","OpinionWay",58],["11-05","Harris",60],["10-22","OpinionWay",56],["10-21","Harris",59],["10-19","Ifop",57],["10-16","Elabe",53.5],["10-15","YouGov",55],["10-14","OpinionWay",56],["09-21","YouGov",59],["08-28","Elabe",57],["08-25","Ifop",55],["07-24","Cluster17",56],["07-10","Elabe",58.5]]},
+ {a:"lepen",b:"lisnard",p:[["12-11","Elabe",49.5],["12-09","Ifop",50],["12-03","Harris",50],["12-03","Odoxa",47],["11-30","Ifop",53],["11-26","OpinionWay",55]]},
+ {a:"lepen",b:"attal",p:[["11-30","Ifop",60]]},
+ {a:"lepen",b:"retailleau",p:[["11-30","Ifop",61]]},
+ {a:"lepen",b:"hollande",p:[["10-19","Ifop",59]]},
+ {a:"philippe",b:"melenchon",p:[["11-17","YouGov",61]]}
+];
+
+const el=(t,a,x)=>{const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const sv=(t,a,x)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+
+// Graphique multi-courbes : series = [{name,color,p:[[t,v,inst?]]}]
+function chart(svg,ro,series,o){
+  const W=340,H=214,L=36,R=332,Tp=10,B=176;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.textContent="";
+  const pts=series.flatMap(s=>s.p);
+  if(!pts.length){ro.textContent="Sélectionne au moins un candidat.";return}
+  let tmin=Math.min(...pts.map(p=>p[0])),tmax=Math.max(...pts.map(p=>p[0]));
+  if(tmin===tmax){tmin-=2592e5;tmax+=2592e5}
+  const vals=pts.map(p=>p[1]);
+  let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(o.zero)lo=0;
+  if(o.ref!=null){lo=Math.min(lo,o.ref);hi=Math.max(hi,o.ref)}
+  lo=Math.floor(lo/o.step)*o.step;hi=Math.ceil(hi/o.step)*o.step;if(hi===lo)hi+=o.step;
+  const X=t=>L+(R-L)*(t-tmin)/(tmax-tmin),Y=v=>B-(B-Tp)*(v-lo)/(hi-lo);
+  for(let v=lo;v<=hi;v+=o.step){
+    svg.appendChild(sv("line",{x1:L,x2:R,y1:Y(v),y2:Y(v),style:"stroke:var(--line);stroke-width:1"}));
+    svg.appendChild(sv("text",{x:L-5,y:Y(v)+4,"text-anchor":"end",style:"fill:var(--muted);font-size:10px"},v+" %"));
+  }
+  for(let i=0;i<4;i++){
+    const t=tmin+(tmax-tmin)*i/3;
+    svg.appendChild(sv("text",{x:X(t),y:B+18,"text-anchor":i===0?"start":i===3?"end":"middle",style:"fill:var(--muted);font-size:10px"},F(ISO(t))));
+  }
+  if(o.ref!=null)svg.appendChild(sv("line",{x1:L,x2:R,y1:Y(o.ref),y2:Y(o.ref),style:"stroke:var(--fg);stroke-width:1;stroke-dasharray:4 3;opacity:.6"}));
+  series.forEach(s=>{
+    const p=s.p.slice().sort((a,b)=>a[0]-b[0]);
+    if(p.length>1)svg.appendChild(sv("polyline",{points:p.map(q=>X(q[0])+","+Y(q[1])).join(" "),style:"fill:none;stroke-width:2;stroke:"+s.color}));
+    p.forEach(q=>svg.appendChild(sv("circle",{cx:X(q[0]),cy:Y(q[1]),r:p.length>12?2.6:3.6,style:"fill:"+s.color})));
+  });
+  const guide=sv("line",{x1:0,x2:0,y1:Tp,y2:B,style:"stroke:var(--fg);stroke-width:1;opacity:.5;display:none"});
+  svg.appendChild(guide);
+  const times=[...new Set(pts.map(p=>p[0]))].sort((a,b)=>a-b);
+  const show=e=>{
+    const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+    let best=times[0];times.forEach(t=>{if(Math.abs(X(t)-x)<Math.abs(X(best)-x))best=t});
+    guide.setAttribute("x1",X(best));guide.setAttribute("x2",X(best));guide.style.display="";
+    const rows=[];
+    series.forEach(s=>s.p.filter(q=>q[0]===best).forEach(q=>rows.push([q[1],s,q[2]])));
+    rows.sort((a,b)=>b[0]-a[0]);
+    ro.textContent="";
+    ro.appendChild(el("b",null,F(ISO(best))+" : "));
+    rows.forEach((r,i)=>{
+      if(i)ro.appendChild(document.createTextNode(" · "));
+      const d=el("span",{class:"dot",style:"background:"+r[1].color});d.style.margin="0 4px 0 0";
+      ro.appendChild(d);
+      ro.appendChild(document.createTextNode(r[1].name+" "+N(r[0])+" %"+(r[2]&&o.inst?" ("+r[2]+")":"")));
+    });
+  };
+  svg.onpointerdown=show;svg.onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)show(e)};
+  const last=times[times.length-1];
+  show({clientX:svg.getBoundingClientRect().left+X(last)/W*svg.getBoundingClientRect().width});
+}
+
+// ---------- 1er tour ----------
+const latest=R1[R1.length-1].s;
+const topIds=()=>Object.keys(latest).sort((a,b)=>latest[b]-latest[a]).slice(0,5);
+let sel1=new Set(topIds());
+const ids1=IDS.filter(id=>R1.some(r=>id in r.s));
+
+function render1(){
+  const c=document.getElementById("chips1");c.textContent="";
+  ids1.forEach(id=>{
+    const b=el("button",{class:"chip","aria-pressed":sel1.has(id)});
+    b.appendChild(el("i",{style:"background:"+COL(id)}));b.appendChild(document.createTextNode(NAMES[id]));
+    b.onclick=()=>{sel1.has(id)?sel1.delete(id):sel1.add(id);render1()};
+    c.appendChild(b);
+  });
+  const chosen=ids1.filter(id=>sel1.has(id));
+  chart(document.getElementById("c1"),document.getElementById("ro1"),
+    chosen.map(id=>({name:NAMES[id],color:COL(id),p:R1.filter(r=>id in r.s).map(r=>[T(r.d),r.s[id],"Ifop"])})),
+    {step:5,zero:true});
+  const tb=document.getElementById("tb1");tb.textContent="";
+  const hr=el("tr");hr.appendChild(el("th",null,"Candidat"));
+  R1.forEach(r=>hr.appendChild(el("th",{class:"n"},F(r.d))));
+  tb.appendChild(el("thead")).appendChild(hr);
+  const body=el("tbody");
+  chosen.slice().sort((a,b)=>(latest[b]??-1)-(latest[a]??-1)).forEach(id=>{
+    const tr=el("tr"),td=el("td");
+    td.appendChild(el("span",{class:"dot",style:"background:"+COL(id)}));td.appendChild(document.createTextNode(NAMES[id]));tr.appendChild(td);
+    R1.forEach(r=>{const v=r.s[id];tr.appendChild(el("td",{class:v==null?"n nc":"n"},v==null?"—":N(v)+" %"))});
+    body.appendChild(tr);
+  });
+  tb.appendChild(body);
+  const avg=document.getElementById("avg");avg.textContent="";
+  const mx=Math.max(...Object.values(AVG));
+  Object.keys(AVG).filter(id=>sel1.has(id)).sort((a,b)=>AVG[b]-AVG[a]).forEach(id=>{
+    const row=el("div",{class:"bar"});
+    row.appendChild(el("span",null,NAMES[id]));
+    const tr=el("div",{class:"track"}),f=el("div",{class:"fill",style:"background:"+COL(id)});f.style.width=(AVG[id]/mx*100)+"%";tr.appendChild(f);
+    row.appendChild(tr);row.appendChild(el("b",{style:"text-align:right"},N(AVG[id])+" %"));
+    avg.appendChild(row);
+  });
+  if(!avg.children.length)avg.appendChild(el("p",{class:"hint"},"Aucun candidat sélectionné."));
+}
+document.getElementById("top1").onclick=()=>{sel1=new Set(topIds());render1()};
+document.getElementById("all1").onclick=()=>{sel1=new Set(ids1);render1()};
+document.getElementById("none1").onclick=()=>{sel1=new Set();render1()};
+
+// ---------- 2d tour ----------
+const ids2=IDS.filter(id=>D2.some(d=>d.a===id||d.b===id));
+let focus="lepen",hidden=new Set();
+const score=(d,m,who)=>d.a===who?m[2]:100-m[2];
+
+function render2(){
+  const c=document.getElementById("chips2");c.textContent="";
+  ids2.forEach(id=>{
+    const b=el("button",{class:"chip","aria-pressed":id===focus});
+    b.appendChild(el("i",{style:"background:"+COL(id)}));b.appendChild(document.createTextNode(NAMES[id]));
+    b.onclick=()=>{focus=id;hidden=new Set();render2()};
+    c.appendChild(b);
+  });
+  const duels=D2.filter(d=>d.a===focus||d.b===focus).map(d=>({d,opp:d.a===focus?d.b:d.a}));
+  const oc=document.getElementById("opp");oc.textContent="";
+  duels.forEach(x=>{
+    const b=el("button",{class:"chip","aria-pressed":!hidden.has(x.opp)});
+    b.appendChild(el("i",{style:"background:"+COL(x.opp)}));
+    b.appendChild(document.createTextNode(NAMES[x.opp]+" ("+x.d.p.length+")"));
+    b.onclick=()=>{hidden.has(x.opp)?hidden.delete(x.opp):hidden.add(x.opp);render2()};
+    oc.appendChild(b);
+  });
+  const vis=duels.filter(x=>!hidden.has(x.opp));
+  chart(document.getElementById("c2"),document.getElementById("ro2"),
+    vis.map(x=>({name:"face à "+NAMES[x.opp],color:COL(x.opp),p:x.d.p.map(m=>[T("2026-"+m[0]),score(x.d,m,focus),m[1]])})),
+    {step:5,ref:50,inst:true});
+  const last=document.getElementById("last");last.textContent="";
+  duels.slice().sort((a,b)=>b.d.p[0][0].localeCompare(a.d.p[0][0])).forEach(x=>{
+    const m=x.d.p[0],s=score(x.d,m,focus);
+    const row=el("div",{class:"duel"});
+    const l=el("div");l.appendChild(el("b",null,NAMES[focus]+" "+N(s)+" – "+N(100-s)+" "+NAMES[x.opp]));
+    l.appendChild(el("small",null,m[1]+", "+F("2026-"+m[0])));
+    const r=el("div",{style:"text-align:right"});
+    const sc=x.d.p.map(q=>score(x.d,q,focus));
+    r.appendChild(el("small",null,x.d.p.length+(x.d.p.length>1?" mesures":" mesure")));
+    r.appendChild(el("small",null,x.d.p.length>1?"de "+N(Math.min(...sc))+" à "+N(Math.max(...sc))+" %":"dernier connu"));
+    row.appendChild(l);row.appendChild(r);last.appendChild(row);
+  });
+  const tb=document.getElementById("tb2");tb.textContent="";
+  const hr=el("tr");["Date","Institut","Adversaire"].forEach(h=>hr.appendChild(el("th",null,h)));
+  hr.appendChild(el("th",{class:"n"},NAMES[focus]));hr.appendChild(el("th",{class:"n"},"Adversaire"));
+  tb.appendChild(el("thead")).appendChild(hr);
+  const body=el("tbody");
+  vis.flatMap(x=>x.d.p.map(m=>({m,x}))).sort((a,b)=>b.m[0].localeCompare(a.m[0])).forEach(({m,x})=>{
+    const s=score(x.d,m,focus),tr=el("tr");
+    tr.appendChild(el("td",null,F("2026-"+m[0])));tr.appendChild(el("td",null,m[1]));
+    const td=el("td");td.appendChild(el("span",{class:"dot",style:"background:"+COL(x.opp)}));td.appendChild(document.createTextNode(NAMES[x.opp]));tr.appendChild(td);
+    tr.appendChild(el("td",{class:"n"},N(s)+" %"));tr.appendChild(el("td",{class:"n"},N(100-s)+" %"));
+    body.appendChild(tr);
+  });
+  tb.appendChild(body);
+}
+
+// ---------- onglets ----------
+// ---------- programmes ----------
+const TH=[["eco","Économie","Économie et fiscalité"],["ret","Retraites","Retraites"],["imm","Immigration et sécurité","Immigration et sécurité"],["eur","Europe et institutions","Europe et institutions"],["soc","Santé et école","Santé et école"]];
+const PROG={
+ arthaud:{p:"Lutte ouvrière",st:"Candidate déclarée",
+  t:{eco:["Smic à 2 200 €, salaires et pensions indexés sur l’inflation","Interdiction des licenciements ; réduction du temps de travail sans baisse de salaire si le travail diminue","Expropriation sans indemnité des actionnaires, en commençant par le pétrole et l’industrie d’armement"],
+     ret:["Hausse des retraites et indexation sur l’inflation (pas d’autre détail)"],
+     imm:["Régularisation de tous les sans-papiers, liberté de circulation et d’installation","Droit de vote pour les travailleurs immigrés"],
+     eur:["Retrait des troupes françaises d’Afrique","Contrôle des travailleurs sur les comptes des entreprises d’armement"],
+     soc:["Réouverture des maternités, cliniques et centres de santé de proximité fermés","Levée des brevets sur les vaccins, dépénalisation du cannabis, suicide assisté encadré"]},
+  note:"La page consultée ne donne pas de date de mise à jour (dépliant de novembre 2026).",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/arthaud/programme"]]},
+ attal:{p:"Renaissance",st:"Candidat déclaré",
+  t:{eco:["Équilibre des finances publiques en 10 ans (déficit sous 3 % avant 2032, 0 % en 2037)","120 à 150 Md€ d’économies sans hausse d’impôts, dont deux tiers sur les dépenses sociales","Année blanche des prestations sociales dès 2028 (petites retraites épargnées)","Plan de départs volontaires visant 100 000 postes de fonctionnaires (hors Éducation, Armées, Justice, Intérieur)"],
+     ret:["Réforme des retraites, des arrêts maladie et de l’assurance-chômage à mener rapidement (sans détail chiffré)"],
+     eur:["Règle d’or d’équilibre budgétaire par référendum","« Big bang » territorial : collectivités uniques et maire présenté comme l’élu le plus puissant"]},
+  note:"Source du 3 juillet 2026 : le programme a pu évoluer depuis.",
+  src:[["MoneyVox (AFP)","https://www.moneyvox.fr/impot/actualites/109548/attal-veut-100-000-departs-volontaires-de-fonctionnaires-et-impunite-budgetaire-zero"]]},
+ dupont:{p:"Debout la France",st:"Candidat déclaré (depuis mars 2025)",
+  t:{eco:["75 % de la commande publique réservée aux produits fabriqués en France","Carburants : −40 centimes ; normes administratives divisées par deux ; heures supplémentaires défiscalisées","Suppression progressive des agences d’État"],
+     ret:["10 000 € à chaque naissance, bloqués jusqu’à la retraite dans un fonds public de capitalisation, en plus de la répartition"],
+     imm:["Sortie de Schengen, 10 000 agents aux frontières, regroupement familial très limité, asile traité à la frontière, fin de l’AME","10 000 policiers et gendarmes de plus en 5 ans, présomption de légitime défense, perpétuité réelle, majorité pénale à 16 ans"],
+     eur:["Sortie de l’Union européenne et du commandement intégré de l’OTAN","Référendum d’initiative citoyenne, retour au septennat, 500 députés au lieu de 577"],
+     soc:["Uniforme et vouvoiement à l’école, +15 % de salaire net pour les enseignants en 4 ans","Un hôpital avec urgences à moins de 45 minutes de chaque Français, fin des fermetures de maternités"]},
+  note:"554 mesures selon la page consultée, qui ne donne pas de date de mise à jour.",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/dupont-aignan/programme"]]},
+ glucksmann:{p:"PS – Place publique",st:"Présente son projet pour la présidentielle",
+  t:{eco:["200 Md€ d’investissement écologique dès les premiers jours, financés notamment par une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 M€ (une seule année)","Taxe sur le 1 % des plus gros héritages pour financer une hausse du salaire net","Baisse de la CSG sur les bas salaires, leasing social d’un million de voitures électriques à 100 €/mois, chèque énergie exceptionnel"],
+     ret:["Réforme « juste » sans retour à 60 ans : départ plus tôt pour carrières hachées et métiers pénibles, plus tard pour ceux qui vivent plus longtemps en bonne santé (peu de détails)"],
+     imm:["Convention citoyenne tirée au sort, dont les propositions iraient au vote du Parlement"],
+     eur:["« République écologique » inscrite à l’article 1er de la Constitution dans les 100 premiers jours","Grand emprunt écologique européen et taxe européenne sur les superprofits pétroliers et gaziers"],
+     soc:["Plan de sauvetage de l’école sur 5 ans : salaires des enseignants, moins d’élèves par classe en primaire, rénovation du bâti","Colonies de vacances relancées, service civique obligatoire de 10 mois","Volet santé annoncé pour plus tard"]},
+  note:"Projet présenté en deux temps (août et novembre 2026).",
+  src:[["Public Sénat (24 août)","https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"],["Public Sénat (9 nov.)","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]]},
+ hollande:{p:"Ancien président de la République",st:"Pas candidat déclaré dans mes sources ; il a dit qu’il se prononcerait en décembre",tag:"pas candidat déclaré",
+  t:{eco:["Baisse des cotisations salariales financée par une contribution sur les grosses successions et une hausse progressive de la TVA de 20 à 24 %","TVA ramenée de 5,5 % à 0 % sur l’énergie et les produits de première nécessité"],
+     ret:["Pas de retour à 62 ans : environ 63 ans au 1er janvier 2028, puis durée de cotisation allongée avec l’espérance de vie","Indexation des pensions limitée à 1 % pendant 5 ans, part de capitalisation gérée par les partenaires sociaux"],
+     eur:["Plaide pour la défense de l’Europe face à la Russie, la Chine et les États-Unis"]},
+  note:"Mesures issues de ses déclarations et de son livre Unir (80 propositions), fin août 2026.",
+  src:[["LCP","https://lcp.fr/actualites/presidentielle-francois-hollande-propose-la-retraite-a-63-ans-et-dira-en-decembre-s-il"]]},
+ lepen:{p:"Rassemblement national",st:"Candidate du RN (je n’ai pas vérifié l’issue de la procédure d’inéligibilité)",
+  t:{eco:["140 Md€ d’économies nettes en 2032 (immigration, contribution à l’UE, agences, collectivités) et 30 Md€ de baisses d’impôts","Déficit sous 3 % dès 2030, règle d’or par référendum","TVA sur l’énergie à 5,5 %, autoroutes renationalisées, impôt sur le revenu supprimé pour les jeunes actifs jusqu’à 30 ans","Fin des subventions au solaire et à l’éolien"],
+     ret:["Favorable à un départ à 62 ans, voire 60 ans ; « pilier de capitalisation » annoncé pour une future réforme","Départ à 60 ans pour les carrières longues (40 annuités), minimum vieillesse à 1 000 €"],
+     imm:["Asile traité depuis l’étranger, aides sociales réservées aux Français, expulsion systématique des étrangers délinquants, fin du droit du sol","Peines planchers, présomption de légitime défense, 85 000 places de prison en 2027"],
+     eur:["Baisse de la contribution française à l’UE (−8,9 Md€ nets)","Référendum d’initiative citoyenne et proportionnelle"],
+     soc:["Plan d’urgence santé de 20 Md€, suppression des ARS, fin des fermetures de lits et de maternités","Uniforme au primaire et au collège, hausse des salaires des enseignants"]},
+  note:"Chiffres de l’intervention à l’Assemblée du 6 octobre 2026, complétés par la page de synthèse (non datée).",
+  src:[["MoneyVox (AFP)","https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen"],["Votons 2027","https://votons-2027.fr/candidats/le-pen/programme"]]},
+ lisnard:{p:"Nouvelle Énergie",st:"Candidat déclaré (depuis janvier 2025)",
+  t:{eco:["80 Md€ d’économies dès la première année, jusqu’à 200 Md€ par an en fin de mandat","Baisse des impôts de production et des cotisations pour augmenter le salaire net ; impôt sur les sociétés de 25 % à 20 %","Non-remplacement des 500 000 fonctionnaires partant à la retraite, suppression de la moitié des quelque 1 200 agences","Prestations sociales regroupées en une allocation unique"],
+     ret:["Âge légal à 65 ans","3 points de cotisation orientés vers la capitalisation"],
+     imm:["Fermeté sur l’immigration, remise en cause de l’accord franco-algérien de 1968, AME restreinte"],
+     eur:["Réforme constitutionnelle présentée à Bayeux en juin ; changement du calendrier électoral et du système de parrainages","« Gouvernement commando » : ministres changés si les réformes ne sont pas engagées au bout de 200 jours"],
+     soc:["Santé : suppression des ARS, maires à la présidence des hôpitaux, assurance maladie ouverte à des assureurs privés (modèle néerlandais, détails encore flous)","École : suppression de la carte scolaire en 3 ans, chèque-éducation, fin de Parcoursup, +20 % de salaire pour les enseignants"]},
+  note:"Économie, retraites et fonction publique : factbox du 10 décembre 2026. Santé, école, immigration et institutions : presse consultée plus tôt dans cette conversation.",
+  src:[["Reuters via Devdiscourse","https://www.devdiscourse.com/article/international/4019263-factbox-free-marketeer-lisnards-plans-to-reshape-frances-economy"]]},
+ melenchon:{p:"La France insoumise",st:"Candidat déclaré (mai 2026)",
+  t:{eco:["Smic à 1 700 € net, +10 % du point d’indice des fonctionnaires et des APL, écart maximal de salaires de 1 à 20","ISF rétabli (avec volet climatique), impôt sur le revenu à 14 tranches, fin de la flat tax, plafond d’héritage à 12 M€, taxe Zucman","Sortie progressive du nucléaire, −65 % d’émissions d’ici 2033"],
+     ret:["Retour à terme à 60 ans à taux plein (40 annuités)","Fin des avantages fiscaux de la capitalisation"],
+     imm:["Brevet obligatoire de lutte contre les discriminations pour les policiers ; reconnaissance du 17 octobre 1961 comme crime d’État","Pas d’autre mesure migratoire ou sécuritaire détaillée dans ma source"],
+     eur:["6e République par référendum, proportionnelle, fin du 49.3","Moratoire sur le libre-échange, sortie progressive de l’OTAN, refus de l’objectif de 5 % du PIB pour la défense"],
+     soc:["Remboursement de la psychothérapie pour les moins de 26 ans (l’école n’est pas détaillée dans ma source)"]},
+  note:"Programme « L’Avenir en commun », version 2027 : 1 069 mesures selon LFI.",
+  src:[["LCP (6 nov. 2026)","https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"]]},
+ philippe:{p:"Horizons",st:"Candidat déclaré",
+  t:{eco:["Double règle d’or, déficit à 2–2,5 % sur le quinquennat","−50 Md€ d’impôts de production financés par −50 Md€ d’aides aux entreprises, 8 réacteurs nucléaires de plus","Retour sur les 35 heures, chômage limité à 12 mois (sauf seniors), −30 % d’allocataires du RSA","−250 000 postes de fonctionnaires"],
+     ret:["Âge de départ à 65 ans, 45 ans de cotisation, dose de capitalisation, pilotage par les partenaires sociaux"],
+     imm:["Quotas, titres de séjour divisés par deux, moratoire sur le regroupement familial","Reconnaissance faciale ciblée, vidéoprotection avec IA, peines planchers, 30 000 places de prison"],
+     eur:["Pas détaillé à ce stade : un second volet (institutions, santé, culture, sport) est annoncé pour janvier"],
+     soc:["Autonomie des établissements scolaires, +20 % de salaire pour les enseignants, moins d’élèves par classe","Allocation familiale de 350 € dès le premier enfant (dégressive), 3 jours de carence pour tous"]},
+  note:"Livret de 142 mesures présenté le 18 novembre 2026.",
+  src:[["Public Sénat","https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et"]]},
+ polony:{p:"Essayiste, ancienne directrice de Marianne",st:"Candidate (annonce du 14 octobre 2026)",
+  t:{eco:["Veut une « politique de production » sur le sol français ; dénonce une perte de rang de la France sur l’économie, l’indépendance et la souveraineté"]},
+  note:"Je n’ai trouvé que des orientations générales, pas de programme détaillé.",
+  src:[["Paris Match Belgique","https://www.parismatch.be/actualites/monde/2026/10/14/france-natacha-polony-annonce-sa-candidature-a-lelection-presidentielle-OUVKQKV6MBFQZCJKLBGST2N4CY/"]]},
+ retailleau:{p:"Les Républicains",st:"Candidat",
+  t:{eco:["197 Md€ d’économies sur 5 ans, dont 56 Md€ rendus en allègements fiscaux ; déficit sous 3 % en 2031","Non-remplacement de 400 000 agents publics partant à la retraite","51 Md€ de baisses d’impôts (30 pour les entreprises, 21 pour les ménages dont les heures supplémentaires)","Aides non contributives plafonnées à 70 % du Smic, jour de carence dans le privé, réforme de l’assurance-chômage"],
+     ret:["Décote pour un départ entre 63 et 65 ans, avec une part de capitalisation"],
+     imm:["10 Md€ d’économies, largement liées à une révision constitutionnelle par référendum ; regroupement familial réduit","Pas de mesure de sécurité détaillée dans ma source"],
+     eur:["Règle d’or inscrite dans la Constitution par référendum"]},
+  note:"Plan présenté le 12 octobre 2026.",
+  src:[["Public Sénat","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]]},
+ riner:{p:"Judoka",st:"Candidat (annonce du 9 novembre 2026), se dit « ni de droite ni de gauche »",
+  t:{eco:["Dépenser moins, réduire l’écart entre salaire net et brut, alléger les charges","Sortir du cadre des 35 heures « sans les remettre en question », pour gagner plus en travaillant plus"],
+     ret:["Réforme jugée incontournable ; répartition conservée, sans exclure une part de capitalisation (aucun âge précisé)"],
+     imm:["Dénonce qu’on « a laissé la rue aux voyous » ; condamne les violences lors des blocages de lycées"]},
+  note:"Orientations générales : il doit dévoiler son programme « prochainement ».",
+  src:[["LCP","https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"]]},
+ roussel:{p:"Parti communiste français",st:"Candidat (déclaré le 6 septembre 2026)",
+  t:{eco:["Semaine de 32 heures sans baisse de salaire","Nationalisation de grandes banques et assurances, pôle public de l’énergie, carburants bloqués à 1,60 €/L","ISF rétabli et renforcé, 500 000 emplois publics"],
+     ret:["Retour de la retraite à 60 ans à taux plein"],
+     imm:["Politique d’accueil « d’humanité », voies légales et sécurisées","Refondation de la police, plan pour la justice"],
+     eur:["Fin du pacte de stabilité (3 %) et de l’indépendance de la BCE, sortie de l’OTAN"],
+     soc:["Plan pour l’hôpital public, pôle public du médicament","Revenu étudiant de 850 €, repas à 1 €, 18 000 postes par an dans l’éducation de 2027 à 2031"]},
+  note:"Ces mesures s’inscrivent « dans la continuité » de sa campagne de 2022 selon la page consultée : à confirmer auprès du PCF.",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/roussel/programme"]]},
+ ruffin:{p:"Debout !",st:"S’est retiré de la présidentielle le 21 novembre 2026, sans soutenir un candidat de gauche encore en lice",tag:"retiré",
+  t:{eco:["Statut de « travailleurs essentiels », salaires indexés sur l’inflation, taxe de 4 % sur les dividendes des grandes entreprises","200 000 logements publics à loyer abordable par an"],
+     eur:["Fin de l’inviolabilité pénale du Président, référendum d’initiative citoyenne, indépendance du parquet"],
+     soc:["Pôle public du médicament, médecine du travail et santé scolaire unifiées"]},
+  note:"Programme de sa campagne, désormais retirée (287 mesures).",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/ruffin/programme"],["LCP","https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de"]]},
+ tondelier:{p:"Les Écologistes",st:"Toujours candidate jusqu’au vote des militants (10–13 décembre) sur un accord avec LFI ; si validé, elle ne sera plus candidate et fera campagne pour Mélenchon",tag:"vote des militants le 13 déc.",
+  t:{eco:["Smic à 2 000 € brut dès 2027, encadrement des loyers et des prix de biens essentiels, ISF rétabli","7 Md€ par an pour l’adaptation au changement climatique, moratoire sur les mégabassines, 110 km/h pour les thermiques sur autoroute"],
+     imm:["Droit du sol, accès aux soins et à la scolarisation pour les exilés, fin des refoulements aux frontières","Police de proximité, légalisation encadrée du cannabis, 9 000 magistrats en plus sur 10 ans"],
+     eur:["Proportionnelle intégrale aux législatives","Budget de l’UE porté à 2 % du PIB européen en 2035, soutien à l’Ukraine"],
+     soc:["2 000 centres de santé d’ici 2030, soins essentiels remboursés à 100 %, droit à mourir dans la dignité","Classes de 19 élèves en 2032, +15 % de salaire pour les enseignants, remplacement de Parcoursup"]},
+  note:"Programme de 292 mesures ; pas de mesure retraites détaillée dans ma source.",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/tondelier/programme"],["Euronews (1er déc.)","https://fr.euronews.com/2026/12/01/presidentielle-la-cheffe-des-ecologistes-marine-tondelier-sallie-a-melenchon"]]},
+ villepin:{p:"La France humaniste",st:"Candidat (déclaré le 20 novembre 2026)",
+  t:{eco:["Loi fixant un déficit sous 3 % en 2031, « big bang » fiscal, ouverture des « boîtes noires » des niches fiscales","Rétablissement de l’ENA et création d’une inspection interministérielle indépendante"],
+     ret:["Pas de réforme « toute crue » : commission d’experts et de citoyens, conférence sociale, convention citoyenne, débat au Parlement jusqu’en avril 2028, puis référendum"],
+     imm:["« Livre blanc de l’immigration » (experts, convention citoyenne, débat parlementaire) puis loi de programmation pluriannuelle"],
+     eur:["Référendums réguliers, droit de vote à 16 ans, vote obligatoire sans sanction avec reconnaissance du vote blanc"],
+     soc:["Plan de soutien aux 11 millions d’aidants, loi-cadre contre la pauvreté"]},
+  note:"258 propositions selon LCP (20 novembre 2026).",
+  src:[["LCP","https://lcp.fr/actualites/presidentielle-2027-que-retenir-des-258-propositions-du-programme-de-dominique-de"],["Acteurs publics","https://acteurspublics.fr/articles/lance-dans-la-presidentielle-dominique-de-villepin-veut-retablir-lena-et-creer-une-inspection-interministerielle-independante/"]]},
+ zemmour:{p:"Reconquête",st:"Candidat (annonce officielle le 10 novembre 2026)",
+  t:{imm:["Réduire de 2 millions le nombre d’immigrés sur le quinquennat (« immigration négative »)","Sortie de la CEDH, expulsion des étrangers délinquants, fin des subventions aux ONG pro-migrants"],
+     eur:["Supprimer la Commission européenne au profit d’un secrétariat sous le Conseil, primauté du droit national","−20 % de contribution au budget de l’UE, 50 % de droits de douane sur les véhicules électriques chinois"],
+     soc:["1 000 médecins salariés en 5 ans, trois jours de carence pour les fonctionnaires","Soutien à la natalité, Erasmus réservé aux jeunes Européens"]},
+  note:"Pas de programme 2027 détaillé trouvé : une partie des mesures vient de son programme des européennes de 2024. Rien de précis sur l’économie ni les retraites.",
+  src:[["Brussels Signal (11 nov.)","https://brusselssignal.eu/2026/11/zemmour-launches-second-elysee-bid-promising-to-keep-france-french/"],["Votons 2027","https://votons-2027.fr/candidats/zemmour/programme"]]}
+};
+// Réalisme des programmes : mêmes rubriques pour tous. c = chiffrage annoncé par le candidat ; a = analyses de tiers ; o = obstacles juridiques ou politiques signalés.
+const IFR=["iFRAP, comparateur 2027","https://www.ifrap.org/comparateurs/presidentielles-2027"];
+const ESS=["L’Essentiel de l’Éco, 9 déc. 2026","https://lessentieldeleco.fr/10005-retraite-impots-salaire-le-comparateur-le-pen-lisnard-melenchon/"];
+const REAL={
+ arthaud:{c:["Pas de proposition économique chiffrée connue au moment de la consultation (iFRAP)."],a:[],o:[],src:[IFR]},
+ attal:{c:["150 Md€ d’économies sur le quinquennat, avec un « frein d’urgence » de 20 Md€ dès mai 2027 ; déficit sous 3 % avant 2032 et équilibre en 2037 (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]},
+ dupont:{c:["Environ 140 Md€ d’économies d’ici 2032 (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]},
+ glucksmann:{c:["200 Md€ d’investissements dès le début du quinquennat, dont 50 Md€ attendus d’une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 M€ (Public Sénat, 9 nov. 2026).","Pas de chiffrage global des économies (iFRAP)."],a:["Public Sénat relève que les autres recettes annoncées ne sont pas chiffrées. Aucun économiste indépendant n’est cité dans cet article."],o:["Plusieurs financements passent par l’échelon européen (taxe sur les superprofits pétroliers et gaziers, grand emprunt écologique européen)."],src:[["Public Sénat, 9 nov. 2026","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"],IFR]},
+ hollande:{c:["Sans objet : pas candidat déclaré dans mes sources."],a:[],o:[],src:[]},
+ lepen:{c:["140 Md€ d’économies d’ici 2032, dont 17 Md€ de baisse des impôts de production (iFRAP, d’après le candidat)."],a:["Institut de l’entreprise (cercle de réflexion patronal) : seule une amélioration de 7,5 Md€ du solde public en 2031 serait crédible, contre 141,7 Md€ affichés ; environ 80 % des montants reposeraient sur des mesures non documentées, juridiquement fragiles ou sans effet sur le déficit.","Mathieu Plane (OFCE) : l’hypothèse de croissance de 1,8 % serait incohérente avec 66 Md€ de coupes concentrées sur six mois en 2027.","iFRAP : le coût de 9,5 Md€ inscrit pour la réforme des retraites serait sous-estimé. En 2024, l’Institut Montaigne chiffrait la réforme des retraites du RN à 35 Md€ (contre 1,5 Md€ dans le contre-budget de 2025).","Contre-budget d’octobre 2025 : le Haut Conseil des finances publiques juge « pas crédible » le gain de 3,5 Md€ attendu de la lutte contre la fraude ; une commission d’enquête du Sénat estime à 540 M€ les économies possibles sur les agences, contre 7,7 Md€ visés.","Marine Le Pen juge son contre-budget « raisonnablement faisable » ; le RN conteste certains exemples de Terra Nova sur sa réforme des retraites."],o:["Baisses de TVA (plus de 14 Md€) pouvant entrer en conflit avec les règles européennes (analyse de Public Sénat) ; Marine Le Pen reconnaît de possibles « bras de fer » avec l’Union européenne."],src:[ESS,["Public Sénat, 24 oct. 2025","https://www.publicsenat.fr/actualites/economie/contre-budget-du-rn-des-propositions-qui-manquent-de-credibilite-economique-mais-trahissent-une-veritable-coherence-doctrinale"],IFR]},
+ lisnard:{c:["Au moins 200 Md€ d’économies d’ici 2032, dont 80 Md€ la première année et 40 Md€ pour la dette (iFRAP, d’après le candidat)."],a:["Génération Libre (libéral) : la part de 40 Md€ par an consacrée au désendettement est trop faible, les baisses de cotisations sont mal ciblées et la transition vers la capitalisation est sous-financée.","Bertrand Martinot (note de la Fondation pour l’innovation politique) : le surcoût de la transition vers la capitalisation serait de 3,2 à 3,7 points de cotisation la première année, effacé en 4 à 5 ans dans ses scénarios.","Cour des comptes : les ARS reçoivent près de 800 M€, soit environ un vingt-cinquième des 20 Md€ d’économies annoncées sur les agences de l’État (d’après L’Essentiel de l’Éco).","Le mouvement n’a pas publié la liste détaillée des 200 Md€ d’économies ni d’avis d’un institut ; le détail de la réforme des retraites est promis pour décembre ou janvier."],o:[],src:[ESS,["L’Essentiel de l’Éco, « Lisnard, comme un doute »","https://lessentieldeleco.fr/10070-lisnard-comme-un-doute/"],IFR]},
+ melenchon:{c:["106,4 Md€ de recettes supplémentaires et 81,7 Md€ de dépenses (iFRAP, d’après le candidat) ; abrogation de la réforme des retraites chiffrée à 9 Md€ par LFI."],a:["Économistes interrogés par l’AFP sur les 106 Md€ de recettes : Mathieu Plane (OFCE) reproche de raisonner comme si la France était une économie fermée, sans tenir compte de départs de contribuables ; Alain Trannoy (EHESS) juge que ces montants ne valent que « sur le papier » ; Sylvain Bersinger (Bersingéco) les juge « pas très crédibles ».","LFI invoque une note du Conseil d’analyse économique (juillet 2025) selon laquelle les hauts revenus du capital s’expatrient relativement peu.","Smic à 1 700 € : les estimations d’emplois détruits vont de 34 500 (Eric Heyer, OFCE) à 230 000 (ministre du Travail, sur une note non publiée) ; Clément Carbonnier (Paris 1) estime que les modèles surestiment la réaction de l’emploi.","Éric Coquerel (LFI) juge les recettes « crédibles » : c’est un avis du camp du candidat."],o:["La restructuration de la dette détenue par la BCE se heurte à l’interdiction du financement monétaire des États par les traités européens (Selectra, août 2026)."],src:[ESS,["Selectra, 28 août 2026","https://selectra.info/finance/actualites/marche/debat-medef-2027-dette-propositions-candidats-consequences-epargne"],IFR]},
+ philippe:{c:["150 Md€ d’économies d’ici 2032 (iFRAP, d’après le candidat) ; objectif de déficit à 2 % en cinq ans (Public Sénat).","« Deal » avec les entreprises : baisse d’environ 50 Md€ par an d’impôts de production et d’environ 50 Md€ par an d’aides, soit 250 Md€ sur un quinquennat, présenté comme neutre pour l’État."],a:["Public Sénat : l’article ne contient pas d’évaluation indépendante du coût ou de la faisabilité du « deal ».","Olivier Redoulès (Rexecode) : les impôts de production pèsent 5,4 % de la valeur ajoutée en France contre 1 % en Allemagne ; la complexité des aides dessert les PME et TPE.","Institut des politiques publiques, sur la baisse de la CVAE (pas sur le « deal » lui-même) : effet positif mais limité sur l’investissement, pas d’effet constaté sur l’emploi, le chiffre d’affaires ou les exportations à court terme."],o:[],src:[["Public Sénat, 6 nov. 2025","https://www.publicsenat.fr/actualites/economie/entreprises-un-deal-a-250-milliards-deuros-sur-un-quinquennat-que-represente-la-proposition-dedouard-philippe"],IFR]},
+ polony:{c:["Pas de chiffrage global trouvé (iFRAP)."],a:[],o:[],src:[IFR]},
+ retailleau:{c:["197 Md€ d’économies sur cinq ans (dont 56 Md€ d’allègements fiscaux) ; déficit sous 3 % en 2031 (Public Sénat, 12 oct. 2026)."],a:["Public Sénat : les 7,5 Md€ attendus des opérateurs de l’État dépassent nettement ce que le rapport Lavarde (2025) avait identifié (environ 0,5 Md€) ; les gains annoncés sur le numérique et l’IA ne sont pas documentés ; Bruno Retailleau qualifie lui-même d’« hypothèse très conservatrice » le fait de ne pas chiffrer l’évolution des dépenses de santé.","Aucun économiste ni organisme indépendant n’est cité dans cet article."],o:["Une grande partie des 10 Md€ d’économies sur l’immigration dépend d’une révision constitutionnelle soumise à référendum ; la règle d’or passerait aussi par un référendum."],src:[["Public Sénat, 12 oct. 2026","https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"],IFR]},
+ riner:{c:["Pas de proposition économique chiffrée connue au moment de la consultation (iFRAP)."],a:[],o:[],src:[IFR]},
+ roussel:{c:["Pas de chiffrage global trouvé (iFRAP)."],a:[],o:[],src:[IFR]},
+ ruffin:{c:["Sans objet : candidat retiré le 21 novembre 2026."],a:[],o:[],src:[]},
+ tondelier:{c:["Pas de chiffrage global trouvé (iFRAP). Smic à 2 000 € brut, avec accompagnement des petites entreprises, évoqué au débat du Medef (Selectra, 28 août 2026)."],a:[],o:[],src:[IFR,["Selectra, 28 août 2026","https://selectra.info/finance/actualites/marche/debat-medef-2027-dette-propositions-candidats-consequences-epargne"]]},
+ villepin:{c:["Pas de chiffrage global trouvé dans mes sources."],a:[],o:[],src:[IFR]},
+ zemmour:{c:["280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]}
+};
+// Mon analyse de la faisabilité de la promesse phare. n = niveau, m = promesse analysée, w = raisons. Même grille pour tous.
+const REF=["Public Sénat, 2025 : Cour des comptes sur le budget 2026","https://www.publicsenat.fr/actualites/economie/budget-2026-la-cour-des-comptes-estime-que-lobjectif-de-reduction-du-deficit-est-loin-detre-garanti"];
+const ORD=(t,y,pt,x)=>"Ordre de grandeur : "+t+" Md€ sur cinq ans, soit environ "+y+" Md€ par an, soit environ "+pt+" point de PIB par an, "+x+" fois l’effort prévu pour 2026 (0,4 point, 11 Md€ d’économies au budget).";
+const VERD={
+ attal:{n:"Très incertain",m:"150 Md€ d’économies sur le quinquennat",w:[ORD(150,30,"1","2,5"),"La Cour des comptes juge déjà « loin d’être garanti » l’objectif de 2026, plus modeste ; et la hausse de la charge de la dette (65 Md€ en 2025, 74 Md€ en 2026) absorbe une partie des économies.","Mes sources ne donnent pas la liste détaillée des économies : je ne peux pas vérifier d’où viendraient les 150 Md€.","Pour que ça tienne : des économies votées chaque année par le Parlement, sans recul en cours de route."]},
+ dupont:{n:"Très incertain",m:"Environ 140 Md€ d’économies d’ici 2032",w:[ORD(140,28,"0,9","2,3")+" (en supposant cinq ans)","Mes sources ne donnent pas la liste détaillée des économies, ni d’analyse indépendante de ce chiffrage.","Même remarque que pour les autres candidats : l’effort est plus de deux fois celui jugé déjà difficile pour 2026."]},
+ glucksmann:{n:"Très incertain",m:"200 Md€ d’investissements, financés notamment par une contribution exceptionnelle sur les très gros patrimoines",w:["Seuls 50 Md€ de recettes sont chiffrés (contribution de 5 % sur les patrimoines de plus de 100 M€, une seule année). Les 150 Md€ restants (taxe sur les superprofits, emprunt européen, livret) ne le sont pas (Public Sénat).","Plusieurs financements dépendent d’accords au niveau européen, hors du contrôle de la France seule.","Les économistes cités à propos d’autres programmes soulèvent, pour la taxation du capital, la question des départs de contribuables ; je n’ai pas trouvé d’analyse sur cette mesure précise.","L’enjeu est ici de trouver des recettes, pas de couper des dépenses : la grille de l’effort d’économies ne s’applique pas."]},
+ lepen:{n:"Peu crédible en l’état",m:"140 Md€ d’économies d’ici 2032, dont 17 Md€ de baisse des impôts de production",w:[ORD(140,28,"0,9","2,3"),"Les analyses citées convergent sur un écart important entre annoncé et documenté : l’Institut de l’entreprise juge crédibles 7,5 Md€ sur 141,7 Md€ affichés ; le Haut Conseil des finances publiques et une commission d’enquête du Sénat jugent irréalistes des économies précises (fraude, agences).","Marine Le Pen juge son contre-budget « raisonnablement faisable » et le RN conteste certains exemples de ses critiques : c’est le point de vue du candidat.","Obstacle ajouté : des baisses de TVA qui pourraient entrer en conflit avec les règles européennes.","Ces analyses portent surtout sur le contre-budget d’octobre 2025 : le programme 2027 n’a pas encore fait l’objet d’une évaluation complète."]},
+ lisnard:{n:"Peu crédible en l’état",m:"200 Md€ d’économies d’ici 2032, dont 80 Md€ la première année",w:[ORD(200,40,"1,3","3,3"),"La première année : 80 Md€, soit près de 3 points de PIB en 12 mois, environ 7 fois l’effort prévu pour 2026. C’est l’ordre de grandeur de tout l’ajustement que la Cour des comptes estime nécessaire pour revenir à 3 % de déficit.","Pas de liste détaillée publiée à ce jour ; Génération Libre (libéral) juge aussi la part consacrée au désendettement trop faible, et la Cour des comptes chiffre à environ 800 M€ les ARS, contre 20 Md€ d’économies annoncées sur les agences de l’État.","Ses soutiens jugent le projet « authentiquement libéral et réformateur » : c’est un avis, pas une évaluation chiffrée."]},
+ melenchon:{n:"Très incertain",m:"106 Md€ de recettes nouvelles pour financer 82 Md€ de dépenses (dont l’abrogation de la réforme des retraites)",w:["Côté dépenses, le chiffrage de l’abrogation (9 Md€ selon LFI) est de l’ordre d’une estimation de la Cour des comptes de 2025 (10,4 Md€ en 2035 pour un retour à 62 ans), sans comparaison directe possible.","Le point discuté : les recettes. Trois économistes interrogés par l’AFP les jugent fragiles (départs de contribuables, économie supposée fermée) ; LFI s’appuie sur une note du CAE (2025) selon laquelle les hauts revenus du capital s’expatrient relativement peu. Le désaccord n’est pas tranché.","Smic à 1 700 € net : c’est juridiquement possible (le Smic est fixé par le gouvernement). L’effet sur l’emploi est débattu : de 34 500 à 230 000 emplois détruits selon les estimations citées.","Restructurer la dette détenue par la BCE se heurte à l’interdiction du financement monétaire des États par les traités européens."]},
+ philippe:{n:"Très incertain",m:"150 Md€ d’économies d’ici 2032 et un « deal » de 250 Md€ avec les entreprises",w:[ORD(150,30,"1","2,5"),"Le « deal » (baisser les impôts de production et les aides, environ 50 Md€ chacun par an) est neutre pour l’État sur le papier. Je n’ai pas trouvé d’évaluation indépendante ; l’IPP, sur la baisse de la CVAE, observe un effet limité sur l’investissement et aucun sur l’emploi à court terme.","Mes sources ne donnent pas la liste détaillée des 150 Md€ d’économies."]},
+ retailleau:{n:"Très incertain",m:"197 Md€ d’économies sur cinq ans (dont 56 Md€ d’allègements fiscaux)",w:[ORD(197,39,"1,3","3,3")+" Nets des baisses d’impôts : 141 Md€, soit environ 28 Md€ par an.","Plan plus détaillé que d’autres (répartition publiée), mais certains montants sont contestables : 7,5 Md€ attendus des opérateurs de l’État contre environ 0,5 Md€ identifiés par le rapport Lavarde de 2025 ; gains sur le numérique et l’IA non documentés ; dépenses de santé non chiffrées (lui-même parle d’« hypothèse très conservatrice »).","Environ 10 Md€ d’économies sur l’immigration dépendent d’une révision constitutionnelle par référendum.","Aucune évaluation indépendante trouvée."]},
+ tondelier:{n:"Exigeant",m:"Smic à 2 000 € brut, avec accompagnement des petites entreprises",w:["Le Smic est d’environ 1 800 € brut aujourd’hui : la hausse serait d’environ 10 % (ordre de grandeur), plus modeste que le Smic à 1 700 € net de LFI.","Juridiquement faisable : le Smic est fixé par le gouvernement. Coût pour les employeurs, d’où l’accompagnement évoqué ; je n’en ai pas trouvé le détail.","L’effet sur l’emploi est débattu (estimations de 34 500 à 230 000 emplois détruits citées pour 1 700 € net : pas transposables directement)."]},
+ zemmour:{n:"Peu crédible en l’état",m:"280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts",w:[ORD(280,56,"1,9","4,7"),"C’est plus de quatre fois l’effort jugé déjà difficile pour 2026, et il s’y ajoute des baisses d’impôts à financer.","Mes sources ne donnent pas la liste détaillée des économies, ni d’analyse indépendante de ce chiffrage."]}
+};
+const ids3=IDS.filter(id=>id in PROG);
+let sel3=new Set(ids3),theme="all";
+
+function render3(){
+  const tc=document.getElementById("thm");tc.textContent="";
+  [["all","Tout","Tout"]].concat(TH).forEach(t=>{
+    const b=el("button",{class:"chip","aria-pressed":theme===t[0]},t[1]);
+    b.onclick=()=>{theme=t[0];render3()};tc.appendChild(b);
+  });
+  const c=document.getElementById("chips3");c.textContent="";
+  ids3.forEach(id=>{
+    const b=el("button",{class:"chip","aria-pressed":sel3.has(id)});
+    b.appendChild(el("i",{style:"background:"+COL(id)}));b.appendChild(document.createTextNode(NAMES[id]));
+    b.onclick=()=>{sel3.has(id)?sel3.delete(id):sel3.add(id);render3()};
+    c.appendChild(b);
+  });
+  const list=document.getElementById("plist");list.textContent="";
+  const chosen=ids3.filter(id=>sel3.has(id));
+  if(!chosen.length){list.appendChild(el("p",{class:"hint"},"Aucun candidat sélectionné."));return}
+  const themes=theme==="all"?TH:TH.filter(t=>t[0]===theme);
+  chosen.forEach(id=>{
+    const P=PROG[id];
+    const d=el("details",{class:"p"});
+    if(theme!=="all")d.setAttribute("open","");
+    const s=el("summary");
+    s.appendChild(el("span",{class:"dot",style:"background:"+COL(id)}));
+    s.appendChild(el("span",{class:"pn"},NAMES[id]));
+    s.appendChild(el("span",{class:"pp"},P.p));
+    if(P.tag)s.appendChild(el("span",{class:"pill"},P.tag));
+    d.appendChild(s);
+    const b=el("div",{class:"pb"});
+    b.appendChild(el("p",{class:"st"},P.st));
+    themes.forEach(t=>{
+      const items=P.t[t[0]];
+      b.appendChild(el("div",{class:"th"},t[2]));
+      if(items&&items.length){const u=el("ul");items.forEach(x=>u.appendChild(el("li",null,x)));b.appendChild(u)}
+      else b.appendChild(el("p",{class:"st"},"Non trouvé dans mes sources."));
+    });
+    const R=REAL[id];
+    if(R){
+      const rb=el("div",{class:"real"});
+      rb.appendChild(el("div",{class:"th",style:"margin-top:0"},"Réalisme du programme"));
+      const V=VERD[id];
+      const vb=el("div",{class:"vd"});
+      vb.appendChild(el("p",{class:"rl",style:"margin-top:0"},"Mon analyse : la promesse phare est-elle tenable ?"));
+      if(V){
+        const hd=el("p",{class:"vh"});hd.appendChild(el("span",{class:"pill vp"},V.n));hd.appendChild(document.createTextNode(" "+V.m));vb.appendChild(hd);
+        const u=el("ul");V.w.forEach(t=>u.appendChild(el("li",null,t)));vb.appendChild(u);
+        const rf=el("p",{class:"src"});rf.appendChild(document.createTextNode("Repère : "));rf.appendChild(el("a",{href:REF[1],target:"_blank",rel:"noopener noreferrer"},REF[0]));rf.appendChild(document.createTextNode(". Analyse de Claude à partir des sources de la fiche, pas un avis d’expert."));vb.appendChild(rf);
+      }else if(R.c.length&&!/^Sans objet/.test(R.c[0])){vb.appendChild(el("p",{class:"st"},"Non évaluable avec mes sources : pas de chiffrage global trouvé."))}
+      else{vb.appendChild(el("p",{class:"st"},"Sans objet."))}
+      rb.appendChild(vb);
+      [["Chiffrage annoncé",R.c],["Analyses de tiers",R.a],["Obstacles juridiques ou politiques signalés",R.o]].forEach(x=>{
+        rb.appendChild(el("p",{class:"rl"},x[0]));
+        if(x[1].length){const u=el("ul");x[1].forEach(t=>u.appendChild(el("li",null,t)));rb.appendChild(u)}
+        else rb.appendChild(el("p",{class:"st"},"Non trouvé dans mes sources."));
+      });
+      if(R.src.length){const rs=el("p",{class:"src"});rs.appendChild(document.createTextNode("Sources : "));
+        R.src.forEach((x,i)=>{if(i)rs.appendChild(document.createTextNode(" · "));rs.appendChild(el("a",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0]))});rb.appendChild(rs)}
+      b.appendChild(rb);
+    }
+    if(P.note)b.appendChild(el("p",{class:"src"},P.note));
+    const sr=el("p",{class:"src"});sr.appendChild(document.createTextNode("Sources : "));
+    P.src.forEach((x,i)=>{if(i)sr.appendChild(document.createTextNode(" · "));sr.appendChild(el("a",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0]))});
+    b.appendChild(sr);
+    d.appendChild(b);list.appendChild(d);
+  });
+}
+document.getElementById("all3").onclick=()=>{sel3=new Set(ids3);render3()};
+document.getElementById("none3").onclick=()=>{sel3=new Set();render3()};
+
+/* ===== MATCH ===== */
+// ---------- Match ton président : données et calcul ----------
+const MK={ar:"arthaud",at:"attal",du:"dupont",gl:"glucksmann",ho:"hollande",lp:"lepen",li:"lisnard",me:"melenchon",ph:"philippe",po:"polony",re:"retailleau",ri:"riner",ro:"roussel",to:"tondelier",vi:"villepin",ze:"zemmour"};
+const MCANDS=Object.values(MK);
+const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["imm","Immigration"],["sec","Sécurité et justice"],["eur","Europe et défense"],["ins","Institutions"],["san","Santé"],["ecole","École"],["eng","Écologie et énergie"]];
+// p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
+const QS=[
+ {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-1,at:-1}},
+ {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1}},
+ {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:1,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1}},
+ {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-1,to:-1}},
+ {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2}},
+ {th:"eco",q:"Le Smic doit passer rapidement à au moins 1 500 € net.",p:{me:2,ar:2,ro:2,to:1}},
+ {th:"eco",q:"Il faut revenir sur les 35 heures.",p:{ph:2,ri:1,ro:-2,ar:-2}},
+ {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2}},
+ {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1}},
+ {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1}},
+ {th:"eco",q:"L’État doit nationaliser les grandes banques.",p:{ro:2,ar:2,li:-1}},
+ {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:1}},
+
+ {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2}},
+ {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1}},
+ {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:1}},
+ {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1}},
+
+ {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2}},
+ {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1}},
+ {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2}},
+ {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1}},
+ {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2}},
+ {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1}},
+
+ {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2}},
+ {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1}},
+ {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2}},
+ {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:1,ar:-2,to:-2}},
+ {th:"imm",q:"L’aide médicale d’État (AME) doit être supprimée ou fortement restreinte.",p:{du:2,ze:2,li:1,to:-2,ar:-2}},
+ {th:"imm",q:"Il faut réduire fortement le nombre d’immigrés, pas seulement mieux les contrôler.",p:{ze:2,ph:2,lp:2,du:2,li:1,re:1,ar:-2,to:-1,ro:-1}},
+ {th:"imm",q:"Les aides sociales doivent être réservées aux Français ou aux étrangers installés depuis plusieurs années.",p:{lp:2,ze:1,ar:-2,ro:-1}},
+
+ {th:"sec",q:"Il faut rétablir les peines planchers.",p:{ph:2,lp:2,to:-1}},
+ {th:"sec",q:"Il faut construire des dizaines de milliers de places de prison supplémentaires.",p:{ph:2,lp:2,to:-1}},
+ {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-1,to:-1}},
+ {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:1}},
+ {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2}},
+ {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1}},
+
+ {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2}},
+ {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2}},
+ {th:"eur",q:"Le budget de l’Union européenne doit augmenter.",p:{to:2,gl:1,lp:-2,ze:-2,du:-2}},
+ {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1}},
+ {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:1,gl:-1,to:-1,ho:-1}},
+
+ {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:1,ro:1}},
+ {th:"ins",q:"Il faut élire les députés à la proportionnelle intégrale.",p:{me:2,to:2,lp:2}},
+ {th:"ins",q:"La Constitution doit être profondément réformée (nouvelle République).",p:{me:2,re:1,li:1}},
+ {th:"ins",q:"Un gouvernement qui ne tient pas ses engagements de budget ou de réformes doit démissionner.",p:{li:2,at:2}},
+ {th:"ins",q:"Les maires doivent avoir beaucoup plus de pouvoirs (hôpitaux, collectivités uniques).",p:{at:2,li:2,vi:1}},
+ {th:"ins",q:"Il faut supprimer une grande partie des agences de l’État.",p:{du:2,li:2,lp:1}},
+
+ {th:"san",q:"Il faut supprimer les Agences régionales de santé (ARS).",p:{lp:2,li:2}},
+ {th:"san",q:"L’assurance maladie obligatoire doit être ouverte à des assureurs privés en concurrence.",p:{li:2,to:-2,ro:-1,ar:-1}},
+ {th:"san",q:"Il faut créer des centres de santé et recruter des médecins salariés pour lutter contre les déserts médicaux.",p:{to:2,ze:2,ar:1,ro:1}},
+ {th:"san",q:"Il faut garantir un hôpital avec urgences à moins de 45 minutes et stopper les fermetures de maternités.",p:{du:2,lp:2,ar:2}},
+
+ {th:"ecole",q:"L’uniforme doit être obligatoire à l’école.",p:{lp:2,du:2,ph:1}},
+ {th:"ecole",q:"Les salaires des enseignants doivent augmenter d’au moins 15 %.",p:{ph:2,li:2,du:2,to:2,gl:1,lp:1}},
+ {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2}},
+ {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2}},
+ {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2}},
+ {th:"ecole",q:"Il faut instaurer un service civique obligatoire pour les jeunes.",p:{gl:2,me:2}},
+
+ {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2}},
+ {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2}},
+ {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2}},
+ {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1}}
+];
+QS.forEach((x,i)=>{x.id=i;const p={};for(const k in x.p)p[MK[k]]=x.p[k];x.p=p});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Tire n questions (multiple de 10) en répartissant à égalité entre les 10 thèmes
+function draw(n){
+  const per=n/10,out=[];
+  QTH.forEach(t=>{out.push(...shuffle(QS.filter(x=>x.th===t[0])).slice(0,per))});
+  return shuffle(out);
+}
+// answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
+const K=3;
+const SIM=[1,0.7,0.35,0.1,0];
+function mScore(answers){
+  const res=MCANDS.map(c=>{
+    let s=0,d=0,known=0,agree=[],gap=[],unk=[];
+    answers.forEach(a=>{
+      const p=QS[a.id].p[c];
+      if(p===undefined){unk.push(a);return}
+      known++;d+=a.w;
+      const dist=Math.abs(a.u-p);
+      s+=a.w*SIM[dist];
+      (dist<=1?agree:gap).push({a,p});
+    });
+    const adj=(s+0.5*K)/(d+K);
+    return {c,pct:Math.round(adj*100),adj,known,total:answers.length,agree,gap,unk};
+  });
+  res.sort((x,y)=>y.adj-x.adj||x.c.localeCompare(y.c));
+  return res;
+}
+
+
+// [définition, avantages (arguments des partisans), inconvénients (arguments des opposants)] — même ordre que QS
+const EXPL3=[
+["L’ISF (impôt de solidarité sur la fortune) était un impôt annuel sur les gros patrimoines (plus de 1,3 M€). Supprimé en 2018, il a été remplacé par l’IFI, qui ne touche que l’immobilier.","Plus de justice fiscale ; des recettes supplémentaires pour l’État ; limite la concentration des richesses.","Risque de départ de contribuables et de capitaux à l’étranger ; rapporte peu par rapport à son coût de gestion ; peut freiner l’investissement."],
+["Ce sont des taxes payées par les entreprises avant même qu’elles fassent du bénéfice (CVAE, CFE…).","Entreprises plus compétitives, notamment l’industrie ; encourage l’investissement et l’embauche.","Réduit les recettes de l’État et des collectivités locales ; les entreprises qui ne gagnent pas d’argent en profitent peu."],
+["La dette publique dépasse 3 400 milliards d’euros (fin 2025). 100 Md€ d’économies représentent environ 6 % des dépenses publiques.","Réduit le déficit et la dette ; limite les intérêts payés chaque année ; redonne de la marge de manœuvre.","Risque de toucher des services publics ou des prestations ; peut ralentir l’économie à court terme."],
+["Environ 5,8 millions de personnes travaillent dans la fonction publique (État, hôpitaux, communes).","Fait baisser les dépenses de l’État ; peut inciter à moderniser et simplifier l’administration.","Peut dégrader les services (écoles, hôpitaux, administrations) ; difficile de choisir où supprimer sans dégâts."],
+["La règle d’or oblige l’État à ne pas dépenser plus qu’il n’encaisse, via une règle inscrite dans la Constitution.","Impose de la discipline budgétaire sur la durée ; rassure les créanciers de la France.","Réduit la marge de manœuvre en cas de crise ; peut conduire à des coupes brutales ; choix politique transféré à une règle rigide."],
+["Le Smic est le salaire minimum légal, environ 1 500 € net par mois à temps plein (décembre 2026).","Hausse du pouvoir d’achat des salariés les moins payés ; soutient la consommation.","Alourdit le coût du travail, surtout pour les petites entreprises ; risque de moins d’embauches ou de hausses de prix."],
+["Depuis 2000, la durée légale du travail est de 35 heures par semaine ; au-delà, ce sont des heures supplémentaires.","Plus de temps travaillé, donc plus de production et de revenus possibles ; plus de souplesse pour les entreprises.","Réduit le temps de repos et de vie personnelle ; peut dégrader les conditions de travail."],
+["Ce sont les heures travaillées au-delà de 35 h. Les défiscaliser, c’est ne pas les taxer.","Augmente le revenu de ceux qui en font ; encourage à travailler plus.","Coûte des recettes à l’État ; peut inciter à remplacer des embauches par des heures supplémentaires."],
+["Cela peut passer par des droits de succession plus élevés ou par un impôt sur les gros patrimoines.","Réduit les inégalités ; finance des dépenses publiques ; limite la transmission des fortunes sur plusieurs générations.","Peut décourager l’épargne et l’investissement ; risque de départ à l’étranger ; pénalise la transmission de petites entreprises familiales."],
+["La TVA est une taxe sur ce qu’on achète (20 % sur les carburants ; depuis août 2025, aussi sur les abonnements d’électricité et de gaz).","Fait baisser les factures et le coût des déplacements ; soutient le pouvoir d’achat.","Coûte des milliards à l’État ; réduit l’incitation à économiser l’énergie ; profite aussi aux plus aisés."],
+["Nationaliser, c’est faire racheter les banques par l’État.","L’État peut orienter le crédit vers l’intérêt général (logement, transition, PME) ; limite la spéculation.","Coût énorme de rachat ; risque de gestion politisée ; peut inquiéter les épargnants et les investisseurs."],
+["Les accords de libre-échange réduisent les droits de douane entre pays (ex. UE-Canada, UE-Mercosur).","Protège la production et l’agriculture nationales ; limite la concurrence jugée déloyale.","Risque de hausse des prix pour les consommateurs ; possibles représailles contre nos exportations ; conflit avec les règles de l’UE."],
+["L’allocation chômage dure aujourd’hui au maximum 18 mois pour les moins de 55 ans (15 mois après une rupture conventionnelle, depuis septembre 2026).","Incite à reprendre plus vite un emploi ; réduit les dépenses d’assurance chômage.","Fragilise ceux qui ne retrouvent pas d’emploi à temps ; risque de pousser vers des emplois mal adaptés."],
+["Il existe plusieurs aides (RSA, prime d’activité, aides au logement…). L’idée est de les fusionner en une seule, plafonnée.","Simplifie les démarches ; fait en sorte que travailler rapporte toujours plus ; lutte contre le non-recours.","Des foyers fragiles pourraient y perdre ; un plafond peut pénaliser les familles nombreuses ; réforme complexe à mettre en œuvre."],
+["Les cotisations sociales sont prélevées sur le salaire pour financer retraites, santé et chômage.","Augmente le salaire net ; baisse le coût du travail pour les employeurs.","Il faut compenser le manque (impôts ou économies) ; peut affaiblir le financement de la protection sociale."],
+["Un jour de carence est un jour d’arrêt maladie non indemnisé (3 jours dans le privé, 1 jour dans le public).","Réduit les arrêts courts et les dépenses de l’assurance maladie.","Pénalise les malades aux revenus modestes ; peut pousser à venir travailler malade et contaminer les collègues."],
+["La réforme de 2023 relève progressivement l’âge légal de départ vers 64 ans ; son application a été suspendue jusqu’en 2028 pour certaines générations.","Améliore l’équilibre financier du système de retraites ; reflète l’allongement de l’espérance de vie.","Fait travailler plus longtemps, ce qui est dur dans les métiers physiques ; pénalise ceux qui ont commencé tôt ou en mauvaise santé."],
+["Avant la réforme de 2010, on pouvait partir à 60 ans.","Plus de temps à la retraite en bonne santé ; libère des emplois pour les jeunes (selon ses partisans).","Coûte cher au système (cotisations ou impôts plus élevés) ; l’espérance de vie a beaucoup augmenté depuis."],
+["Aujourd’hui, les retraites fonctionnent par répartition : les cotisations des actifs paient les pensions actuelles. La capitalisation consiste à placer son argent pour le toucher plus tard.","Rendement possible plus élevé ; diversifie le financement des retraites ; épargne disponible pour l’investissement.","Risque de pertes avec les marchés ; avantage surtout aux plus aisés ; moins de solidarité entre générations et entre revenus."],
+["Indexer les pensions sur l’inflation, c’est les faire augmenter au moins comme les prix.","Protège le pouvoir d’achat des retraités ; garantit un niveau de vie stable.","Coûte cher à l’État ; pèse sur les actifs et les générations futures."],
+["Pour une retraite complète, il faut cotiser un certain nombre de trimestres (environ 43 ans aujourd’hui).","Rend le système plus équilibré quand on vit plus longtemps ; règle automatique, sans réforme à chaque fois.","Fait travailler plus longtemps ; peu juste pour les métiers pénibles ou les carrières hachées."],
+["Certains métiers usent le corps (port de charges, travail de nuit, postures…). Les carrières longues concernent ceux qui ont commencé à travailler jeunes.","Plus de justice pour ceux qui ont une espérance de vie en bonne santé plus courte ; reconnaît les efforts de carrière.","Difficile de définir qui a droit à quoi ; coûte cher ; risque de dispositifs complexes."],
+["Le droit du sol permet à un enfant né en France de parents étrangers de devenir français sous conditions (par exemple à 18 ans s’il y vit depuis 5 ans).","Lie la nationalité à la filiation ; fait de l’accès à la nationalité un choix plus encadré.","Remet en cause un principe ancien de la tradition républicaine ; peut laisser des enfants nés et élevés en France sans nationalité ; pose des questions d’intégration."],
+["Un quota fixe chaque année un nombre maximum d’entrées par catégorie (travail, famille…), voté par le Parlement.","Donne un contrôle démocratique sur les flux ; adapte l’immigration aux besoins du pays.","Difficile à appliquer pour l’asile et le regroupement familial (droits protégés) ; peut manquer de main-d’œuvre dans certains secteurs."],
+["Le regroupement familial permet à un étranger installé en France de faire venir son conjoint et ses enfants, sous conditions.","Réduit les entrées ; garantit que les familles aient de quoi vivre (logement, revenus).","Atteinte au droit de vivre en famille, protégé par les textes ; peut freiner l’intégration."],
+["Le droit d’asile protège les personnes persécutées dans leur pays. Aujourd’hui, on dépose sa demande une fois arrivé en France.","Évite des traversées dangereuses ; permet un tri avant l’arrivée.","Difficile à mettre en pratique et à concilier avec les traités internationaux ; certains demandeurs n’ont pas accès à un consulat."],
+["L’aide médicale d’État (AME) permet aux étrangers en situation irrégulière d’être soignés gratuitement (environ 1,4 Md€ par an de dépenses réelles).","Économies pour l’État ; décourage l’arrivée illégale (selon ses partisans).","Risque sanitaire (maladies non soignées, contagion) ; soins plus coûteux plus tard aux urgences."],
+["Environ 1 habitant sur 9 en France est immigré (11,6 % en 2025). Il y a une différence entre mieux contrôler les entrées et réduire le nombre d’immigrés déjà présents.","Réduit la pression sur les services publics et le logement ; répond à une demande d’une partie de l’opinion.","Les immigrés occupent des emplois dans des secteurs qui recrutent ; difficile à réaliser sans mesures lourdes."],
+["L’idée, dite « priorité » ou « préférence nationale », est de réserver certaines aides (logement, allocations) aux Français ou aux étrangers installés depuis longtemps.","Donne la priorité aux Français pour les aides ; limite l’attractivité de la France.","Discutée juridiquement (égalité devant la loi) ; peut pénaliser des familles étrangères installées et qui cotisent."],
+["Une peine plancher fixe une durée minimale de prison pour certains délits. Elles ont existé de 2007 à 2014.","Plus de fermeté, plus de lisibilité de la peine ; dissuasion.","Limite la liberté d’appréciation du juge ; peut aggraver la surpopulation carcérale ; effet dissuasif discuté."],
+["Les prisons françaises comptent près de 91 000 détenus pour environ 63 500 places (octobre 2026).","Applique mieux les peines ; réduit la surpopulation et améliore les conditions de détention.","Coûte cher (construction et fonctionnement) ; prend des années ; ne traite pas les causes de la délinquance."],
+["La légitime défense permet de répondre à une agression. Pour les policiers, un cadre spécifique existe depuis 2017.","Protège les forces de l’ordre dans leurs interventions ; clarifie le droit.","Peut affaiblir le contrôle des abus ; risque d’une moindre protection des citoyens."],
+["La perpétuité réelle serait une prison à vie sans libération possible. Aujourd’hui, la perpétuité s’accompagne d’une période de sûreté (18 ans, portée jusqu’à 22 ou 30 ans pour certains crimes).","Sanction maximale pour les crimes les plus graves ; protège la société à long terme.","Incompatible avec l’idée de réinsertion ; peut poser des problèmes avec le droit européen."],
+["Les étrangers condamnés peuvent déjà être expulsés dans certains cas, mais la loi protège ceux qui ont des liens familiaux forts ou une longue présence.","Sécurité accrue, message de fermeté ; moins de récidive sur le territoire.","Difficile à appliquer (pays qui refusent de reprendre leurs ressortissants) ; peut séparer des familles ; contraire à certaines protections juridiques."],
+["Un magistrat est un juge ou un procureur. La justice française est souvent jugée en manque de moyens.","Réduit les délais de jugement ; améliore le traitement des dossiers.","Coût pour l’État ; il faut du temps pour former les magistrats ; ne règle pas à lui seul les lenteurs."],
+["La sortie de l’UE (« Frexit ») : la France quitterait l’Union via l’article 50 du traité.","Retrouve la maîtrise de ses lois, de ses frontières et de son budget.","Perd l’accès simple au marché unique ; risques économiques et diplomatiques ; fin de certaines aides européennes."],
+["L’OTAN est l’alliance militaire des pays occidentaux (dont les États-Unis). La France a quitté son commandement intégré en 1966 et y est revenue en 2009.","Plus d’indépendance dans les décisions militaires ; moins d’alignement sur Washington.","Affaiblit les alliances et la coordination militaire ; moins d’influence au sein de l’alliance."],
+["Le budget de l’UE représente environ 1,1 % de la richesse des pays membres (1,13 % pour 2021-2027), financé par les États et des ressources propres.","Permet de financer des politiques communes (défense, climat, industrie) ; plus de poids face aux grandes puissances.","Coûte plus cher aux États, dont la France ; moins de contrôle national sur les dépenses."],
+["Cela veut dire déléguer plus de politiques à l’échelle européenne (défense, dette, industrie).","Plus de poids face aux États-Unis ou à la Chine ; actions communes plus efficaces.","Moins de souveraineté nationale ; décisions plus éloignées des citoyens."],
+["Aujourd’hui, le droit européen prime sur la loi nationale, mais pas sur la Constitution.","Plus de souveraineté pour le Parlement et le peuple français.","Conflit avec les traités que la France a signés ; peut fragiliser le marché unique et la coopération."],
+["Le RIC (référendum d’initiative citoyenne) permet aux citoyens de proposer ou d’abroger une loi, ou de révoquer un élu, s’ils recueillent assez de signatures. Il existe en Suisse. En France, un référendum d’initiative partagée (RIP) existe déjà, sous conditions.","Plus de démocratie directe ; rapproche les citoyens des décisions.","Risque de simplifier des sujets complexes ; peut être utilisé par des groupes organisés ; menace pour des droits de minorités."],
+["Aujourd’hui, les députés sont élus au scrutin majoritaire à deux tours par circonscription. À la proportionnelle, les sièges sont répartis selon les voix des partis.","Meilleure représentation de tous les courants ; moins de voix « perdues ».","Majorités plus difficiles à former ; peut rendre le gouvernement moins stable ; lien local avec un député plus faible."],
+["La Constitution de la Ve République date de 1958 et donne de grands pouvoirs au président.","Rééquilibre les pouvoirs ; modernise les institutions.","Risque d’instabilité ; la Constitution actuelle a prouvé sa solidité ; changement long et incertain."],
+["Aujourd’hui, un gouvernement tombe par une motion de censure ou s’il démissionne.","Renforce la responsabilité des gouvernants ; encourage à tenir ses promesses.","Peut créer de l’instabilité politique ; difficile de mesurer objectivement un « échec »."],
+["La décentralisation transfère des compétences de l’État vers les collectivités (communes, départements, régions).","Décisions plus proches du terrain ; adaptées aux réalités locales.","Risque d’inégalités entre territoires ; peut complexifier la gouvernance et les budgets locaux."],
+["Les agences de l’État sont des organismes publics chargés d’une mission précise (énergie, emploi, culture…). Il en existe plusieurs centaines.","Économies et simplification ; moins de doublons administratifs.","Perte d’expertise ou de continuité de certaines politiques ; risque de nouvelles structures à la place."],
+["Les ARS (agences régionales de santé) organisent les soins dans chaque région : hôpitaux, médecins, prévention.","Allège une couche administrative jugée lourde ; réduit les coûts de gestion.","Risque de perdre la coordination régionale des soins ; il faut que quelqu’un assure leurs missions."],
+["L’Assurance maladie (la Sécu) rembourse les soins ; elle est publique et obligatoire. L’ouvrir au privé, c’est laisser des assureurs privés la concurrencer.","Choix pour les assurés ; concurrence qui peut faire baisser les coûts.","Risque de tri selon l’état de santé ou les revenus ; plus d’inégalités d’accès aux soins ; frais de gestion plus élevés."],
+["Les déserts médicaux sont des zones avec trop peu de médecins. Un centre de santé emploie des médecins salariés (par une collectivité) plutôt que libéraux.","Attire les jeunes médecins qui veulent un salaire ; offre des soins dans les zones délaissées.","Coûte de l’argent public ; ne suffit pas s’il manque des médecins au total ; peut être mal accepté par les médecins libéraux."],
+["Dans certains territoires, des urgences et maternités ferment faute de personnel.","Garantit un accès aux soins urgents partout ; rassure les territoires isolés.","Coûte en personnel et en moyens ; maintenir de petits services peut être moins sûr qu’un grand centre."],
+["Une tenue identique pour tous les élèves, comme dans plusieurs pays.","Égalité visible entre élèves ; moins de pression des marques ; sentiment d’appartenance.","Coût pour les familles ; atteinte à la liberté d’expression ; efficacité contre les inégalités discutée."],
+["Le salaire est un enjeu d’attractivité du métier d’enseignant.","Rend le métier plus attractif ; aide à recruter et à garder les enseignants.","Coûte plusieurs milliards d’euros par an ; peut ne pas suffire sans améliorer les conditions de travail."],
+["Les classes sont souvent plus nombreuses en France que dans d’autres pays européens.","Meilleur suivi de chaque élève ; plus de calme en classe.","Exige plus d’enseignants et de salles ; coûte cher ; effet sur les résultats discuté."],
+["Parcoursup est la plateforme où les lycéens postulent aux formations après le bac.","Met fin à un système jugé opaque et stressant ; peut ouvrir la voie à un accès plus libre.","Il faut un autre système d’affectation ; sans sélection, risque de surcharge de certaines filières."],
+["Les « savoirs fondamentaux » (lire, écrire, compter) sont jugés en baisse dans les enquêtes internationales.","Des bases plus solides pour tous les élèves ; réponse à la baisse du niveau constatée.","Moins de place pour les autres matières (arts, sciences, langues) ; ne règle pas les inégalités sociales."],
+["Le service civique est aujourd’hui volontaire (de 16 à 25 ans, plusieurs mois en association ou en institution).","Renforce l’engagement et la cohésion ; donne une expérience aux jeunes.","Coûte des milliards d’euros ; limite la liberté individuelle ; difficile à organiser pour toute une classe d’âge."],
+["Environ 70 % de l’électricité française vient du nucléaire.","Électricité peu carbonée et pilotable ; indépendance énergétique ; emplois industriels.","Coût élevé et longs délais de construction ; déchets radioactifs ; risques d’accident."],
+["L’État aide aujourd’hui financièrement le solaire et l’éolien (tarifs garantis, subventions).","Économies pour l’État ; répond aux critiques sur leur coût et leur intermittence.","Ralentit le développement des renouvelables ; risque de ne pas atteindre les objectifs climatiques."],
+["Sortir du nucléaire, c’est fermer progressivement les centrales (environ deux tiers de l’électricité) pour les remplacer par des renouvelables.","Réduit les risques d’accident et les déchets ; développe des énergies renouvelables.","Perd une électricité peu carbonée et pilotable ; coût et emplois en jeu ; risque de recourir au gaz."],
+["Un plan d’investissement public massif (isolation des logements, renouvelables, transports…) pour réduire les émissions de CO₂.","Réduit les émissions ; crée des emplois ; baisse les factures d’énergie à long terme.","Se pose la question du financement (dette ou impôts) ; résultats étalés dans le temps ; risque de gaspillage."]
+];
+
+const SRC={"0": {"n": "Aujourd’hui, l’IFI porte sur le patrimoine immobilier net supérieur à 1,3 M€. Un bilan du Sénat (2019) notait que l’IFI 2018 avait rapporté plus que prévu, mais que l’ISF 2017, plus dynamique qu’attendu, avait renchéri le coût de la réforme.", "l": [["Sénat : bilan ISF/IFI", "https://www.senat.fr/rap/r19-042-1/r19-042-15.html"], ["economie.gouv.fr : l’IFI", "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/comment-fonctionne-limpot-sur-la"]]}, "1": {"n": "Selon le Conseil d’analyse économique cité par la Cour des comptes (2020), les impôts de production représentent 2,1 % du PIB, deuxième niveau le plus élevé d’Europe. Un rapport du Sénat (2026) juge qu’ils pèsent sur les entreprises indépendamment de leur résultat et recommande de poursuivre l’allègement des impôts les plus distorsifs.", "l": [["Cour des comptes (2020)", "https://www.ccomptes.fr/sites/default/files/2023-10/20201014-synthese-Adapter-fiscalite-entreprises-economie-mondiale-numerisee.pdf"], ["Sénat (2026)", "https://www.senat.fr/rap/r25-942/r25-942_mono.html"]]}, "2": {"n": "Fin 2025 : dépenses publiques 1 714 Md€ (57,3 % du PIB), déficit 152,5 Md€ (5,1 % du PIB), dette 3 460,5 Md€ (environ 115,7 % du PIB). 100 Md€ représentent donc environ 5,8 % des dépenses.", "l": [["Insee : comptes des administrations publiques 2025", "https://www.insee.fr/fr/statistiques/8997691"]]}, "3": {"n": "Fin 2024, la fonction publique compte 5,85 millions d’agents : environ 2,58 M à l’État, 2,02 M dans les collectivités et 1,25 M à l’hôpital ; les effectifs ont augmenté de 0,6 % sur un an.", "l": [["Rapport annuel sur la fonction publique 2026", "https://www.fonction-publique.gouv.fr/toutes-les-publications/rapport-annuel-sur-letat-de-la-fonction-publique-edition-2026"], ["Insee : emploi public 2024", "https://www.insee.fr/fr/statistiques/8732435"]]}, "4": {"n": "Le traité budgétaire européen (TSCG, art. 3) impose déjà des comptes publics en équilibre ou en excédent (Conseil constitutionnel, décision de 2012). Selon un rapport du Sénat (2024), aucun budget n’a été adopté à l’équilibre depuis 1975.", "l": [["Conseil constitutionnel, 2012", "https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2012-653-dc-du-9-aout-2012-communique-de-presse"], ["Sénat (2024)", "https://www.senat.fr/rap/a24-109/a24-109_mono.html"]]}, "5": {"n": "Depuis le 1er décembre 2026 : 12,51 € brut de l’heure, soit 1 897,35 € brut et environ 1 502 € net par mois à temps plein.", "l": [["Insee : montants du Smic", "https://www.insee.fr/fr/statistiques/1375188"], ["Insee : Smic net mensuel", "https://www.insee.fr/fr/statistiques/serie/000879878"]]}, "6": {"n": "La durée légale est de 35 heures par semaine pour un temps complet. Ce n’est ni un minimum ni un maximum : des heures supplémentaires sont possibles dans les limites du Code du travail.", "l": [["Ministère du Travail : durée légale", "https://travail-emploi.gouv.fr/la-duree-legale-du-travail"]]}, "7": {"n": "Les heures supplémentaires donnent déjà lieu à une majoration de salaire et à une exonération de cotisations salariales. La question porte donc sur l’ampleur de l’exonération fiscale et sociale.", "l": [["Ministère du Travail", "https://travail-emploi.gouv.fr/les-heures-supplementaires-definition-et-limites"], ["Urssaf", "https://www.urssaf.fr/accueil/employeur/beneficier-exonerations/exonerations-heures/reduction-cotisations-salariales.html"]]}, "8": {"n": "Le barème des successions en ligne directe compte sept tranches, de 5 % à 45 %. Selon la Cour des comptes (2025), la fiscalité du patrimoine ne corrige pas efficacement les inégalités, et le barème des successions hors ligne directe est plus lourd que dans la plupart des pays de l’OCDE.", "l": [["impots.gouv.fr : barème", "https://www.impots.gouv.fr/particulier/questions/comment-dois-je-calculer-les-droits-de-succession"], ["Cour des comptes (2025)", "https://www.ccomptes.fr/sites/default/files/2025-11/20251201-rapport-particulier-4-Corriger-les-principales-distorsions-de-l-imposition-du-patrimoine.pdf"]]}, "9": {"n": "La Cour des comptes (CPO, 2023) relève que les baisses de TVA coûtent cher, que leur effet sur les prix est incertain et qu’une large part est captée par les entreprises ; en euros, les ménages aisés gagnent davantage. Pour les carburants, une baisse n’est pas possible en l’état du droit européen. Lors d’une audition au Sénat (2026), le gouvernement a chiffré à 10-15 Md€ par an un taux de 5,5 % sur l’énergie.", "l": [["Cour des comptes : la TVA est-elle un impôt juste ?", "https://www.ccomptes.fr/fr/publications/la-tva-est-elle-un-impot-juste"], ["Sénat (2026)", "https://extranet.gslb.senat.fr/rap/a26-157-2/a26-157-27.html"]]}, "11": {"n": "CETA (UE-Canada, appliqué depuis 2017) : près de 98 % des barrières tarifaires levées ; économies de droits de douane des exportateurs français de 33,5 M€ en 2024. Mercosur : la suppression ou la réduction des droits de douane représenterait environ 4 Md€ par an pour les exportations européennes.", "l": [["Direction générale du Trésor : CETA", "https://www.tresor.economie.gouv.fr/Pays/CA/ceta"], ["Toute l’Europe : UE-Mercosur", "https://www.touteleurope.eu/economie-et-social/10-chiffres-cles-pour-comprendre-l-accord-de-libre-echange-ue-mercosur/"]]}, "12": {"n": "Durée maximale : 18 mois (548 jours) pour les moins de 55 ans. Depuis le 1er septembre 2026, elle est de 15 mois après une rupture conventionnelle.", "l": [["Unédic : règles du 1er septembre 2026", "https://www.unedic.org/actualites/assurance-chomage-ce-qui-change-le-1er-septembre-2026"], ["Unédic : durée d’indemnisation", "https://www.unedic.org/la-reglementation/fiches-thematiques/duree-dindemnisation"]]}, "13": {"n": "Selon un rapport du Sénat (2025), le projet d’allocation sociale unifiée vise à rapprocher les bases de ressources et les barèmes du RSA, de la prime d’activité et des aides au logement, et non à les fusionner. Un sénateur l’a qualifié de « réforme d’austérité sociale déguisée » (question écrite, avril 2026).", "l": [["Sénat : prime d’activité (2025)", "https://www.senat.fr/rap/r25-728/r25-728_mono.html"], ["Sénat : question écrite (2026)", "https://www.senat.fr/questions/base/2026/qSEQ260408597.html"]]}, "15": {"n": "Dans le privé, l’Assurance maladie verse les indemnités après 3 jours de carence. Selon une évaluation de la Cour des comptes, l’indemnisation du délai de carence n’augmente pas la probabilité d’avoir un arrêt et réduit leur durée totale ; deux tiers des salariés du privé sont couverts par la prévoyance de leur employeur.", "l": [["Ameli : indemnités journalières", "https://www.ameli.fr/assure/remboursements/indemnites-journalieres-maladie-maternite-paternite/indemnites-journalieres-pour-maladie/arret-maladie-salarie"], ["Cour des comptes : évaluation", "https://www.ccomptes.fr/fr/plateformes-citoyennes/plateforme-evaluations-politique-publique/explorer-evaluations/leffet-du-0"]]}, "16": {"n": "La loi de financement de la Sécurité sociale pour 2026 (art. 105) suspend la réforme de 2023 : l’âge légal est gelé à 62 ans et 9 mois du 1er septembre 2026 au 1er janvier 2028 pour certaines générations ; il atteint 64 ans pour la génération 1969.", "l": [["Info Retraite : âge légal", "https://www.info-retraite.fr/portail-info/home/reforme-des-retraites---age-lega.html"], ["Sénat (PLF 2027)", "https://www.senat.fr/rap/l26-156-325/l26-156-3253.html"]]}, "18": {"n": "Selon le Conseil d’orientation des retraites (déc. 2025), la répartition offre un rendement moyen égal à la croissance de l’économie, alors que la capitalisation dépend des marchés financiers, plus volatils, et supporte des frais de gestion. Le Comité de suivi des retraites, cité par le COR, estime que la capitalisation ne peut pas répondre à court terme au déséquilibre du système.", "l": [["COR : note de présentation (déc. 2025)", "https://www.cor-retraites.fr/sites/default/files/2025-12/Doc_01_Note%20de%20pr%C3%A9sentation%20g%C3%A9n%C3%A9rale.pdf"]]}, "20": {"n": "Pour la génération 1969 et suivantes : 172 trimestres (43 ans) pour le taux plein et un âge légal de 64 ans.", "l": [["Info Retraite : âge légal et trimestres", "https://www.info-retraite.fr/portail-info/home/reforme-des-retraites---age-lega.html"]]}, "21": {"n": "Le compte professionnel de prévention (C2P) couvre six facteurs de risques et permet de cumuler jusqu’à 100 points. La retraite anticipée pour carrière longue suppose au moins 5 trimestres validés avant la fin de l’année des 21 ans.", "l": [["Info Retraite : pénibilité", "https://www.info-retraite.fr/portail-info/fiches/penibilite"], ["Info Retraite : carrière longue", "https://www.info-retraite.fr/portail-info/fiches/carriere-longue"]]}, "22": {"n": "Article 21-7 du Code civil : l’enfant né en France de parents étrangers devient français à sa majorité s’il y réside et y a résidé au moins 5 ans depuis ses 11 ans. Il peut le demander dès 16 ans (art. 21-11).", "l": [["Légifrance : art. 21-7", "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039366780"], ["Légifrance : art. 21-11", "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419871"]]}, "23": {"n": "En janvier 2024, le Conseil constitutionnel a admis un débat annuel du Parlement sur l’immigration, mais a censuré en partie, sur le fond, la fixation par le Parlement du nombre d’étrangers admis. Le rapporteur du texte à l’Assemblée (2023) estimait qu’une révision de la Constitution serait nécessaire pour instaurer des quotas.", "l": [["Conseil constitutionnel : décision 2023-863 DC", "https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2023-863-dc-du-25-janvier-2024-communique-de-presse"], ["Assemblée nationale (2023)", "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L16B1943-t2.html"]]}, "24": {"n": "Conditions actuelles : un an de séjour régulier, un logement adapté et des ressources stables au moins équivalentes au Smic. Le Conseil constitutionnel rappelle que les étrangers en séjour stable et régulier ont droit à une vie familiale normale. En 2024, il a censuré, pour un motif de procédure (cavalier législatif), l’allongement du délai de séjour voté par le Parlement.", "l": [["Sénat : le regroupement familial", "https://www.senat.fr/lc/lc158/lc158_mono.html"], ["Conseil constitutionnel : commentaire", "https://qpc360.conseil-constitutionnel.fr/commentaire-decision-2006-539-dc-0"], ["Assemblée nationale : décision de 2024", "https://presidence.assemblee-nationale.fr/activites/presse/36687"]]}, "25": {"n": "L’Ofpra a enregistré 145 210 demandes de protection en 2025 (-5,5 %). Son taux de protection est de 41,2 % ; en incluant les décisions de la CNDA, le taux synthétique est de 52,1 %.", "l": [["Ofpra : bilan 2025", "https://www.ofpra.gouv.fr/actualites/bilan-2025-de-lofpra-une-activite-record-et-des-evolutions-contrastees"], ["Ministère de l’Intérieur : asile 2025", "https://www.immigration.interieur.gouv.fr/publications/chiffres-de-limmigration-en-france/demandes-dasile-pour-lannee-2025"]]}, "26": {"n": "Dépenses réelles d’AME : 1 387 M€ en 2024 ; 1 432 M€ prévus en 2026 pour l’AME de droit commun, pour environ 462 000 bénéficiaires (mars 2025). Le rapporteur spécial du Sénat souhaite la réformer ; selon lui, la hausse tient désormais au coût des soins plus qu’au nombre de bénéficiaires.", "l": [["Sénat : PLF 2026, santé", "https://www.senat.fr/rap/a25-142-4/a25-142-4_mono.html"], ["Sénat : PLF 2027, santé", "https://www.senat.fr/rap/l26-156-328/l26-156-328_mono.html"]]}, "27": {"n": "Insee 2025 : 8,0 millions d’immigrés (11,6 % de la population), dont 2,6 millions ont acquis la nationalité française ; 6,3 millions d’étrangers (9,1 %). L’Insee signale une rupture de série en 2024 liée à une amélioration de la collecte du recensement.", "l": [["Insee : immigrés et étrangers", "https://www.insee.fr/fr/statistiques/3633212"], ["Insee : note sur la rupture de série", "https://www.insee.fr/fr/statistiques/fichier/2383177/Note_methodo_rupture_serie_immigration.pdf"]]}, "29": {"n": "Les peines planchers (2007-2014) ont été abrogées par la loi du 15 août 2014. Des rapports de l’Inspection générale de la justice et du Sénat, cités à l’Assemblée, concluent qu’elles n’ont pas fait baisser la récidive. Un rapport de l’Assemblée (2023) nuance : elles ont pu en ralentir la progression, et leur abrogation sans remplacement n’a pas réglé le problème.", "l": [["Assemblée nationale (2025)", "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B1586.html"], ["Assemblée nationale (2023)", "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L16B0863.html"]]}, "30": {"n": "Au 1er octobre 2026 : 90 937 détenus pour 63 452 places opérationnelles, soit 143,3 % de densité (178 % en maisons d’arrêt) ; 8 959 matelas au sol. La Cour des comptes évalue à 5,5 Md€ le coût annuel de l’exécution des peines (2025).", "l": [["Ministère de la Justice : mesure de l’incarcération", "https://www.justice.gouv.fr/sites/default/files/2026-11/mesure_mensuelle_01102026.pdf"], ["Sénat : PLF 2027, administration pénitentiaire", "https://www.senat.fr/rap/a26-162-6/a26-162-6_mono.html"], ["Cour des comptes (2026)", "https://www.ccomptes.fr/sites/default/files/2026-11/20261201-note-thematique-Execution-des-sanctions-penales.pdf"]]}, "31": {"n": "L’article L. 435-1 du Code de la sécurité intérieure (loi du 28 février 2017) autorise policiers et gendarmes à faire usage de leurs armes en cas d’absolue nécessité et de manière strictement proportionnée, dans des cas listés. Des propositions de loi visent soit à l’abroger, soit à instaurer une présomption d’usage légitime de l’arme.", "l": [["Légifrance : art. L. 435-1", "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034107970"], ["Assemblée nationale : proposition de loi n° 691", "https://www.assemblee-nationale.fr/dyn/17/amendements/0691/AN/39"]]}, "32": {"n": "Aujourd’hui, la perpétuité comporte une période de sûreté de 18 ans, que la cour d’assises peut porter à 22 ans, et jusqu’à 30 ans pour certains crimes.", "l": [["Conseil constitutionnel : décision 2018-742 QPC", "https://www.conseil-constitutionnel.fr/decision/2018/2018742QPC.htm"], ["Conseil constitutionnel : commentaire 2015-501 QPC", "https://qpc360.conseil-constitutionnel.fr/commentaire-decision-2015-501-qpc"]]}, "33": {"n": "Un étranger mineur est protégé de toute expulsion ; les articles L. 631-2 et L. 631-3 du Ceseda protègent d’autres catégories (liens familiaux, longue résidence, état de santé…). Des propositions de loi visent à réduire ces protections.", "l": [["Assemblée nationale (2024)", "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_lois/l17b0474_rapport-fond.pdf"], ["Sénat (2023)", "https://www.senat.fr/rap/l22-433/l22-43311.html"]]}, "34": {"n": "En France, on compte 11,3 juges professionnels pour 100 000 habitants, contre une médiane européenne de 17,6. Le plan 2023-2027 prévoit 1 500 magistrats supplémentaires ; le budget de la Justice est de 10,7 Md€ en 2026.", "l": [["Sénat : PLF 2026, justice", "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html"]]}, "35": {"n": "L’article 50 du traité sur l’UE est la procédure légale de retrait : notification, puis deux ans de négociation, prorogeables à l’unanimité. À titre de comparaison, un rapport du Sénat (2019) évaluait à 7,7 Md€ par an la perte de richesse pour la France en cas de Brexit sans accord (c’est le coût du Brexit britannique, pas d’un départ de la France).", "l": [["Sénat : le Brexit et l’article 50", "https://www.senat.fr/rap/r15-656/r15-656_mono.html"], ["Sénat : « Brexit : tous perdants »", "https://www.senat.fr/rap/r19-049/r19-049_mono.html"]]}, "36": {"n": "La France a quitté le commandement militaire intégré de l’OTAN en 1966 sans quitter l’Alliance, au nom de l’indépendance nationale et du contrôle de sa dissuasion nucléaire, puis l’a réintégré à partir de 2009.", "l": [["Ministère des Armées", "https://www.colsbleus.defense.gouv.fr/fr/il-etait-une-fois-lotan-plus-de-75-ans-de-solidarite-strategique"], ["Assemblée nationale (2023)", "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L16B2651.html"]]}, "37": {"n": "Cadre 2021-2027 : environ 1,13 % du revenu national brut de l’UE. Proposition 2028-2034 : 1 985 Md€ (1,26 %). Selon la direction du budget citée par le Sénat, la contribution annuelle moyenne de la France passerait de 26 à 36 Md€ (42 Md€ sans nouvelles ressources propres). Pour 2027 : 30,9 Md€.", "l": [["Sénat : PLF 2027, affaires européennes", "https://www.senat.fr/rap/l26-156-22/l26-156-228.html"], ["Toute l’Europe : contribution de la France", "https://www.touteleurope.eu/economie-et-social/budget-combien-versent-la-france-et-les-autres-pays-a-l-union-europeenne/"]]}, "39": {"n": "Pour le Conseil constitutionnel, la primauté du droit de l’Union ne s’applique pas à l’égard de la Constitution française. Le Conseil d’État reconnaît en revanche la primauté du droit de l’Union sur la loi.", "l": [["Conseil constitutionnel", "https://www.conseil-constitutionnel.fr/la-constitution/quel-rapport-a-l-europe-fixe-la-constitution"], ["Conseil d’État", "https://conseil-etat.fr/site/actualites/discours-et-interventions/le-conseil-d-etat-et-le-droit-europeen-et-international"]]}, "40": {"n": "Le référendum d’initiative partagée (art. 11) suppose le soutien d’un cinquième des parlementaires et d’un dixième des électeurs inscrits, sur des sujets limités (organisation des pouvoirs publics, politique économique, sociale ou environnementale). Un RIC irait plus loin en donnant l’initiative directement aux citoyens.", "l": [["Conseil constitutionnel : le RIP", "https://www.conseil-constitutionnel.fr/dossier-referendum-d-initiative-partagee-rip"], ["Ministère de l’Intérieur : le RIP", "https://www.referendum.interieur.gouv.fr/comment-ca-marche.html"]]}, "43": {"n": "Selon l’article 49 de la Constitution, une motion de censure doit être signée par un dixième des députés. Selon l’article 50, si elle est adoptée, ou si l’Assemblée désapprouve le programme du gouvernement, le Premier ministre remet la démission du gouvernement.", "l": [["Constitution : articles 49 et 50", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur"]]}};
+
+// ---------- Match ton président : interface ----------
+const LAB=["Pas du tout d’accord","Plutôt pas d’accord","Ni l’un ni l’autre","Plutôt d’accord","Tout à fait d’accord"];
+const LABP=["très opposé","plutôt opposé","nuancé","plutôt favorable","très favorable"];
+const TAGM={hollande:"pas candidat déclaré",tondelier:"vote des militants le 13 déc."};
+const M={phase:"start",N:0,qs:[],i:0,A:[],imp:false};
+
+function mStart(n){M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];M.imp=false;render4();window.scrollTo(0,0)}
+function mAnswer(u){
+  const q=M.qs[M.i];
+  M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:M.imp?2:1};
+  M.imp=false;M.i++;
+  if(M.i>=M.N)M.phase="result";
+  render4();window.scrollTo(0,0);
+}
+function mBack(){
+  if(M.i===0){M.phase="start"}else{M.i--;M.imp=!!(M.A[M.i]&&M.A[M.i].w===2)}
+  render4();window.scrollTo(0,0);
+}
+
+function render4(){
+  const r=document.getElementById("mroot");r.textContent="";
+  if(M.phase==="start")return mRenderStart(r);
+  if(M.phase==="quiz")return mRenderQuiz(r);
+  mRenderResult(r);
+}
+
+function mRenderStart(r){
+  const s=el("section");
+  s.appendChild(el("h2",null,"Match ton président"));
+  s.appendChild(el("p",{class:"hint"},"Réponds à des affirmations sur les grandes idées en débat. À la fin, on te dit quel candidat est le plus proche de tes réponses."));
+  s.appendChild(el("div",{class:"th",style:"margin-top:4px"},"Combien de questions ?"));
+  [[10,"10 questions","≈ 2 minutes · résultat approximatif"],[20,"20 questions","≈ 4 minutes · plus fiable"],[30,"30 questions","≈ 6 minutes · le plus précis"]].forEach(x=>{
+    const b=el("button",{class:"mbtn"});
+    b.appendChild(el("b",null,x[1]));b.appendChild(el("small",{class:"mhint"},x[2]));
+    b.onclick=()=>mStart(x[0]);s.appendChild(b);
+  });
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. Les questions sont tirées au hasard parmi 60, réparties entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). Tu peux passer n’importe quelle question."));
+  s.appendChild(el("p",{class:"expl",style:"margin:10px 0 0"},"🔒 Tes réponses sont anonymes et ne sont pas enregistrées : elles restent sur ton appareil, personne ne les voit, pas même moi, et tout disparaît quand tu fermes la page."));
+  r.appendChild(s);
+  const n=el("section",{class:"note"});
+  n.appendChild(el("p",null,"C’est un jeu, pas une consigne de vote. Le résultat repose sur mon résumé des programmes au 12 décembre 2026 : certaines positions sont manquantes ou déduites, et un programme peut évoluer."));
+  r.appendChild(n);
+}
+
+function mRenderQuiz(r){
+  const q=QS[M.qs[M.i].id],cur=M.A[M.i];
+  const s=el("section");
+  const top=el("div",{class:"mtop"});
+  top.appendChild(el("span",{class:"pp"},"Question "+(M.i+1)+" sur "+M.N));
+  const bk=el("button",{class:"link"},"← Retour");bk.onclick=mBack;top.appendChild(bk);
+  s.appendChild(top);
+  const pr=el("div",{class:"track",style:"margin:6px 0 12px"});
+  pr.appendChild(el("div",{class:"fill",style:"width:"+Math.round(M.i/M.N*100)+"%;background:var(--fg)"}));
+  s.appendChild(pr);
+  s.appendChild(el("div",{class:"th",style:"margin:0"},QTH.find(t=>t[0]===q.th)[1]));
+  s.appendChild(el("p",{class:"qq"},q.q));
+  const e=el("div",{class:"expl"});
+  const X=EXPL3[q.id];
+  e.appendChild(el("b",null,"C’est quoi ? "));e.appendChild(document.createTextNode(X[0]));
+  const pl=el("p",{class:"pc"});pl.appendChild(el("b",{class:"pl"},"＋ Arguments souvent avancés pour : "));pl.appendChild(document.createTextNode(X[1]));e.appendChild(pl);
+  const mo=el("p",{class:"pc"});mo.appendChild(el("b",{class:"mo"},"－ Arguments souvent avancés contre : "));mo.appendChild(document.createTextNode(X[2]));e.appendChild(mo);
+  const ai=el("p",{class:"qai"},"Synthèse rédigée par Claude (IA) à partir du débat public, non sourcée individuellement. Ce n’est ni un avis d’expert ni du journalisme.");e.appendChild(ai);
+  const sb=el("div",{class:"qsrc"});const SS=SRC[q.id];
+  if(SS){sb.appendChild(el("b",null,"📎 Ce que disent les sources publiques : "));sb.appendChild(document.createTextNode(SS.n));const ul=el("div",{class:"qsl"});SS.l.forEach(x=>ul.appendChild(el("a",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0])));sb.appendChild(ul)}
+  else sb.appendChild(el("span",{class:"qsn"},"📎 Pas encore de source publique citée pour cette question (travail en cours)."));
+  e.appendChild(sb);
+  s.appendChild(e);
+  const im=el("button",{class:"mbtn mstar","aria-pressed":M.imp},(M.imp?"★":"☆")+" Ce sujet compte beaucoup pour moi");
+  im.onclick=()=>{M.imp=!M.imp;render4()};
+  s.appendChild(im);
+  LAB.forEach((l,k)=>{
+    const u=k-2;
+    const b=el("button",{class:"mbtn","aria-pressed":!!(cur&&cur.u===u)},l);
+    b.onclick=()=>mAnswer(u);s.appendChild(b);
+  });
+  const sk=el("button",{class:"mbtn mskip","aria-pressed":!!(cur&&cur.skip)},"Je passe cette question");
+  sk.onclick=()=>mAnswer(null);s.appendChild(sk);
+  r.appendChild(s);
+}
+
+function mName(id){return NAMES[id]}
+const FAM={arthaud:"g",melenchon:"g",roussel:"g",glucksmann:"g",tondelier:"g",hollande:"g",attal:"c",philippe:"c",lisnard:"d",retailleau:"d",dupont:"s",lepen:"s",zemmour:"s",villepin:"h",polony:"h",riner:"h"};
+const FAML={g:"Gauche et écologistes",c:"Centre",d:"Droite",s:"Souverainistes et droite radicale",h:"Hors partis"};
+const FAMC={g:"#7a6bb0",c:"#4aa3a0",d:"#d19a3d",s:"#b5645a",h:"#8c8c8c"};
+function mNS(tag,at){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in at)e.setAttribute(k,at[k]);return e}
+function mDot(c){return el("span",{class:"dot",style:"background:"+COL(c)})}
+// Pour chaque réponse : le ou les candidats les plus proches (écart d’un cran au plus)
+function mAttrib(){
+  const per={};MCANDS.forEach(c=>per[c]=0);
+  let tot=0;const rows=[];
+  M.A.forEach((a,i)=>{
+    if(!a)return;
+    if(a.skip){rows.push({i,a,skip:true});return}
+    const q=QS[a.id];let dm=9,ws=[];
+    MCANDS.forEach(c=>{const p=q.p[c];if(p===undefined)return;const d=Math.abs(a.u-p);if(d<dm){dm=d;ws=[c]}else if(d===dm)ws.push(c)});
+    if(dm<=1&&ws.length){ws.forEach(c=>per[c]+=a.w/ws.length);tot+=a.w;rows.push({i,a,ws,dm})}
+    else rows.push({i,a,ws:[],dm})
+  });
+  return {per,tot,rows};
+}
+function mRound(vals){
+  const f=vals.map(v=>Math.floor(v)),r=100-f.reduce((x,y)=>x+y,0);
+  vals.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,r).forEach(x=>f[x[1]]++);
+  return f;
+}
+function mRenderMix(r,AT){
+  const s=el("section");
+  s.appendChild(el("h2",null,"Ton président idéal"));
+  if(AT.tot<=0){s.appendChild(el("p",{class:"hint"},"Aucun candidat n’est assez proche de tes réponses pour composer un profil."));return r.appendChild(s)}
+  s.appendChild(el("p",{class:"hint"},"Chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis. Le camembert montre d’où viennent tes convictions : on n’est pas toujours d’accord avec un seul candidat."));
+  let ent=MCANDS.map(c=>({c,v:AT.per[c]/AT.tot*100})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v||a.c.localeCompare(b.c));
+  const big=ent.filter(x=>x.v>=3),small=ent.filter(x=>x.v<3);
+  const slices=big.map(x=>({n:mName(x.c),col:COL(x.c),v:x.v}));
+  const so=small.reduce((t,x)=>t+x.v,0);
+  if(so>0)slices.push({n:"Autres ("+small.length+")",col:"#aaa",v:so});
+  const rd=mRound(slices.map(x=>x.v));slices.forEach((x,i)=>x.p=rd[i]);
+  const wrap=el("div",{class:"pie"});
+  const R=68,C=2*Math.PI*R;
+  const svg=mNS("svg",{viewBox:"0 0 200 200",role:"img","aria-label":"Répartition de ton président idéal"});
+  let off=0;
+  slices.forEach(x=>{
+    const len=x.v/100*C;
+    svg.appendChild(mNS("circle",{cx:100,cy:100,r:R,fill:"none",stroke:x.col,"stroke-width":28,"stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-off,transform:"rotate(-90 100 100)"}));
+    off+=len;
+  });
+  const t1=mNS("text",{x:100,y:98,"text-anchor":"middle","font-size":12,fill:"currentColor"});t1.textContent="Ton président";
+  const t2=mNS("text",{x:100,y:113,"text-anchor":"middle","font-size":12,fill:"currentColor"});t2.textContent="idéal";
+  svg.appendChild(t1);svg.appendChild(t2);
+  wrap.appendChild(svg);
+  const lg=el("ul",{class:"lg"});
+  slices.forEach(x=>{const li=el("li");li.appendChild(el("span",{class:"dot",style:"background:"+x.col}));li.appendChild(el("span",{class:"ln"},x.n));li.appendChild(el("b",null,x.p+" %"));lg.appendChild(li)});
+  wrap.appendChild(lg);
+  s.appendChild(wrap);
+  // familles
+  const fm={};ent.forEach(x=>{const f=FAM[x.c];fm[f]=(fm[f]||0)+x.v});
+  const fl=Object.keys(fm).sort((a,b)=>fm[b]-fm[a]);
+  const fr=mRound(fl.map(f=>fm[f]));
+  s.appendChild(el("div",{class:"th"},"Par famille politique (repère indicatif)"));
+  const bar=el("div",{class:"fbar"});
+  fl.forEach((f,i)=>bar.appendChild(el("span",{style:"width:"+fm[f]+"%;background:"+FAMC[f],title:FAML[f]})));
+  s.appendChild(bar);
+  const fg=el("ul",{class:"lg"});
+  fl.forEach((f,i)=>{const li=el("li");li.appendChild(el("span",{class:"dot",style:"background:"+FAMC[f]}));li.appendChild(el("span",{class:"ln"},FAML[f]));li.appendChild(el("b",null,fr[i]+" %"));fg.appendChild(li)});
+  s.appendChild(fg);
+  if(fl.length>=3&&fm[fl[0]]<55)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tes avis se répartissent entre plusieurs familles. Ton classement peut donc placer côte à côte des candidats éloignés ; ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats. Un candidat dont on connaît peu de positions est moins représenté ici."));
+  r.appendChild(s);
+}
+function mRenderThemes(r){
+  const s=el("section");
+  s.appendChild(el("h2",null,"Ton profil thème par thème"));
+  s.appendChild(el("p",{class:"hint"},"Pour chaque thème, le candidat le plus proche de tes réponses. Ça montre où tu te situes selon les sujets."));
+  let any=false;
+  QTH.forEach(t=>{
+    const ans=M.A.filter(a=>a&&!a.skip&&QS[a.id].th===t[0]);
+    if(!ans.length)return;
+    const sc=MCANDS.map(c=>{let sm=0,w=0,k=0;ans.forEach(a=>{const p=QS[a.id].p[c];if(p===undefined)return;sm+=a.w*SIM[Math.abs(a.u-p)];w+=a.w;k++});return {c,k,v:k?sm/w:-1}}).filter(x=>x.k>0).sort((a,b)=>b.v-a.v);
+    if(!sc.length)return;
+    any=true;
+    const best=sc.filter(x=>Math.abs(x.v-sc[0].v)<0.001);
+    const row=el("div",{class:"trow"});
+    row.appendChild(el("span",{class:"tn"},t[1]));
+    const who=el("span",{class:"tw"});
+    best.slice(0,3).forEach((x,i)=>{if(i)who.appendChild(document.createTextNode(" · "));who.appendChild(mDot(x.c));who.appendChild(document.createTextNode(" "+mName(x.c)))});
+    if(best.length>3)who.appendChild(document.createTextNode(" · +"+(best.length-3)));
+    row.appendChild(who);
+    row.appendChild(el("span",{class:"tp"},Math.round(sc[0].v*100)+" % · "+ans.length+" q."));
+    s.appendChild(row);
+  });
+  if(!any)return;
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"« q. » = nombre de questions répondues sur ce thème : avec 1 ou 2 questions, le résultat est indicatif."));
+  r.appendChild(s);
+}
+function mRenderAnswers(r,AT){
+  const s=el("section");
+  s.appendChild(el("h2",null,"Tes réponses, une par une"));
+  s.appendChild(el("p",{class:"hint"},"Pour chaque question : ce que tu as répondu et le(s) candidat(s) dont la position est la plus proche."));
+  const ul=el("ul",{class:"al"});
+  AT.rows.forEach(x=>{
+    const li=el("li");
+    li.appendChild(el("div",{class:"aq"},(x.i+1)+". "+QS[x.a.id].q));
+    if(x.skip){li.appendChild(el("div",{class:"ar"},"Question passée."));ul.appendChild(li);return}
+    li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()+(x.a.w===2?" ★":"")));
+    const w=el("div",{class:"aw"});
+    if(x.ws.length){
+      w.appendChild(document.createTextNode("Plus proche : "));
+      x.ws.slice(0,4).forEach((c,i)=>{if(i)w.appendChild(document.createTextNode(" · "));w.appendChild(mDot(c));w.appendChild(document.createTextNode(" "+mName(c)))});
+      if(x.ws.length>4)w.appendChild(document.createTextNode(" · +"+(x.ws.length-4)+" autres"));
+      w.appendChild(el("span",{class:"pp"},x.dm===0?" (même avis)":" (avis voisin)"));
+    }else w.appendChild(document.createTextNode("Aucun candidat proche de ton avis (position peu défendue ou inconnue)."));
+    li.appendChild(w);ul.appendChild(li);
+  });
+  s.appendChild(ul);
+  r.appendChild(s);
+}
+function mRenderResult(r){
+  const answered=M.A.filter(a=>a&&!a.skip);
+  const skipped=M.N-answered.length;
+  if(answered.length<3){
+    const s=el("section");
+    s.appendChild(el("h2",null,"Pas assez de réponses"));
+    s.appendChild(el("p",{class:"hint"},"Tu as passé presque toutes les questions : il faut au moins 3 réponses pour calculer un résultat."));
+    const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4()};s.appendChild(b);
+    return r.appendChild(s);
+  }
+  const res=mScore(answered);
+  const best=res[0];
+  const hero=el("section",{class:"hero"});
+  hero.appendChild(el("div",{class:"th",style:"margin:0"},"Le candidat le plus proche de tes réponses"));
+  const h=el("div",{class:"hname"});
+  h.appendChild(el("span",{class:"dot",style:"background:"+COL(best.c)}));h.appendChild(document.createTextNode(mName(best.c)));
+  hero.appendChild(h);
+  hero.appendChild(el("p",{class:"hpct"},best.pct+" % d’affinité avec tes réponses"));
+  if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
+  hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur "+best.known+" positions connues, sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":"")+")":"")+"."));
+  if(best.known<5)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de données sur ce candidat dans mes sources : prends ce résultat avec prudence."));
+  if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
+  const c2=res[1],c3=res[2];
+  if(c2&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
+  r.appendChild(hero);
+  const AT=mAttrib();
+  mRenderMix(r,AT);
+  mRenderThemes(r);
+
+  const pod=el("section");
+  pod.appendChild(el("h2",null,"Ton classement"));
+  pod.appendChild(el("p",{class:"hint"},"Affinité = proximité entre tes réponses et les positions connues du candidat. Ce n’est pas une intention de vote."));
+  res.forEach(x=>{
+    const b=el("div",{class:"bar"});
+    const nm=el("span",null,mName(x.c));
+    b.appendChild(nm);
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+COL(x.c)}));
+    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.pct+" %"));
+    pod.appendChild(b);
+  });
+  r.appendChild(pod);
+  mRenderAnswers(r,AT);
+
+  const det=el("section");
+  det.appendChild(el("h2",null,"Le détail par candidat"));
+  det.appendChild(el("p",{class:"hint"},"Touche un candidat pour voir où tu es d’accord (écart d’un cran ou moins) et où tu diffères."));
+  res.slice(0,5).concat(res.slice(5)).forEach((x,idx)=>{
+    const d=el("details",{class:"p"});
+    if(idx===0)d.setAttribute("open","");
+    const sm=el("summary");
+    sm.appendChild(el("span",{class:"dot",style:"background:"+COL(x.c)}));
+    sm.appendChild(el("span",{class:"pn"},mName(x.c)));
+    sm.appendChild(el("span",{class:"pp"},x.pct+" %"));
+    if(TAGM[x.c])sm.appendChild(el("span",{class:"pill"},TAGM[x.c]));
+    d.appendChild(sm);
+    const b=el("div",{class:"pb"});
+    const lst=(title,arr)=>{
+      b.appendChild(el("div",{class:"th"},title+" ("+arr.length+")"));
+      if(!arr.length){b.appendChild(el("p",{class:"st"},"Aucun."));return}
+      const u=el("ul");
+      arr.forEach(it=>{
+        const li=el("li",null,QS[it.a.id].q);
+        li.appendChild(el("br"));
+        li.appendChild(el("span",{class:"pp"},"Toi : "+LAB[it.a.u+2].toLowerCase()+" · Sa position : "+LABP[it.p+2]));
+        u.appendChild(li);
+      });
+      b.appendChild(u);
+    };
+    lst("Points communs",x.agree);
+    lst("Désaccords",x.gap);
+    b.appendChild(el("p",{class:"src"},"Position non trouvée dans mes sources sur "+x.unk.length+" de tes "+x.total+" réponses ; ces questions ne comptent pas pour ce candidat."));
+    d.appendChild(b);det.appendChild(d);
+  });
+  r.appendChild(det);
+
+  const act=el("section");
+  const again=el("button",{class:"mbtn"},"Rejouer");again.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};
+  act.appendChild(again);
+  const cp=el("button",{class:"mbtn"},"Copier mon résultat");
+  cp.onclick=()=>{
+    const nice=("Match ton président : "+mName(best.c)+" ("+best.pct+" %), puis "+mName(res[1].c)+" ("+res[1].pct+" %) et "+mName(res[2].c)+" ("+res[2].pct+" %) · "+M.N+" questions");
+    try{navigator.clipboard.writeText(nice).then(()=>{cp.textContent="Copié ✓"},()=>{cp.textContent="Copie impossible ici"})}catch(e){cp.textContent="Copie impossible ici"}
+  };
+  act.appendChild(cp);
+  r.appendChild(act);
+
+  const n=el("section",{class:"note"});
+  n.appendChild(el("p",null,"Calcul : pour chaque question, plus ton avis est proche de la position du candidat, plus il marque de points ; une question marquée « compte beaucoup » pèse double. Un écart d’un cran rapporte 70 % des points, deux crans 35 %, trois crans 10 %, quatre crans rien. Les questions sans position connue ne comptent pas pour ce candidat, mais un candidat dont on connaît peu de positions est légèrement tiré vers le milieu du classement, pour éviter qu’un score flatteur repose sur trop peu d’éléments. Le camembert et la liste « une par une » suivent une autre logique : chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis, à égalité si plusieurs le sont."));
+  n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin, qui s’est retiré, n’est pas inclus ; Hollande n’est pas candidat déclaré et Tondelier attend un vote interne."));
+  r.appendChild(n);
+}
+
+/* ===== /MATCH ===== */
+
+let lastPoll=1;
+function tab(n){
+  if(n<=2)lastPoll=n;
+  [1,2,3,4].forEach(i=>document.getElementById("v"+i).classList.toggle("hide",n!==i));
+  const top=n<=2?1:n;
+  [1,3,4].forEach(i=>document.getElementById("t"+i).setAttribute("aria-selected",top===i));
+  document.getElementById("subtabs").classList.toggle("hide",n>2);
+  [1,2].forEach(i=>document.getElementById("s"+i).setAttribute("aria-selected",n===i));
+  n===1?render1():n===2?render2():n===3?render3():render4();
+}
+document.getElementById("t1").onclick=()=>tab(lastPoll);
+document.getElementById("s1").onclick=()=>tab(1);
+document.getElementById("s2").onclick=()=>tab(2);
+document.getElementById("t3").onclick=()=>tab(3);
+document.getElementById("t4").onclick=()=>tab(4);
+tab(1);
+</script>
+</body>
+</html>
+</body></html>
