@@ -101,6 +101,17 @@ details.p>summary::-webkit-details-marker{display:none}
 .pn{font-weight:600}
 .pp{color:var(--muted);font-size:.8rem}
 .pill{font-size:.72rem;border:1px solid var(--line);background:var(--chipbg);border-radius:999px;padding:1px 8px}
+.bdg{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
+.pill.pub{background:#e6f4ea;border-color:#a8d5b4;color:#1e6b34;font-weight:600}
+.pill.rv{font-weight:600}
+.rv.r0{color:var(--muted)}
+.rv.r1{background:#fdf6d8;border-color:#ecd98a;color:#7a5d00}
+.rv.r2{background:#fdebd9;border-color:#f2c08f;color:#8a4300}
+.rv.r3{background:#fde4e4;border-color:#f0aaaa;color:#9b1c1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.pub{background:#16301f;border-color:#2f6b40;color:#8fdca3}:root:not([data-theme="light"]) .rv.r1{background:#332b0c;border-color:#6b5a17;color:#f0d570}:root:not([data-theme="light"]) .rv.r2{background:#3a240f;border-color:#7a4a1c;color:#f8b77a}:root:not([data-theme="light"]) .rv.r3{background:#3d1717;border-color:#7d2e2e;color:#ff9e9e}}
+:root[data-theme="dark"] .pill.pub{background:#16301f;border-color:#2f6b40;color:#8fdca3}:root[data-theme="dark"] .rv.r1{background:#332b0c;border-color:#6b5a17;color:#f0d570}:root[data-theme="dark"] .rv.r2{background:#3a240f;border-color:#7a4a1c;color:#f8b77a}:root[data-theme="dark"] .rv.r3{background:#3d1717;border-color:#7d2e2e;color:#ff9e9e}
+@media (max-width:600px){.bdg{margin-left:0;flex-basis:100%;padding-left:18px}}
+
 .pb{padding:0 12px 12px}
 .st{font-size:.82rem;color:var(--muted);margin:0 0 2px}
 .th{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px}
@@ -344,7 +355,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
       <h2>Programmes des candidats</h2>
       <p class="upd"><b>Programmes mis à jour le 12 décembre 2026.</b></p>
       <p class="hint">Résumés succincts, par ordre alphabétique, à partir de la presse et de sites de synthèse. Ils sont à rafraîchir à ta demande, car les programmes évoluent. Chaque fiche contient un encart « Réalisme du programme » : ce que le candidat chiffre lui-même, ce qu’en disent des tiers (économistes, organismes) et les obstacles juridiques signalés. Ce ne sont pas des notes : si aucune analyse n’existe, c’est écrit. Les analyses indépendantes sont encore rares ; l’Institut Montaigne annonce son chiffrage pour le premier trimestre 2027.</p>
-      <details class="p" style="margin:0 0 8px"><summary><b>Comment je juge la faisabilité</b></summary><div class="pb"><p class="st">Je compare l’effort annoncé au repère de 2026 : 0,4 point de PIB de réduction du déficit (environ 11 Md€ d’économies au budget), que la Cour des comptes juge déjà « loin d’être garanti ». Un point de PIB représente environ 30 Md€. Revenir à 3 % de déficit exigerait environ 80 Md€ d’ajustement, selon la Cour des comptes.</p><p class="st">Niveaux, identiques pour tous : <b>Exigeant</b> (jusqu’à environ 2 fois l’effort de 2026, ou mesure ciblée dont les effets sont débattus) ; <b>Très incertain</b> (de 2 à 4 fois cet effort, ou financement en grande partie non chiffré) ; <b>Peu crédible en l’état</b> (plus de 4 fois cet effort, ou écart important établi par des analyses indépendantes). Sans chiffrage trouvé, je ne juge pas.</p><p class="st">Je juge si la promesse peut être tenue, pas si elle est souhaitable. L’écart de traitement entre candidats vient surtout du nombre d’analyses disponibles : peu d’analyses ne veut pas dire moins de critiques possibles.</p></div></details>
+      <details class="p" style="margin:0 0 8px"><summary><b>Comment je juge la faisabilité</b></summary><div class="pb"><p class="st">Je compare l’effort annoncé au repère de 2026 : 0,4 point de PIB de réduction du déficit (environ 11 Md€ d’économies au budget), que la Cour des comptes juge déjà « loin d’être garanti ». Un point de PIB représente environ 30 Md€. Revenir à 3 % de déficit exigerait environ 80 Md€ d’ajustement, selon la Cour des comptes.</p><p class="st">Niveaux, identiques pour tous : <b>Exigeant</b> (jusqu’à environ 2 fois l’effort de 2026, ou mesure ciblée dont les effets sont débattus) ; <b>Très incertain</b> (de 2 à 4 fois cet effort, ou financement en grande partie non chiffré) ; <b>Peu crédible en l’état</b> (plus de 4 fois cet effort, ou écart important établi par des analyses indépendantes). Sans chiffrage trouvé, je ne juge pas.</p><p class="st">Dans la liste, le badge « Réalisme » reprend ce niveau ; « non évalué » signifie qu’aucun chiffrage global n’a été trouvé. Le badge <b>« Programme publié »</b> indique que le candidat ou son parti a publié un programme complet (un document de mesures couvrant tous les thèmes), d’après les sources de la fiche. Sans badge : programme partiel, simples orientations ou rien trouvé.</p><p class="st">Je juge si la promesse peut être tenue, pas si elle est souhaitable. L’écart de traitement entre candidats vient surtout du nombre d’analyses disponibles : peu d’analyses ne veut pas dire moins de critiques possibles.</p></div></details>
       <div class="th" style="margin-top:4px">Thème</div>
       <div class="chips" id="thm"></div>
       <div class="th">Candidats</div>
@@ -704,6 +715,9 @@ const REAL={
  villepin:{c:["Pas de chiffrage global trouvé dans mes sources."],a:[],o:[],src:[IFR]},
  zemmour:{c:["280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]}
 };
+// Badge « Programme publié » : le candidat ou son parti a publié un programme complet (document de mesures couvrant l’ensemble des thèmes), d’après les sources de la fiche au 12 décembre 2026. Pas de badge = programme partiel, orientations générales ou rien trouvé.
+const PUB={dupont:"554 mesures",melenchon:"L’Avenir en commun, 1 069 mesures",philippe:"livret de 142 mesures",tondelier:"292 mesures",villepin:"258 propositions"};
+const RLV={"Exigeant":"r1","Très incertain":"r2","Peu crédible en l’état":"r3"};
 // Mon analyse de la faisabilité de la promesse phare. n = niveau, m = promesse analysée, w = raisons. Même grille pour tous.
 const REF=["Public Sénat, 2025 : Cour des comptes sur le budget 2026","https://www.publicsenat.fr/actualites/economie/budget-2026-la-cour-des-comptes-estime-que-lobjectif-de-reduction-du-deficit-est-loin-detre-garanti"];
 const ORD=(t,y,pt,x)=>"Ordre de grandeur : "+t+" Md€ sur cinq ans, soit environ "+y+" Md€ par an, soit environ "+pt+" point de PIB par an, "+x+" fois l’effort prévu pour 2026 (0,4 point, 11 Md€ d’économies au budget).";
@@ -748,6 +762,12 @@ function render3(){
     s.appendChild(el("span",{class:"pn"},NAMES[id]));
     s.appendChild(el("span",{class:"pp"},P.p));
     if(P.tag)s.appendChild(el("span",{class:"pill"},P.tag));
+    const bg=el("span",{class:"bdg"});
+    if(PUB[id])bg.appendChild(el("span",{class:"pill pub",title:"Programme complet publié : "+PUB[id]},"✓ Programme publié"));
+    const RV=REAL[id]&&!(REAL[id].c.length&&/^Sans objet/.test(REAL[id].c[0]));
+    if(VERD[id])bg.appendChild(el("span",{class:"pill rv "+RLV[VERD[id].n],title:"Réalisme de la promesse phare : "+VERD[id].n},"Réalisme : "+VERD[id].n.toLowerCase()));
+    else if(RV)bg.appendChild(el("span",{class:"pill rv r0",title:"Pas de chiffrage global trouvé : réalisme non évalué"},"Réalisme non évalué"));
+    if(bg.childNodes.length)s.appendChild(bg);
     d.appendChild(s);
     const b=el("div",{class:"pb"});
     b.appendChild(el("p",{class:"st"},P.st));
@@ -765,7 +785,7 @@ function render3(){
       const vb=el("div",{class:"vd"});
       vb.appendChild(el("p",{class:"rl",style:"margin-top:0"},"Mon analyse : la promesse phare est-elle tenable ?"));
       if(V){
-        const hd=el("p",{class:"vh"});hd.appendChild(el("span",{class:"pill vp"},V.n));hd.appendChild(document.createTextNode(" "+V.m));vb.appendChild(hd);
+        const hd=el("p",{class:"vh"});hd.appendChild(el("span",{class:"pill vp rv "+RLV[V.n]},V.n));hd.appendChild(document.createTextNode(" "+V.m));vb.appendChild(hd);
         const u=el("ul");V.w.forEach(t=>u.appendChild(el("li",null,t)));vb.appendChild(u);
         const rf=el("p",{class:"src"});rf.appendChild(document.createTextNode("Repère : "));rf.appendChild(el("a",{href:REF[1],target:"_blank",rel:"noopener noreferrer"},REF[0]));rf.appendChild(document.createTextNode(". Analyse de Claude à partir des sources de la fiche, pas un avis d’expert."));vb.appendChild(rf);
       }else if(R.c.length&&!/^Sans objet/.test(R.c[0])){vb.appendChild(el("p",{class:"st"},"Non évaluable avec mes sources : pas de chiffrage global trouvé."))}

@@ -68,6 +68,21 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Match : le bouton « Neutre » devient « Pas d'avis » 🤷, et « Tout à fait »
   devient « Très d'accord ».
 
+## 16 décembre 2026 – Badges dans la liste des programmes
+
+- Chaque ligne affiche maintenant deux badges :
+  - « Programme publié » (objet `PUB`) : un programme complet a été publié,
+    d'après les sources de la fiche. Ont le badge : Dupont-Aignan (554 mesures),
+    Mélenchon (L'Avenir en commun, 1 069 mesures), Philippe (livret de 142
+    mesures), Tondelier (292 mesures) et de Villepin (258 propositions).
+    Glucksmann (projet en deux temps) et Retailleau (plan du 12 octobre) sont à
+    vérifier.
+  - « Réalisme » : il reprend le niveau de `VERD` (exigeant, très incertain,
+    peu crédible en l'état) ou affiche « non évalué » quand aucun chiffrage
+    global n'a été trouvé.
+- La grille de réalisme est expliquée dans l'encart « Comment je juge la
+  faisabilité ».
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
