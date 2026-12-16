@@ -268,6 +268,17 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   « Données personnelles » de `mentions-legales.html` (GoatCounter, sans
   cookie, pas de donnée personnelle conservée), vérifier en ligne.
 
+## 16 décembre 2026 – Google Search Console
+
+- Propriété `https://gabin-studio.fr/matchtonpresident/` (préfixe d'URL)
+  ajoutée et validée automatiquement par le fournisseur de nom de domaine
+  (enregistrement DNS déjà présent sur gabin-studio.fr).
+- Seconde méthode de validation : balise `google-site-verification` ajoutée
+  dans le `<head>` de `index.html`, juste après la description. Ne pas la
+  supprimer.
+- `sitemap.xml` envoyé (lu sans erreur, 2 pages découvertes) et indexation
+  de la page d'accueil demandée.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
