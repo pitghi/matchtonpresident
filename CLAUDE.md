@@ -30,6 +30,11 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
   score (badge « ? % »). Hollande (non candidat déclaré), Ruffin et
   Tondelier (retirés) sont exclus du tirage. Les retirés sont aussi exclus du
   Match (`RETIRES` dans `index.html`).
+- **Sondages (loi du 19 juillet 1977)** : tout sondage ajouté doit avoir sa
+  fiche dans `META` (commanditaire, dates du terrain, échantillon ; la marge
+  d'erreur est calculée). Sources : notice de la Commission des sondages ou de
+  l'institut. **Silence électoral** : ne rien ajouter, modifier ni commenter
+  sur les sondages la veille et le jour de chaque tour. Pas de gel avant.
 - **Crédits photo obligatoires** (auteur et licence) pour toute photo ajoutée.
 - Garder l'accessibilité : pause de l'animation au survol et au focus, respect
   de la préférence « réduire les animations », cibles tactiles d'au moins 44 px.

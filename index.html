@@ -154,6 +154,8 @@ html.pmopen{overflow:hidden}
 .src a{color:inherit}
 .upd{font-size:.84rem;margin:0 0 4px}
 .hide{display:none}
+.fiches{margin:12px 0 0}
+.fiches li{margin:4px 0}
 
 /* ===== Design 2026-12 : accueil, en-tête flouté, palette tricolore ===== */
 :root{--bg:#f6f7fb;--card:#fff;--fg:#0f172a;--muted:#566074;--line:#e3e7ef;--chipbg:#eef2ff;--cl:40%;
@@ -353,6 +355,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
       <h2>Historique par vague</h2>
       <p class="hint">« — » : candidat non testé dans cette vague.</p>
       <div class="wrap"><table id="tb1"></table></div>
+      <div id="fi1"></div>
     </section>
     <section>
       <h2>Moyenne des sondages</h2>
@@ -381,6 +384,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
     <section>
       <h2>Tous les sondages du candidat</h2>
       <div class="wrap" style="max-height:360px;overflow-y:auto"><table id="tb2"></table></div>
+      <div id="fi2"></div>
     </section>
   </div>
 
@@ -414,7 +418,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
     <p>Programmes : ce sont des résumés non exhaustifs. Une rubrique vide signifie « non trouvé dans mes sources », pas « le candidat n’a rien proposé ». Pour les statuts de candidature, la situation peut changer vite.</p>
     <p>Réalisme : les chiffrages viennent des candidats (relayés par l’iFRAP, un cercle de réflexion libéral) ; les analyses viennent de think tanks de différentes sensibilités, d’économistes et d’organismes publics, tels que cités par la presse. L’absence d’analyse sur un candidat ne dit rien sur son programme.</p>
     <p>Match ton président : jeu fondé sur mon résumé des programmes (positions parfois incomplètes ou déduites), sans valeur de consigne de vote.</p>
-    <p>Sources : sondax.fr (d’après la liste Wikipédia des sondages, CC BY-SA), franceinfo pour la moyenne ; sources de chaque programme listées sous chaque candidat.</p>
+    <p>Sources : sondax.fr (d’après la <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener noreferrer">liste Wikipédia des sondages</a>, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), notices des instituts et de la Commission des sondages pour les fiches techniques, franceinfo pour la moyenne ; sources de chaque programme listées sous chaque candidat.</p>
   </section>
 </main>
 <footer class="foot">
@@ -443,6 +447,16 @@ const R1=[
  {d:"2026-12-09",s:{lepen:31,melenchon:18,lisnard:17,glucksmann:10,philippe:7,attal:3,zemmour:3,roussel:2,retailleau:2,tondelier:1.5,villepin:1.5,dupont:1.5,riner:1.5,polony:1,arthaud:0}}
 ];
 const AVG={lepen:32.2,melenchon:18.4,lisnard:16.3,glucksmann:11.4,philippe:9.3,retailleau:5.2,attal:5,zemmour:3.5,villepin:2.9,tondelier:2.2,riner:2.1,dupont:1.9,roussel:1.9,polony:0.9,arthaud:0.7};
+
+// Fiches techniques des sondages (loi du 19 juillet 1977) : commanditaire, terrain, échantillon
+const META={"2026-03-27|Elabe":["BFM TV et La Tribune Dimanche","25 au 27 mars 2026",1504],"2026-05-27|Harris":["M6 et RTL","25 au 27 mai 2026",1744],"2026-07-08|Harris":["M6 et RTL","7 au 8 juillet 2026",1592],"2026-07-08|Ifop":["LCI et Le Figaro","7 au 8 juillet 2026",984],"2026-07-10|Elabe":["BFM TV et La Tribune Dimanche","9 au 10 juillet 2026",1503],"2026-07-24|Cluster17":["Le Grand Continent","22 au 24 juillet 2026",1404],"2026-08-19|Harris":["M6 et RTL","18 au 19 août 2026",1764],"2026-08-25|Ifop":["LCI, Le Figaro et Sud Radio","24 au 25 août 2026",1598],"2026-08-28|Elabe":["BFM TV et La Tribune Dimanche","26 au 28 août 2026",1501],"2026-09-03|OpinionWay":["Le Journal du dimanche","2 au 3 septembre 2026",929],"2026-09-10|Harris":["M6 et RTL","8 au 10 septembre 2026",2052],"2026-09-10|OpinionWay":["CNews","9 au 10 septembre 2026",935],"2026-09-21|YouGov":["Le HuffPost","17 au 21 septembre 2026",1103],"2026-09-24|Harris":["M6 et RTL","22 au 24 septembre 2026",1974],"2026-10-07|Odoxa":["la presse régionale, Public Sénat et Le Nouvel Obs","24 septembre au 7 octobre 2026",12005],"2026-10-08|Harris":["M6 et RTL","5 au 8 octobre 2026",2004],"2026-10-14|OpinionWay":["CNews","13 au 14 octobre 2026",978],"2026-10-15|YouGov":["Le HuffPost","12 au 15 octobre 2026",1094],"2026-10-16|Elabe":["BFM TV et La Tribune Dimanche","14 au 16 octobre 2026",1701],"2026-10-19|Ifop":["LCI, Le Figaro et Sud Radio","17 au 19 octobre 2026",1928],"2026-10-21|Harris":["M6 et RTL","19 au 21 octobre 2026",2094],"2026-10-22|OpinionWay":["CNews","21 au 22 octobre 2026",973],"2026-11-04|Ifop":["Sud Radio","2 au 4 novembre 2026",1834],"2026-11-05|Harris":["M6 et RTL","3 au 5 novembre 2026",2101],"2026-11-12|OpinionWay":["CNews","10 au 12 novembre 2026",964],"2026-11-13|Elabe":["BFM TV et La Tribune Dimanche","12 au 13 novembre 2026",1500],"2026-11-16|Ifop":["TF1-LCI, Le Figaro et Sud Radio","13 au 16 novembre 2026",1690],"2026-11-17|YouGov":["Le HuffPost","12 au 17 novembre 2026",952],"2026-11-19|Harris":["M6, RTL et L’Express","18 au 19 novembre 2026",2088],"2026-11-26|OpinionWay":["RCF et La Vie","25 au 26 novembre 2026",912],"2026-11-30|Ifop":["LCI, Le Figaro et Sud Radio","27 au 30 novembre 2026",1694],"2026-12-03|Harris":["M6, RTL et L’Express","2 au 3 décembre 2026",2103],"2026-12-03|Odoxa":["la presse régionale, Public Sénat et Le Nouvel Obs","2 au 3 décembre 2026",1302],"2026-12-09|Ifop":["LCI et Sud Radio","7 au 9 décembre 2026",1884],"2026-12-11|Elabe":["BFM TV et La Tribune Dimanche","10 au 11 décembre 2026",1506]};
+const INSTN={Harris:"Toluna Harris Interactive",Ifop:"Ifop",Elabe:"Elabe",OpinionWay:"OpinionWay",YouGov:"YouGov",Odoxa:"Odoxa",Cluster17:"Cluster17"};
+const MOE=n=>(Math.round(196*Math.sqrt(.25/n)*10)/10).toString().replace(".",",");
+const CNS="https://www.commission-des-sondages.fr/notices/";
+function fiches(box,keys,intro){box.textContent="";const d=el("details",{class:"p fiches"});const s=el("summary");s.appendChild(el("span",{class:"pn"},"Fiches techniques des sondages"));s.appendChild(el("span",{class:"pp"},keys.length+" sondage"+(keys.length>1?"s":"")));d.appendChild(s);
+  const b=el("div",{class:"pb"});b.appendChild(el("p",{class:"st"},intro));const u=el("ul");
+  keys.forEach(k=>{const m=META[k];if(!m)return;const i=k.split("|")[1];u.appendChild(el("li",null,INSTN[i]+" pour "+m[0]+" · terrain du "+m[1]+" · échantillon de "+m[2].toLocaleString("fr-FR")+" personnes · marge d’erreur maximale ± "+MOE(m[2])+" point"+"s"))});
+  b.appendChild(u);const p=el("p",{class:"src"});p.appendChild(document.createTextNode("Marge d’erreur : calcul approché, au niveau de confiance de 95 %, pour un score de 50 % (elle est plus faible pour les scores éloignés de 50 %). Les sondages par quotas n’ont pas de marge d’erreur au sens strict. Toute personne a le droit de consulter la notice de chaque sondage auprès de la "));const a=el("a",{href:CNS,target:"_blank",rel:"noopener noreferrer"},"Commission des sondages");p.appendChild(a);p.appendChild(document.createTextNode("."));b.appendChild(p);d.appendChild(b);box.appendChild(d)}
 
 // 2d tour : score du premier nommé (a) ; celui de b = 100 - score
 const D2=[
@@ -541,6 +555,7 @@ function render1(){
     body.appendChild(tr);
   });
   tb.appendChild(body);
+  fiches(document.getElementById("fi1"),R1.map(r=>r.d+"|Ifop").reverse(),"Vagues Ifop affichées dans le graphique et le tableau, de la plus récente à la plus ancienne.");
   const avg=document.getElementById("avg");avg.textContent="";
   const mx=Math.max(...Object.values(AVG));
   Object.keys(AVG).filter(id=>sel1.has(id)).sort((a,b)=>AVG[b]-AVG[a]).forEach(id=>{
@@ -607,6 +622,8 @@ function render2(){
     body.appendChild(tr);
   });
   tb.appendChild(body);
+  const k2=[...new Set(vis.flatMap(x=>x.d.p.map(m=>"2026-"+m[0]+"|"+m[1])))].sort().reverse();
+  fiches(document.getElementById("fi2"),k2,"Sondages affichés dans le tableau ci-dessus, du plus récent au plus ancien.");
 }
 
 // ---------- onglets ----------

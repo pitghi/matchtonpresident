@@ -179,6 +179,24 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   propriété intellectuelle, données personnelles (aucun cookie, aucune collecte).
   Lien en pied de page. **À mettre à jour quand GoatCounter sera ajouté.**
 
+## 16 décembre 2026 – Mise en conformité des sondages
+
+- Fiches techniques sous chaque tableau de sondages (`META`, `fiches()`,
+  `#fi1`, `#fi2`) : institut, commanditaire, terrain, échantillon, marge
+  d'erreur maximale (95 %, score de 50 %), mention de la Commission des
+  sondages. Commanditaires et échantillons vérifiés dans les notices PDF de la
+  Commission quand elles existent, sinon fiches sondax.fr et liste Wikipédia.
+  Échantillon retenu : celui des inscrits indiqué par la notice.
+  Incertitudes : Ifop du 4 novembre (terrain 2-4 nov. selon sondax, 4-5 nov.
+  selon Wikipédia) et Elabe du 11 décembre (1 506 selon sondax, 1 420 selon
+  Wikipédia).
+- Silence électoral : règle notée dans CLAUDE.md et dans les mentions légales,
+  sans gel automatique (demande de l'utilisateur).
+- Mentions légales : téléphone de GitHub (+1 877 448 4820, numéro couramment
+  cité ; GitHub n'a pas d'assistance téléphonique) et lien vers son formulaire.
+- Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
+- Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
