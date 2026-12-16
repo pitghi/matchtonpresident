@@ -331,6 +331,11 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Le titre de l'accueil est aussi réécrit par `show()` (`document.title`) :
   même chaîne mise à jour. Google exécute le JS, les deux doivent rester
   identiques.
+- Description remplacée ensuite, à la demande de l'utilisateur, pour reprendre
+  le vocabulaire du jeu (swipe, matcher) : « Swipe les grands sujets de la
+  présidentielle 2027 et découvre avec quel candidat tu matches. Sondages et
+  programmes inclus. Gratuit, neutre, sans inscription. » (158 caractères),
+  aux mêmes quatre endroits.
 - À revoir dans une ou deux semaines avec le rapport Performances de Search
   Console (requêtes réelles, taux de clic).
 
