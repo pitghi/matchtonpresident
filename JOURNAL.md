@@ -302,6 +302,20 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - `sitemap.xml` envoyé (lu sans erreur, 2 pages découvertes) et indexation
   de la page d'accueil demandée.
 
+## 16 décembre 2026 – Titre et description pour le référencement
+
+- `<title>` : « Présidentielle 2027 : quiz, sondages et programmes – Match ton
+  président » (72 caractères). La requête principale vient en premier ; le
+  nom du site, en fin, peut être coupé par Google sans gêne.
+- Description (157 caractères, sous la limite d'affichage d'environ 160) :
+  « Quel candidat de la présidentielle 2027 te correspond ? Fais le quiz
+  gratuit, compare sondages et programmes de tous les candidats. Neutre, sans
+  inscription. » Reprise à l'identique dans `og:description`,
+  `twitter:description` et la fiche structurée `WebSite`. `og:title` et
+  `twitter:title` inchangés.
+- À revoir dans une ou deux semaines avec le rapport Performances de Search
+  Console (requêtes réelles, taux de clic).
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
