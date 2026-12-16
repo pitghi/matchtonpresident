@@ -151,14 +151,16 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 .mpanel .btn{display:flex;width:auto;margin:10px 6px 6px;color:#fff;font-size:16px;height:54px}
 .scrim{position:fixed;inset:0;z-index:1;background:rgba(15,23,42,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 @media (min-width:860px){.nav{display:flex}.cta-d{display:inline-flex}.burger,.mpanel,.scrim{display:none!important}}
+#v0{overflow-x:clip}
 .hero{max-width:1120px;margin:0 auto;padding:26px 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hart{display:flex;flex-direction:column;align-items:center}
 .stage{position:relative;width:300px;height:300px}
 .bk{position:absolute;top:18px;width:200px;height:250px;border-radius:24px}
 .bk.l{left:14px;background:var(--blue);transform:rotate(-10deg);box-shadow:0 12px 30px rgba(29,63,191,.3)}
 .bk.r{right:14px;background:var(--red);transform:rotate(10deg);box-shadow:0 12px 30px rgba(200,16,46,.3)}
-.fc{position:absolute;left:45px;top:0;width:210px;padding:9px 9px 34px;border-radius:24px;background:var(--card);box-shadow:0 20px 44px rgba(15,23,42,.24);text-align:left;transition:transform .28s ease,opacity .28s ease}
-.fc.out-l{transform:translateX(-70px) rotate(-14deg);opacity:0}.fc.out-r{transform:translateX(70px) rotate(14deg);opacity:0}
+.fc{position:absolute;left:45px;top:0;width:210px;padding:9px 9px 34px;border-radius:24px;background:var(--card);box-shadow:0 20px 44px rgba(15,23,42,.24);text-align:left;transition:transform .38s cubic-bezier(.3,.7,.4,1),opacity .38s cubic-bezier(.8,0,1,.6)}
+.fc.out-l{transform:translateX(-150px) rotate(-18deg);opacity:0}.fc.out-r{transform:translateX(150px) rotate(18deg);opacity:0}
+.fc.in{transform:scale(.9) translateY(14px);opacity:0;transition:none}
 .fc img{display:block;width:192px;height:176px;border-radius:16px;object-fit:cover;object-position:50% 22%;background:#eef2f7}
 .fcm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:0 2px}
 .fcm .nm{font-size:15px;font-weight:700;line-height:1.2}.fcm .pt{font-size:12px;color:var(--muted);line-height:1.3}
@@ -1216,7 +1218,7 @@ function mRenderResult(r){
 
 /* ===== /MATCH ===== */
 
-const PH={"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"}};
+const PH={"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"},"polony":{"f":"img/polony.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"},"retailleau":{"f":"img/retailleau.jpg","a":"Anthonymontardyfr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"},"riner":{"f":"img/riner.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"}};
 
 // ---------- accueil : carte d'un candidat tiré au hasard ----------
 const POOL=MCANDS.filter(c=>PH[c]&&c!=="hollande");
@@ -1230,14 +1232,33 @@ function showCand(c){
   const cr=document.getElementById("fccr");cr.textContent="Photo : "+P.a+" · ";
   cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));
 }
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let busy=false,auto=null,dirAuto=0,paused=false;
+POOL.forEach(c=>{const i=new Image();i.src=PH[c].f});
 function swipe(dir){
+  if(busy)return;
   const fc=document.getElementById("fc");
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){showCand(nextCand());return}
-  fc.classList.add(dir);
-  setTimeout(()=>{showCand(nextCand());fc.classList.remove(dir)},280);
+  if(RM.matches){showCand(nextCand());return}
+  busy=true;fc.classList.add(dir);
+  setTimeout(()=>{
+    showCand(nextCand());fc.classList.remove(dir);fc.classList.add("in");
+    void fc.offsetWidth;fc.classList.remove("in");
+    setTimeout(()=>{busy=false},380);
+  },380);
 }
-document.getElementById("fcx").onclick=()=>swipe("out-l");
-document.getElementById("fch").onclick=()=>swipe("out-r");
+function tick(){
+  if(paused||document.hidden||RM.matches||document.getElementById("v0").classList.contains("hide"))return;
+  swipe(dirAuto++%2?"out-r":"out-l");
+}
+function startAuto(){clearInterval(auto);auto=setInterval(tick,3500)}
+const stg=document.querySelector(".stage");
+stg.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")paused=true});
+stg.addEventListener("pointerleave",()=>{paused=false});
+stg.addEventListener("focusin",()=>{paused=true});
+stg.addEventListener("focusout",()=>{paused=false});
+document.getElementById("fcx").onclick=()=>{swipe("out-l");startAuto()};
+document.getElementById("fch").onclick=()=>{swipe("out-r");startAuto()};
+startAuto();
 showCand(nextCand());
 POOL.forEach(c=>{const P=PH[c],li=el("li",null,NAMES[c]+" : "+P.a+" · ");li.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l));document.getElementById("credits").appendChild(li)});
 
