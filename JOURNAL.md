@@ -197,6 +197,22 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Match : positions complétées (Zemmour, Villepin)
+
+- Constat : un utilisateur a eu Zemmour premier (70 %) sur 5 positions
+  connues sur 30 réponses, alors qu'il ne pesait que 7 % du camembert. Les
+  candidats peu renseignés pouvaient arriver premiers sur très peu de
+  questions.
+- Zemmour : 10 → 28 positions sur 60. Sources : programme Reconquête des
+  européennes 2024 (cité par Votons 2027) et, pour ce qui n'y figure pas
+  (ISF, impôts de production, heures sup, droit du sol, uniforme, retraites
+  et pénibilité), son programme présidentiel de 2022 (Wikipédia). Note et
+  source ajoutées à sa fiche.
+- Villepin : 2 → 22 positions, d'après « Réussir à nouveau » (`prog/villepin.json`).
+- Riner : inchangé (5), aucun programme publié. Il peut encore arriver
+  premier sur peu de questions : envisager une règle de couverture minimale
+  (au moins un tiers des questions répondues) pour être classé premier.
+
 ## 16 décembre 2026 – Référencement (SEO) et aperçu de partage
 
 - `index.html` : titre plus parlant, description, adresse canonique, balises

@@ -766,8 +766,8 @@ const PROG={
   t:{imm:["Réduire de 2 millions le nombre d’immigrés sur le quinquennat (« immigration négative »)","Sortie de la CEDH, expulsion des étrangers délinquants, fin des subventions aux ONG pro-migrants"],
      eur:["Supprimer la Commission européenne au profit d’un secrétariat sous le Conseil, primauté du droit national","−20 % de contribution au budget de l’UE, 50 % de droits de douane sur les véhicules électriques chinois"],
      soc:["1 000 médecins salariés en 5 ans, trois jours de carence pour les fonctionnaires","Soutien à la natalité, Erasmus réservé aux jeunes Européens"]},
-  note:"Pas de programme 2027 détaillé trouvé : une partie des mesures vient de son programme des européennes de 2024. Rien de précis sur l’économie ni les retraites.",
-  src:[["Brussels Signal (11 nov.)","https://brusselssignal.eu/2026/11/zemmour-launches-second-elysee-bid-promising-to-keep-france-french/"],["Votons 2027","https://votons-2027.fr/candidats/zemmour/programme"]]}
+  note:"Pas de programme 2027 détaillé trouvé : une partie des mesures vient de son programme des européennes de 2024. Pour le Match, les positions non couvertes viennent de son programme présidentiel de 2022 (ISF, impôts de production, droit du sol, uniforme…).",
+  src:[["Brussels Signal (11 nov.)","https://brusselssignal.eu/2026/11/zemmour-launches-second-elysee-bid-promising-to-keep-france-french/"],["Votons 2027","https://votons-2027.fr/candidats/zemmour/programme"],["Wikipédia (programme 2022)","https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour"]]}
 };
 // Réalisme des programmes : mêmes rubriques pour tous. c = chiffrage annoncé par le candidat ; a = analyses de tiers ; o = obstacles juridiques ou politiques signalés.
 const IFR=["iFRAP, comparateur 2027","https://www.ifrap.org/comparateurs/presidentielles-2027"];
@@ -950,35 +950,35 @@ const MCANDS=Object.values(MK).filter(c=>!RETIRES.includes(c));
 const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["imm","Immigration"],["sec","Sécurité et justice"],["eur","Europe et défense"],["ins","Institutions"],["san","Santé"],["ecole","École"],["eng","Écologie et énergie"]];
 // p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
 const QS=[
- {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-1,at:-1}},
- {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1}},
- {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:1,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1}},
- {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-1,to:-1}},
- {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2}},
+ {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-1,at:-1,ze:-2,vi:2}},
+ {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1}},
+ {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:1,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1,ze:2}},
+ {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-1,to:-1,vi:-1}},
+ {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2,vi:1}},
  {th:"eco",q:"Le Smic doit passer rapidement à au moins 1 500 € net.",p:{me:2,ar:2,ro:2,to:1}},
  {th:"eco",q:"Il faut revenir sur les 35 heures.",p:{ph:2,ri:1,ro:-2,ar:-2}},
- {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2}},
- {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1}},
- {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1}},
+ {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2,ze:2}},
+ {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2}},
+ {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1}},
  {th:"eco",q:"L’État doit nationaliser les grandes banques.",p:{ro:2,ar:2,li:-1}},
  {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:1}},
 
  {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2}},
  {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1}},
- {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:1}},
+ {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:1,ze:1,vi:1}},
  {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1}},
 
  {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2}},
  {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1}},
- {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2}},
+ {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2}},
  {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1}},
  {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2}},
- {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1}},
+ {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1}},
 
- {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2}},
- {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1}},
- {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2}},
- {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:1,ar:-2,to:-2}},
+ {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2,ze:2}},
+ {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1,vi:1}},
+ {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2,ze:2}},
+ {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:1,ar:-2,to:-2,ze:2}},
  {th:"imm",q:"L’aide médicale d’État (AME) doit être supprimée ou fortement restreinte.",p:{du:2,ze:2,li:1,to:-2,ar:-2}},
  {th:"imm",q:"Il faut réduire fortement le nombre d’immigrés, pas seulement mieux les contrôler.",p:{ze:2,ph:2,lp:2,du:2,li:1,re:1,ar:-2,to:-1,ro:-1}},
  {th:"imm",q:"Les aides sociales doivent être réservées aux Français ou aux étrangers installés depuis plusieurs années.",p:{lp:2,ze:1,ar:-2,ro:-1}},
@@ -988,12 +988,12 @@ const QS=[
  {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-1,to:-1}},
  {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:1}},
  {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2}},
- {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1}},
+ {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2}},
 
- {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2}},
- {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2}},
+ {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2}},
+ {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2,vi:-1}},
  {th:"eur",q:"Le budget de l’Union européenne doit augmenter.",p:{to:2,gl:1,lp:-2,ze:-2,du:-2}},
- {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1}},
+ {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1,vi:1}},
  {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:1,gl:-1,to:-1,ho:-1}},
 
  {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:1,ro:1}},
@@ -1006,19 +1006,19 @@ const QS=[
  {th:"san",q:"Il faut supprimer les Agences régionales de santé (ARS).",p:{lp:2,li:2}},
  {th:"san",q:"L’assurance maladie obligatoire doit être ouverte à des assureurs privés en concurrence.",p:{li:2,to:-2,ro:-1,ar:-1}},
  {th:"san",q:"Il faut créer des centres de santé et recruter des médecins salariés pour lutter contre les déserts médicaux.",p:{to:2,ze:2,ar:1,ro:1}},
- {th:"san",q:"Il faut garantir un hôpital avec urgences à moins de 45 minutes et stopper les fermetures de maternités.",p:{du:2,lp:2,ar:2}},
+ {th:"san",q:"Il faut garantir un hôpital avec urgences à moins de 45 minutes et stopper les fermetures de maternités.",p:{du:2,lp:2,ar:2,ze:1}},
 
- {th:"ecole",q:"L’uniforme doit être obligatoire à l’école.",p:{lp:2,du:2,ph:1}},
+ {th:"ecole",q:"L’uniforme doit être obligatoire à l’école.",p:{lp:2,du:2,ph:1,ze:2}},
  {th:"ecole",q:"Les salaires des enseignants doivent augmenter d’au moins 15 %.",p:{ph:2,li:2,du:2,to:2,gl:1,lp:1}},
- {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2}},
- {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2}},
+ {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2,vi:1}},
+ {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2,vi:-1}},
  {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2}},
  {th:"ecole",q:"Il faut instaurer un service civique obligatoire pour les jeunes.",p:{gl:2,me:2}},
 
- {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2}},
- {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2}},
- {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2}},
- {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1}}
+ {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1}},
+ {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2,ze:1,vi:-1}},
+ {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2}},
+ {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1,ze:-1,vi:1}}
 ];
 QS.forEach((x,i)=>{x.id=i;const p={};for(const k in x.p)p[MK[k]]=x.p[k];x.p=p});
 
