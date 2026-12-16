@@ -97,6 +97,13 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Ses sondages restent dans l'historique et dans la moyenne franceinfo du
   12 décembre, avec une mention de son retrait.
 
+## 16 décembre 2026 – Badge réalisme retiré de la liste
+
+- Le badge « Réalisme » ne figure plus sur la ligne de chaque programme : il ne
+  porte que sur la promesse phare et laissait croire que tout le programme était
+  jugé. Le niveau reste affiché, avec son explication, dans la fiche ouverte.
+- Plus d'espace entre les boutons de l'accueil et le crédit photo.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
