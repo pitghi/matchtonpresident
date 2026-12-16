@@ -1506,7 +1506,7 @@ function show(n){
   [1,2].forEach(i=>document.getElementById("s"+i).setAttribute("aria-selected",n===i));
   const top=n===2?1:n;
   document.querySelectorAll("[data-r]").forEach(a=>{if(+a.dataset.r===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.title=n===0?"Match ton président – quiz, sondages et programmes 2027":TITLES[n]+" – Match ton président";
+  document.title=n===0?"Présidentielle 2027 : quiz, sondages et programmes – Match ton président":TITLES[n]+" – Match ton président";
   if(n===1)render1();else if(n===2)render2();else if(n===3)render3();else if(n===4)render4();
 }
 function tab(n){const h="#"+H[n];if(location.hash!==h)location.hash=h;else show(n)}
