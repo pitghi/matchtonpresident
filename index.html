@@ -1233,7 +1233,7 @@ function showCand(c){
   cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));
 }
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-let busy=false,auto=null,dirAuto=0,paused=false;
+let busy=false,auto=null,paused=false;
 POOL.forEach(c=>{const i=new Image();i.src=PH[c].f});
 function swipe(dir){
   if(busy)return;
@@ -1248,9 +1248,9 @@ function swipe(dir){
 }
 function tick(){
   if(paused||document.hidden||RM.matches||document.getElementById("v0").classList.contains("hide"))return;
-  swipe(dirAuto++%2?"out-r":"out-l");
+  swipe(Math.random()<.5?"out-l":"out-r");
 }
-function startAuto(){clearInterval(auto);auto=setInterval(tick,3500)}
+function startAuto(){clearTimeout(auto);auto=setTimeout(()=>{tick();startAuto()},3000+Math.random()*1000)}
 const stg=document.querySelector(".stage");
 stg.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")paused=true});
 stg.addEventListener("pointerleave",()=>{paused=false});
