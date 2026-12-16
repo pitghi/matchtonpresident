@@ -1104,7 +1104,7 @@ const LAB=["Pas du tout d’accord","Plutôt pas d’accord","Pas d’avis","Plu
 const LABP=["très opposé","plutôt opposé","nuancé","plutôt favorable","très favorable"];
 const TAGM={hollande:"pas candidat déclaré"};
 // Mesure d'audience GoatCounter (sans cookie). Vide = désactivée : aucune requête.
-const GC="";
+const GC="matchtonpresident";
 let gcOn=false;
 function stat(path,title,ev){if(gcOn&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:!!ev})}
 if(GC){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.onload=()=>{gcOn=true;stat(location.pathname+(location.hash||"#accueil"),document.title)};document.head.appendChild(g)}
