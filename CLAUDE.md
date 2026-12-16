@@ -1,0 +1,30 @@
+# Match ton président
+
+Site statique d'une seule page sur la présidentielle 2027 : sondages,
+programmes et jeu « Match ton président ».
+En ligne : https://gabin-studio.fr/matchtonpresident/ (GitHub Pages, branche
+`main`, dossier racine). Un push sur `main` redéploie le site.
+
+**Lis `JOURNAL.md` avant de travailler** : historique, décisions et ce qui
+reste à faire. Ajoute-y une entrée datée à chaque changement notable.
+
+## Structure
+
+- `index.html` : tout le site (HTML, CSS et JS dans un seul fichier, sans
+  dépendance ni requête externe). On le modifie directement.
+- Vues : `v0` accueil, `v1` et `v2` sondages (1er et 2d tour), `v3`
+  programmes, `v4` jeu Match. La navigation passe par l'adresse
+  (`#accueil`, `#sondages`, `#sondages-2`, `#programmes`, `#match`) via
+  `show()` et `route()`.
+- `img/<id>.jpg` : photos des candidats (Wikimedia Commons, 480 px de large).
+  Les crédits sont dans l'objet `PH` de `index.html`.
+
+## Règles
+
+- **Neutralité** : le candidat de l'accueil est tiré au hasard. Pas de faux
+  score (badge « ? % »). Hollande et Ruffin sont exclus du tirage.
+- **Crédits photo obligatoires** (auteur et licence) pour toute photo ajoutée.
+- Garder l'accessibilité : pause de l'animation au survol et au focus, respect
+  de la préférence « réduire les animations », cibles tactiles d'au moins 44 px.
+- Avant de pousser, vérifier la page dans Chromium (Playwright) : pas d'erreur
+  JS, mobile et ordinateur, mode clair et sombre.

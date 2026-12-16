@@ -1,0 +1,84 @@
+# Journal du projet – Match ton président
+
+Site en ligne : https://gabin-studio.fr/matchtonpresident/
+(l'ancienne adresse https://pitghi.github.io/matchtonpresident/ y redirige)
+
+## 13 décembre 2026 – Contenu de la page
+
+- Page « Suivi des sondages 2027 » créée comme artefact Claude :
+  https://claude.ai/artifact/L2d3vXGhaENTrigHgunGvJ
+- Contenu : sondages du 1er tour (Ifop) et duels du 2d tour, programmes résumés
+  avec un encart « Réalisme du programme », et le jeu « Match ton président ».
+- Données arrêtées au 13 décembre 2026 (programmes au 12 décembre).
+
+## 16 décembre 2026 – Mise en ligne
+
+- Dépôt GitHub `pitghi/matchtonpresident`, branche `main`.
+- L'artefact a été copié tel quel dans `index.html`. Il contenait une enveloppe
+  ajoutée par Claude (deux `<!doctype>`), retirée lors de la refonte.
+- GitHub Pages est activé sur `main`, dossier racine. Le compte GitHub a un
+  domaine personnalisé, d'où l'adresse sur gabin-studio.fr.
+
+## 16 décembre 2026 – Refonte du design
+
+- Maquettes sur un canevas Claude : https://claude.ai/artifact/1qvAfmhuB3CNrkmPnxwEks
+  - Variante A : cartes en éventail. Variante B : carte « match » sur fond de
+    drapeau. **Variante B retenue**, sur mobile et sur ordinateur.
+- Ce qui a été livré :
+  - un en-tête flottant flouté, avec Accueil, Sondages, Programmes et
+    « Fais ton match » (menu dépliant sur mobile) ;
+  - une page d'accueil : fond tricolore, carte d'un candidat avec photo, boutons
+    ✕ et ♥, puis « Fais ton match » et « Voir les programmes » ;
+  - une adresse par page : `#accueil`, `#sondages`, `#sondages-2`,
+    `#programmes`, `#match` ;
+  - les nouvelles couleurs appliquées aux pages Sondages, Programmes et Match,
+    mode sombre compris.
+- Le badge de la carte affiche « ? % » : un faux score à côté d'un vrai
+  candidat aurait pu passer pour un résultat réel.
+
+## 16 décembre 2026 – Animation des cartes
+
+- Les cartes défilent automatiquement façon Tinder : sens gauche ou droite tiré
+  au hasard, toutes les 3 à 4 secondes (délai aléatoire).
+- Pause au survol, au focus clavier et quand l'onglet est masqué. L'animation
+  est désactivée si l'appareil demande à réduire les animations.
+
+## Photos des candidats
+
+- Source : Wikimedia Commons, image principale de la catégorie de chaque
+  personnalité. Redimensionnées à 480 px de large dans `img/<id>.jpg`.
+- Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
+  `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
+- Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
+  Mélenchon, Polony, Retailleau, Riner.
+- **À ajouter** : Philippe, Roussel, Tondelier, de Villepin, Zemmour.
+  Fichiers repérés sur Commons :
+  - Philippe : `File:Édouard_Philippe_2019_(cropped).jpg`
+  - Roussel : `File:Roussel_Fabien_1.jpg`
+  - Tondelier : `File:Huma2023MarineTondelier.jpg`
+  - de Villepin : `File:Dominique_de_Villepin_(2010).jpg`
+  - Zemmour : `File:Portrait_d'Éric_Zemmour,_avril_2022.jpg`
+- Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
+  ses originaux renvoient souvent l'erreur 429 (trop de requêtes).
+  Ce qui marche le mieux :
+  - lire les pages web de Commons plutôt que l'API ;
+  - télécharger les miniatures de taille standard
+    (`…/thumb/x/xy/Nom.jpg/500px-Nom.jpg`) plutôt que les originaux ;
+  - attendre longtemps entre deux requêtes.
+- Pour ajouter une photo : déposer `img/<id>.jpg`, puis ajouter l'entrée
+  `<id>:{f,a,l,u}` dans `PH`. Le candidat entre alors dans le tirage.
+
+## Règles de neutralité
+
+- Le candidat affiché sur l'accueil est tiré au hasard parmi ceux qui ont une
+  photo.
+- Hollande (pas candidat déclaré) et Ruffin (retiré) sont exclus du tirage.
+- Le jeu Match est présenté comme un jeu, « sans consigne de vote ».
+
+## Environnement de travail
+
+- Environnement cloud Claude « matchtonpresident ». Hôtes autorisés :
+  `pitghi.github.io`, `gabin-studio.fr`, `commons.wikimedia.org`,
+  `upload.wikimedia.org`.
+- Chaque push sur `main` redéploie le site en une à deux minutes (workflow
+  « pages build and deployment »).
