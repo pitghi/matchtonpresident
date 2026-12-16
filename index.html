@@ -1115,7 +1115,8 @@ function mAnswer(u){
   const q=M.qs[M.i];
   M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
   M.i++;
-  if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1)}
+  if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
+    const ok=M.A.filter(x=>x&&!x.skip);if(ok.length>=3){const c=mScore(ok)[0].c;stat("top-"+c,"Meilleur match : "+NAMES[c],1)}}
   render4();window.scrollTo(0,0);
 }
 function mBack(){

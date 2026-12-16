@@ -205,6 +205,15 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   comptée par onglet (`/#accueil`, `/#sondages`, …), et deux événements pour le
   Match : `match-10|20|30` au lancement, `match-10|20|30-resultat` à
   l'affichage du résultat. Testé avec un `count.js` simulé.
+- Événement `top-<id>` (« Meilleur match : Nom ») envoyé à chaque résultat
+  calculé (au moins 3 réponses) : classement des plus matchés visible dans le
+  tableau de bord GoatCounter seulement (option A, choisie par l'utilisateur).
+- **Option B prévue dès 10 résultats** : page publique « Les plus matchés »
+  (cartes classées avec %), données relues toutes les heures par une action
+  GitHub (clé API GoatCounter en secret) et écrites dans un JSON. Garde-fous
+  convenus : avertissement « ce n'est pas un sondage », nombre de parties
+  affiché, un comptage par visiteur et par jour, jamais à côté des sondages,
+  retrait pendant le silence électoral.
 - **À faire en activant** : renseigner `GC`, mettre à jour la partie
   « Données personnelles » de `mentions-legales.html` (GoatCounter, sans
   cookie, pas de donnée personnelle conservée), vérifier en ligne.
