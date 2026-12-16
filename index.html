@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Match ton président – présidentielle 2027</title>
+<title>Match ton président – quiz, sondages et programmes 2027</title>
+<meta name="description" content="Quel candidat à la présidentielle 2027 est le plus proche de tes idées ? Fais le quiz, compare les sondages et les programmes de tous les candidats. Gratuit, neutre, sans inscription.">
+<link rel="canonical" href="https://gabin-studio.fr/matchtonpresident/">
+<meta name="theme-color" content="#1d3fbf">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Match ton président">
+<meta property="og:title" content="Match ton président – présidentielle 2027">
+<meta property="og:description" content="Quel candidat à la présidentielle 2027 est le plus proche de tes idées ? Fais le quiz, compare les sondages et les programmes de tous les candidats. Gratuit, neutre, sans inscription.">
+<meta property="og:url" content="https://gabin-studio.fr/matchtonpresident/">
+<meta property="og:image" content="https://gabin-studio.fr/matchtonpresident/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Match ton président, présidentielle 2027 : sondages, programmes et quiz, sans consigne de vote">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Match ton président – présidentielle 2027">
+<meta name="twitter:description" content="Quel candidat à la présidentielle 2027 est le plus proche de tes idées ? Fais le quiz, compare les sondages et les programmes de tous les candidats. Gratuit, neutre, sans inscription.">
+<meta name="twitter:image" content="https://gabin-studio.fr/matchtonpresident/img/partage.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Match ton président","url":"https://gabin-studio.fr/matchtonpresident/","inLanguage":"fr","description":"Quel candidat à la présidentielle 2027 est le plus proche de tes idées ? Fais le quiz, compare les sondages et les programmes de tous les candidats. Gratuit, neutre, sans inscription.","publisher":{"@type":"Organization","name":"Gabin","url":"https://gabin-studio.fr/"}}</script>
 <meta name="claude:search" content="Tableau de bord neutre des sondages de la présidentielle française de 2027. Compare tous les candidats testés, avec l’historique des intentions de vote au premier tour, les duels de second tour, un filtre par candidat et un tableau détaillé par sondage.">
 <style>
 :root{
@@ -1483,7 +1501,7 @@ function show(n){
   [1,2].forEach(i=>document.getElementById("s"+i).setAttribute("aria-selected",n===i));
   const top=n===2?1:n;
   document.querySelectorAll("[data-r]").forEach(a=>{if(+a.dataset.r===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.title=n===0?"Match ton président – présidentielle 2027":TITLES[n]+" – Match ton président";
+  document.title=n===0?"Match ton président – quiz, sondages et programmes 2027":TITLES[n]+" – Match ton président";
   if(n===1)render1();else if(n===2)render2();else if(n===3)render3();else if(n===4)render4();
 }
 function tab(n){const h="#"+H[n];if(location.hash!==h)location.hash=h;else show(n)}

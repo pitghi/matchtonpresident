@@ -197,6 +197,20 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Référencement (SEO) et aperçu de partage
+
+- `index.html` : titre plus parlant, description, adresse canonique, balises
+  Open Graph et Twitter (aperçu de partage), fiche structurée `WebSite`.
+- `img/partage.jpg` (1200 × 630) : image de partage, sans photo de candidat
+  (neutralité).
+- `sitemap.xml` (page et mentions légales) ; description et canonique dans
+  `mentions-legales.html`.
+- À faire par l'utilisateur : propriété Google Search Console
+  `https://gabin-studio.fr/matchtonpresident/`, balise de vérification à
+  ajouter dans `<head>`, puis soumettre `sitemap.xml`. Au changement de
+  domaine, mettre à jour les URL absolues (canonique, og:url, og:image,
+  sitemap).
+
 ## 16 décembre 2026 – Tableau de suivi d'audience (privé)
 
 - `outils/export_goatcounter.py` : lit l'API GoatCounter (jeton en lecture
