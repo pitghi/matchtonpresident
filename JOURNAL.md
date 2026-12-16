@@ -197,6 +197,29 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Match : règle de classement, positions et Lalanne
+
+- Règle : un candidat ne peut être classé en tête que si sa position est
+  connue sur au moins un cinquième des réponses données (et au moins 3).
+  Sinon il est classé après les autres, avec la mention « peu de positions
+  connues ». Lissage des petits échantillons renforcé (`K` 3 → 5). Le seuil
+  d'un tiers, testé d'abord, empêchait de retrouver Arthaud (17 positions).
+- Simulation (`sim.js` dans le scratchpad, non versionné) : avec des
+  réponses variées, le gagnant n'est plus jamais connu sur moins d'un
+  cinquième des questions en 20 et 30 questions (avant : 32 à 41 % des
+  parties). Un joueur qui pense comme un candidat documenté le retrouve
+  premier dans 90 à 100 % des cas en 20 ou 30 questions.
+- Positions ajoutées d'après Votons 2027 : Attal 12 → 28, Glucksmann
+  15 → 26, Retailleau 15 → 25, Polony 0 → 10.
+- Lalanne ajouté au Match (7 positions, Votons 2027 : Frexit, sortie de
+  l'OTAN, RIC, constituante, baisse des taxes sur les carburants). Durif n'a
+  aucune position sur les 60 questions et Dieudonné n'est pas candidat (il
+  serait Premier ministre de Lalanne) : pas ajoutés.
+- Restent peu renseignés : Riner (5, pas de programme), Hollande (11, pas
+  candidat), Polony (10).
+- Correctif : le style `.bar` de l'en-tête écrasait les barres du
+  classement du Match (plus de jauge colorée). Sélecteur limité à `.hdr .bar`.
+
 ## 16 décembre 2026 – Match : positions complétées (Zemmour, Villepin)
 
 - Constat : un utilisateur a eu Zemmour premier (70 %) sur 5 positions

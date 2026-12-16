@@ -196,7 +196,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 .mbtn[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .mbtn{border-radius:14px}
 .hdr{position:sticky;top:0;z-index:30;padding:12px 16px 0;padding-top:max(12px,env(safe-area-inset-top))}
-.bar{position:relative;z-index:2;max-width:1120px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 18px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glassb);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.hdr .bar{position:relative;z-index:2;max-width:1120px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 18px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glassb);box-shadow:0 8px 24px rgba(15,23,42,.08)}
 .logo{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--fg);text-decoration:none;white-space:nowrap}
 .logo .b{color:var(--blueT)}.logo .r{color:var(--redT)}
 .nav{display:none;gap:4px}
@@ -254,7 +254,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
   .htxt{max-width:580px}
 }
 @media (max-width:859px) and (max-height:760px){.hero{padding-top:14px}.stage{transform:scale(.86);transform-origin:top center;margin-bottom:-42px}.hero h1{font-size:38px;margin-top:12px}}
-.bar svg,.mpanel svg,.hero svg{width:auto;height:auto;display:block;flex:none}
+.hdr .bar svg,.mpanel svg,.hero svg{width:auto;height:auto;display:block;flex:none}
 @media (prefers-reduced-motion:reduce){.fc{transition:none}}
 /* ===== Match : cartes Tinder ===== */
 .qz{padding:4px 0 8px}
@@ -452,7 +452,7 @@ const F=d=>{const j=+d.slice(8);return (j===1?"1er":j)+" "+MOIS[+d.slice(5,7)-1]
 const N=v=>String(v).replace(".",",");
 
 // Candidats, par ordre alphabétique (les couleurs sont attribuées dans cet ordre, sans signification)
-const NAMES={arthaud:"Arthaud",attal:"Attal",dupont:"Dupont-Aignan",glucksmann:"Glucksmann",hollande:"Hollande",lepen:"Le Pen",lisnard:"Lisnard",melenchon:"Mélenchon",philippe:"Philippe",polony:"Polony",retailleau:"Retailleau",riner:"Riner",roussel:"Roussel",ruffin:"Ruffin",tondelier:"Tondelier",villepin:"de Villepin",zemmour:"Zemmour"};
+const NAMES={arthaud:"Arthaud",attal:"Attal",dupont:"Dupont-Aignan",glucksmann:"Glucksmann",hollande:"Hollande",lepen:"Le Pen",lisnard:"Lisnard",melenchon:"Mélenchon",philippe:"Philippe",polony:"Polony",retailleau:"Retailleau",riner:"Riner",roussel:"Roussel",ruffin:"Ruffin",tondelier:"Tondelier",villepin:"de Villepin",zemmour:"Zemmour",lalanne:"Lalanne"};
 const IDS=Object.keys(NAMES);
 const COL=id=>"hsl("+Math.round((IDS.indexOf(id)*137.5)%360)+" 62% var(--cl))";
 
@@ -943,7 +943,7 @@ document.getElementById("none3").onclick=()=>{sel3=new Set();render3()};
 
 /* ===== MATCH ===== */
 // ---------- Match ton président : données et calcul ----------
-const MK={ar:"arthaud",at:"attal",du:"dupont",gl:"glucksmann",ho:"hollande",lp:"lepen",li:"lisnard",me:"melenchon",ph:"philippe",po:"polony",re:"retailleau",ri:"riner",ro:"roussel",to:"tondelier",vi:"villepin",ze:"zemmour"};
+const MK={ar:"arthaud",at:"attal",du:"dupont",gl:"glucksmann",ho:"hollande",lp:"lepen",li:"lisnard",me:"melenchon",ph:"philippe",po:"polony",re:"retailleau",ri:"riner",ro:"roussel",to:"tondelier",vi:"villepin",ze:"zemmour",la:"lalanne"};
 // Candidats retirés : gardés dans les données des questions, mais exclus du calcul et du tirage de l’accueil.
 const RETIRES=["tondelier"];
 const MCANDS=Object.values(MK).filter(c=>!RETIRES.includes(c));
@@ -951,54 +951,54 @@ const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret"
 // p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
 const QS=[
  {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-1,at:-1,ze:-2,vi:2}},
- {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1}},
+ {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1,at:2}},
  {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:1,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1,ze:2}},
- {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-1,to:-1,vi:-1}},
+ {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-1,to:-1,vi:-1,gl:-1}},
  {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2,vi:1}},
- {th:"eco",q:"Le Smic doit passer rapidement à au moins 1 500 € net.",p:{me:2,ar:2,ro:2,to:1}},
+ {th:"eco",q:"Le Smic doit passer rapidement à au moins 1 500 € net.",p:{me:2,ar:2,ro:2,to:1,gl:2}},
  {th:"eco",q:"Il faut revenir sur les 35 heures.",p:{ph:2,ri:1,ro:-2,ar:-2}},
  {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2,ze:2}},
- {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2}},
- {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1}},
+ {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2,re:-1,po:1}},
+ {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1,la:2}},
  {th:"eco",q:"L’État doit nationaliser les grandes banques.",p:{ro:2,ar:2,li:-1}},
- {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:1}},
+ {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:1,at:1,gl:1}},
 
- {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2}},
+ {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2,gl:-2}},
  {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1}},
- {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:1,ze:1,vi:1}},
+ {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:1,ze:1,vi:1,at:2,po:1}},
  {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1}},
 
- {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2}},
+ {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2,at:-1,gl:-1}},
  {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1}},
- {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2}},
- {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1}},
+ {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2}},
+ {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1,po:-1}},
  {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2}},
  {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1}},
 
- {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2,ze:2}},
- {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1,vi:1}},
- {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2,ze:2}},
- {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:1,ar:-2,to:-2,ze:2}},
- {th:"imm",q:"L’aide médicale d’État (AME) doit être supprimée ou fortement restreinte.",p:{du:2,ze:2,li:1,to:-2,ar:-2}},
+ {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2,ze:2,re:2}},
+ {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1,vi:1,at:2,re:2}},
+ {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2,ze:2,at:1,po:2}},
+ {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:1,ar:-2,to:-2,ze:2,gl:-2,po:2}},
+ {th:"imm",q:"L’aide médicale d’État (AME) doit être supprimée ou fortement restreinte.",p:{du:2,ze:2,li:1,to:-2,ar:-2,re:1}},
  {th:"imm",q:"Il faut réduire fortement le nombre d’immigrés, pas seulement mieux les contrôler.",p:{ze:2,ph:2,lp:2,du:2,li:1,re:1,ar:-2,to:-1,ro:-1}},
- {th:"imm",q:"Les aides sociales doivent être réservées aux Français ou aux étrangers installés depuis plusieurs années.",p:{lp:2,ze:1,ar:-2,ro:-1}},
+ {th:"imm",q:"Les aides sociales doivent être réservées aux Français ou aux étrangers installés depuis plusieurs années.",p:{lp:2,ze:1,ar:-2,ro:-1,re:2}},
 
- {th:"sec",q:"Il faut rétablir les peines planchers.",p:{ph:2,lp:2,to:-1}},
- {th:"sec",q:"Il faut construire des dizaines de milliers de places de prison supplémentaires.",p:{ph:2,lp:2,to:-1}},
+ {th:"sec",q:"Il faut rétablir les peines planchers.",p:{ph:2,lp:2,to:-1,po:2}},
+ {th:"sec",q:"Il faut construire des dizaines de milliers de places de prison supplémentaires.",p:{ph:2,lp:2,to:-1,at:1,gl:-1}},
  {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-1,to:-1}},
- {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:1}},
- {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2}},
- {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2}},
+ {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:1,at:1}},
+ {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2}},
+ {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2,at:1}},
 
- {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2}},
- {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2,vi:-1}},
- {th:"eur",q:"Le budget de l’Union européenne doit augmenter.",p:{to:2,gl:1,lp:-2,ze:-2,du:-2}},
- {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1,vi:1}},
- {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:1,gl:-1,to:-1,ho:-1}},
+ {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2,po:-1,la:2}},
+ {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2,vi:-1,la:2}},
+ {th:"eur",q:"Le budget de l’Union européenne doit augmenter.",p:{to:2,gl:1,lp:-2,ze:-2,du:-2,at:1}},
+ {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1,vi:1,la:-2}},
+ {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:1,gl:-1,to:-1,ho:-1,la:2}},
 
- {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:1,ro:1}},
- {th:"ins",q:"Il faut élire les députés à la proportionnelle intégrale.",p:{me:2,to:2,lp:2}},
- {th:"ins",q:"La Constitution doit être profondément réformée (nouvelle République).",p:{me:2,re:1,li:1}},
+ {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:1,ro:1,po:2,la:2}},
+ {th:"ins",q:"Il faut élire les députés à la proportionnelle intégrale.",p:{me:2,to:2,lp:2,gl:2}},
+ {th:"ins",q:"La Constitution doit être profondément réformée (nouvelle République).",p:{me:2,re:1,li:1,la:2}},
  {th:"ins",q:"Un gouvernement qui ne tient pas ses engagements de budget ou de réformes doit démissionner.",p:{li:2,at:2}},
  {th:"ins",q:"Les maires doivent avoir beaucoup plus de pouvoirs (hôpitaux, collectivités uniques).",p:{at:2,li:2,vi:1}},
  {th:"ins",q:"Il faut supprimer une grande partie des agences de l’État.",p:{du:2,li:2,lp:1}},
@@ -1009,15 +1009,15 @@ const QS=[
  {th:"san",q:"Il faut garantir un hôpital avec urgences à moins de 45 minutes et stopper les fermetures de maternités.",p:{du:2,lp:2,ar:2,ze:1}},
 
  {th:"ecole",q:"L’uniforme doit être obligatoire à l’école.",p:{lp:2,du:2,ph:1,ze:2}},
- {th:"ecole",q:"Les salaires des enseignants doivent augmenter d’au moins 15 %.",p:{ph:2,li:2,du:2,to:2,gl:1,lp:1}},
- {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2,vi:1}},
- {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2,vi:-1}},
- {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2}},
+ {th:"ecole",q:"Les salaires des enseignants doivent augmenter d’au moins 15 %.",p:{ph:2,li:2,du:2,to:2,gl:1,lp:1,at:1,re:1}},
+ {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2,vi:1,at:2,po:1}},
+ {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2,vi:-1,gl:-1}},
+ {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2,po:2}},
  {th:"ecole",q:"Il faut instaurer un service civique obligatoire pour les jeunes.",p:{gl:2,me:2}},
 
- {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1}},
- {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2,ze:1,vi:-1}},
- {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2}},
+ {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1,at:2,gl:2,re:2}},
+ {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2,ze:1,vi:-1,gl:-2,re:2}},
+ {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2,at:-2,gl:-2,re:-2}},
  {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1,ze:-1,vi:1}}
 ];
 QS.forEach((x,i)=>{x.id=i;const p={};for(const k in x.p)p[MK[k]]=x.p[k];x.p=p});
@@ -1030,7 +1030,7 @@ function draw(n){
   return shuffle(out);
 }
 // answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
-const K=3;
+const K=5;
 const SIM=[1,0.7,0.35,0.1,0];
 function mScore(answers){
   const res=MCANDS.map(c=>{
@@ -1044,9 +1044,11 @@ function mScore(answers){
       (dist<=1?agree:gap).push({a,p});
     });
     const adj=(s+0.5*K)/(d+K);
-    return {c,pct:Math.round(adj*100),adj,known,total:answers.length,agree,gap,unk};
+    // Classable en tête seulement si sa position est connue sur au moins un cinquième des réponses (et au moins 3)
+    const elig=known>=Math.max(3,Math.ceil(answers.length/5));
+    return {c,pct:Math.round(adj*100),adj,known,total:answers.length,agree,gap,unk,elig};
   });
-  res.sort((x,y)=>y.adj-x.adj||x.c.localeCompare(y.c));
+  res.sort((x,y)=>(y.elig-x.elig)||y.adj-x.adj||x.c.localeCompare(y.c));
   return res;
 }
 
@@ -1227,7 +1229,7 @@ function mRenderQuiz(r){
 }
 
 function mName(id){return NAMES[id]}
-const FAM={arthaud:"g",melenchon:"g",roussel:"g",glucksmann:"g",tondelier:"g",hollande:"g",attal:"c",philippe:"c",lisnard:"d",retailleau:"d",dupont:"s",lepen:"s",zemmour:"s",villepin:"h",polony:"h",riner:"h"};
+const FAM={arthaud:"g",melenchon:"g",roussel:"g",glucksmann:"g",tondelier:"g",hollande:"g",attal:"c",philippe:"c",lisnard:"d",retailleau:"d",dupont:"s",lepen:"s",zemmour:"s",villepin:"h",polony:"h",riner:"h",lalanne:"h"};
 const FAML={g:"Gauche et écologistes",c:"Centre",d:"Droite",s:"Souverainistes et droite radicale",h:"Hors partis"};
 const FAMC={g:"#7a6bb0",c:"#4aa3a0",d:"#d19a3d",s:"#b5645a",h:"#8c8c8c"};
 function mNS(tag,at){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in at)e.setAttribute(k,at[k]);return e}
@@ -1361,7 +1363,8 @@ function mRenderResult(r){
   hero.appendChild(el("p",{class:"hpct"},best.pct+" % d’affinité avec tes réponses"));
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
   hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur "+best.known+" positions connues, sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":"")+")":"")+"."));
-  if(best.known<5)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de données sur ce candidat dans mes sources : prends ce résultat avec prudence."));
+  if(!best.elig)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Aucun candidat n’a de position connue sur au moins un cinquième de tes questions : ce résultat est très incertain."));
+  else if(best.known<5)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de données sur ce candidat dans mes sources : prends ce résultat avec prudence."));
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
   if(c2&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
@@ -1372,10 +1375,11 @@ function mRenderResult(r){
 
   const pod=el("section");
   pod.appendChild(el("h2",null,"Ton classement"));
-  pod.appendChild(el("p",{class:"hint"},"Affinité = proximité entre tes réponses et les positions connues du candidat. Ce n’est pas une intention de vote."));
+  pod.appendChild(el("p",{class:"hint"},"Affinité = proximité entre tes réponses et les positions connues du candidat. Ce n’est pas une intention de vote. Un candidat dont on connaît la position sur moins d’un cinquième de tes questions est classé après les autres : sur si peu de questions, son score dépend trop du hasard."));
   res.forEach(x=>{
     const b=el("div",{class:"bar"});
     const nm=el("span",null,mName(x.c));
+    if(!x.elig){nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"peu de positions connues"))}
     b.appendChild(nm);
     const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+COL(x.c)}));
     b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.pct+" %"));
