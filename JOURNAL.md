@@ -104,6 +104,25 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   jugé. Le niveau reste affiché, avec son explication, dans la fiche ouverte.
 - Plus d'espace entre les boutons de l'accueil et le crédit photo.
 
+## 16 décembre 2026 – Programme complet de Mélenchon
+
+- Nouveau bouton « Voir tout le programme (1 069 mesures) » dans la fiche de
+  Mélenchon. Il ouvre une fenêtre plein écran (mobile et ordinateur) avec
+  recherche, filtres par thème et lien vers le texte officiel de chaque section.
+- Données : `prog/melenchon.json`, chargé seulement à l'ouverture.
+- Source : texte intégral de L'Avenir en commun, édition 2027, récupéré sur
+  lavenirencommun.org (site non officiel qui reprend mot pour mot le texte de
+  melenchon2027.fr). Les liens « officiels » pointent vers melenchon2027.fr.
+  1 069 mesures = 988 mesures + 81 sous-mesures, comme annoncé par LFI.
+- Chaque mesure est **reformulée** par Claude (pas de copie intégrale : droit
+  d'auteur). Contrôle : tous les nombres du texte source se retrouvent dans la
+  reformulation. Les thèmes sont attribués par section (14 thèmes communs à
+  tous les candidats, dans `PTH`).
+- À faire : même travail pour Dupont-Aignan (554 mesures), de Villepin (258)
+  et Philippe (142), qui ont aussi un programme complet publié. Les scripts de
+  travail (extraction, reformulation par lots, assemblage) ne sont pas dans le
+  dépôt.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque

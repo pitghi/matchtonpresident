@@ -16,6 +16,9 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
   programmes, `v4` jeu Match. La navigation passe par l'adresse
   (`#accueil`, `#sondages`, `#sondages-2`, `#programmes`, `#match`) via
   `show()` et `route()`.
+- `prog/<id>.json` : programme complet d'un candidat (mesures reformulées,
+  jamais recopiées mot pour mot), chargé à la demande par la fenêtre
+  « Voir tout le programme » (`FULL` et `openProg()` dans `index.html`).
 - `img/<id>.jpg` : photos des candidats (Wikimedia Commons, 480 px de large).
   Les crédits sont dans l'objet `PH` de `index.html`.
 

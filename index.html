@@ -118,6 +118,7 @@ html.pmopen{overflow:hidden}
 .pmc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .pmc .chip{flex:none;min-height:36px;white-space:nowrap}
 .pmc .chip span{color:var(--muted);font-size:.75rem}
+@media (min-width:860px){.pmc{flex-wrap:wrap;overflow:visible}}
 .pmn{margin:8px 0 0;color:var(--muted);font-size:.8rem}
 .pmpart{margin:26px 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .pmsec{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -869,7 +870,7 @@ async function openProg(id){
   const cs=el("div",{class:"pmc",role:"group","aria-label":"Filtrer par thème"});top.appendChild(cs);
   const n=el("p",{class:"pmn","aria-live":"polite"});top.appendChild(n);
   let th="all";
-  const mk=(k,lab,c)=>{const b=el("button",{class:"chip","aria-pressed":k===th});b.appendChild(document.createTextNode(lab+" "));b.appendChild(el("span",null,String(c)));b.onclick=()=>{th=k;cs.querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()};cs.appendChild(b)};
+  const mk=(k,lab,c)=>{const b=el("button",{class:"chip","aria-pressed":k===th});b.appendChild(document.createTextNode(lab+" "));b.appendChild(el("span",null,c.toLocaleString("fr-FR")));b.onclick=()=>{th=k;cs.querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));draw();pmDlg().scrollTop=0};cs.appendChild(b)};
   mk("all","Tout",tot);PTH.filter(t=>byTh[t[0]]).forEach(t=>mk(t[0],t[1],byTh[t[0]]));
   const body=el("div");w.appendChild(body);
   const foot=el("p",{class:"src pmsrc"},P.note);w.appendChild(foot);
@@ -890,7 +891,7 @@ async function openProg(id){
         if(m.s){const u=el("ul");m.s.forEach(y=>{u.appendChild(el("li",null,y));shown++});li.appendChild(u)}
         (m.k?c:ol).appendChild(li)});
       if(ol.childNodes.length)c.appendChild(ol);body.appendChild(c)});
-    n.textContent=shown?(shown===tot?tot+" mesures":shown+" mesures sur "+tot):"Aucune mesure ne correspond.";
+    const F=x=>x.toLocaleString("fr-FR");n.textContent=shown?(shown===tot?F(tot)+" mesures":F(shown)+" mesures sur "+F(tot)):"Aucune mesure ne correspond.";
   }
   let tm;sr.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(draw,150)});
   draw();
