@@ -197,6 +197,18 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Mesure d'audience GoatCounter (préparée, éteinte)
+
+- Constante `GC` (code du site GoatCounter) et fonction `stat()` dans
+  `index.html`. Tant que `GC` est vide, aucune requête n'est faite.
+- Une fois le code renseigné : `count.js` chargé depuis gc.zgo.at, une visite
+  comptée par onglet (`/#accueil`, `/#sondages`, …), et deux événements pour le
+  Match : `match-10|20|30` au lancement, `match-10|20|30-resultat` à
+  l'affichage du résultat. Testé avec un `count.js` simulé.
+- **À faire en activant** : renseigner `GC`, mettre à jour la partie
+  « Données personnelles » de `mentions-legales.html` (GoatCounter, sans
+  cookie, pas de donnée personnelle conservée), vérifier en ligne.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque

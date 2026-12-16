@@ -1103,14 +1103,19 @@ const SRC={"0": {"n": "Aujourd’hui, l’IFI porte sur le patrimoine immobilier
 const LAB=["Pas du tout d’accord","Plutôt pas d’accord","Pas d’avis","Plutôt d’accord","Très d’accord"];
 const LABP=["très opposé","plutôt opposé","nuancé","plutôt favorable","très favorable"];
 const TAGM={hollande:"pas candidat déclaré"};
+// Mesure d'audience GoatCounter (sans cookie). Vide = désactivée : aucune requête.
+const GC="";
+let gcOn=false;
+function stat(path,title,ev){if(gcOn&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:!!ev})}
+if(GC){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.onload=()=>{gcOn=true;stat(location.pathname+(location.hash||"#accueil"),document.title)};document.head.appendChild(g)}
 const M={phase:"start",N:0,qs:[],i:0,A:[]};
 
-function mStart(n){M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
+function mStart(n){stat("match-"+n,"Match lancé ("+n+" questions)",1);M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
 function mAnswer(u){
   const q=M.qs[M.i];
   M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
   M.i++;
-  if(M.i>=M.N)M.phase="result";
+  if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1)}
   render4();window.scrollTo(0,0);
 }
 function mBack(){
@@ -1481,7 +1486,7 @@ function show(n){
   if(n===1)render1();else if(n===2)render2();else if(n===3)render3();else if(n===4)render4();
 }
 function tab(n){const h="#"+H[n];if(location.hash!==h)location.hash=h;else show(n)}
-function route(){const i=H.indexOf(location.hash.slice(1));menu(false);show(i<0?0:i);window.scrollTo(0,0)}
+function route(){const i=H.indexOf(location.hash.slice(1));stat(location.pathname+"#"+H[i<0?0:i],document.title);menu(false);show(i<0?0:i);window.scrollTo(0,0)}
 addEventListener("hashchange",route);
 document.getElementById("s1").onclick=()=>tab(1);
 document.getElementById("s2").onclick=()=>tab(2);

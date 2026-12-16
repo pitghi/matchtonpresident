@@ -11,7 +11,8 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
 ## Structure
 
 - `index.html` : tout le site (HTML, CSS et JS dans un seul fichier, sans
-  dépendance ni requête externe). On le modifie directement.
+  dépendance ; seule requête externe : la mesure d'audience GoatCounter, active
+  seulement si la constante `GC` contient le code du site). On le modifie directement.
 - Vues : `v0` accueil, `v1` et `v2` sondages (1er et 2d tour), `v3`
   programmes, `v4` jeu Match. La navigation passe par l'adresse
   (`#accueil`, `#sondages`, `#sondages-2`, `#programmes`, `#match`) via
