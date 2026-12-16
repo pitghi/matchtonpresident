@@ -57,9 +57,15 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - La carte part à droite si on est d'accord, à gauche si on ne l'est pas, vers
   le bas si on est neutre, vers le haut si on passe. Pas d'animation si
   l'appareil demande à réduire les animations.
-- Icône neutre : la balance (« ni pour ni contre »), recommandée. Deux autres
-  options ont été proposées : un pouce à l'horizontale (« bof ») et une vague
-  (« mitigé »).
+- Bouton du milieu : « Pas d'avis » avec l'emoji 🤷 (choix de l'utilisateur,
+  à la place de « Neutre » et de la balance). Il compte comme une position
+  médiane (0) dans le calcul ; « Je passe cette question » ne compte pas.
+
+## 16 décembre 2026 – Photos de Tondelier, de Villepin et Zemmour
+
+- Ajout des trois photos (Commons) et de leurs crédits dans `PH`. Elles entrent
+  dans le tirage de l'accueil. Il ne manque plus que Philippe.
+- Match : le bouton « Neutre » devient « Pas d'avis » 🤷.
 
 ## Photos des candidats
 
@@ -68,13 +74,12 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
 - Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
-  Mélenchon, Polony, Retailleau, Riner, Roussel.
-- **À ajouter** : Philippe, Tondelier, de Villepin, Zemmour.
-  Fichiers repérés sur Commons :
-  - Philippe : `File:Édouard_Philippe_2019_(cropped).jpg`
-  - Tondelier : `File:Huma2023MarineTondelier.jpg`
-  - de Villepin : `File:Dominique_de_Villepin_(2010).jpg`
-  - Zemmour : `File:Portrait_d'Éric_Zemmour,_avril_2022.jpg`
+  Mélenchon, Polony, Retailleau, Riner, Roussel, Tondelier, de Villepin,
+  Zemmour.
+- La photo de Tondelier est recadrée sur le visage (plan large à l'origine) :
+  le crédit l'indique, comme l'exige la licence CC BY.
+- **À ajouter** : Philippe (`File:Édouard_Philippe_2019_(cropped).jpg` sur
+  Commons ; le téléchargement a échoué sur une erreur 429).
 - Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
   ses originaux renvoient souvent l'erreur 429 (trop de requêtes).
   Ce qui marche le mieux :
