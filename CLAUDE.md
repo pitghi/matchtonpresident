@@ -22,7 +22,9 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
 ## Règles
 
 - **Neutralité** : le candidat de l'accueil est tiré au hasard. Pas de faux
-  score (badge « ? % »). Hollande et Ruffin sont exclus du tirage.
+  score (badge « ? % »). Hollande (non candidat déclaré), Ruffin et
+  Tondelier (retirés) sont exclus du tirage. Les retirés sont aussi exclus du
+  Match (`RETIRES` dans `index.html`).
 - **Crédits photo obligatoires** (auteur et licence) pour toute photo ajoutée.
 - Garder l'accessibilité : pause de l'animation au survol et au focus, respect
   de la préférence « réduire les animations », cibles tactiles d'au moins 44 px.

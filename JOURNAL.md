@@ -74,7 +74,7 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   - « Programme publié » (objet `PUB`) : un programme complet a été publié,
     d'après les sources de la fiche. Ont le badge : Dupont-Aignan (554 mesures),
     Mélenchon (L'Avenir en commun, 1 069 mesures), Philippe (livret de 142
-    mesures), Tondelier (292 mesures) et de Villepin (258 propositions).
+    mesures) et de Villepin (258 propositions).
     Glucksmann (projet en deux temps) et Retailleau (plan du 12 octobre) sont à
     vérifier.
   - « Réalisme » : il reprend le niveau de `VERD` (exigeant, très incertain,
@@ -83,6 +83,20 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - La grille de réalisme est expliquée dans l'encart « Comment je juge la
   faisabilité ».
 
+## 16 décembre 2026 – Retrait de Marine Tondelier
+
+- Le 13 décembre, 67 % des adhérents écologistes ont approuvé l'accord avec
+  LFI. Tondelier s'est retirée au profit de Mélenchon (Public Sénat, LCP,
+  franceinfo).
+- Elle est traitée comme Ruffin : badge « retirée » dans les programmes,
+  réalisme « sans objet », plus de badge « Programme publié ».
+- Elle est retirée du Match et du tirage de l'accueil (liste `RETIRES`). Ses
+  positions restent dans les données des questions.
+- Sa photo a été retirée. Elle reste dans l'historique git (commit bc9f5d2) :
+  « Selbymay (recadrée) », CC BY 4.0, `File:Huma2023MarineTondelier.jpg`.
+- Ses sondages restent dans l'historique et dans la moyenne franceinfo du
+  12 décembre, avec une mention de son retrait.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
@@ -90,10 +104,7 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
 - Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
-  Mélenchon, Polony, Retailleau, Riner, Roussel, Tondelier, de Villepin,
-  Zemmour.
-- La photo de Tondelier est recadrée sur le visage (plan large à l'origine) :
-  le crédit l'indique, comme l'exige la licence CC BY.
+  Mélenchon, Polony, Retailleau, Riner, Roussel, de Villepin, Zemmour.
 - **À ajouter** : Philippe (`File:Édouard_Philippe_2019_(cropped).jpg` sur
   Commons ; le téléchargement a échoué sur une erreur 429).
 - Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
@@ -110,7 +121,8 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 
 - Le candidat affiché sur l'accueil est tiré au hasard parmi ceux qui ont une
   photo.
-- Hollande (pas candidat déclaré) et Ruffin (retiré) sont exclus du tirage.
+- Hollande (pas candidat déclaré), Ruffin et Tondelier (retirés) sont exclus du
+  tirage.
 - Le jeu Match est présenté comme un jeu, « sans consigne de vote ».
 
 ## Environnement de travail

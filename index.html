@@ -322,7 +322,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
     </section>
     <section>
       <h2>Moyenne des sondages</h2>
-      <p class="hint">Moyenne publiée par franceinfo (44 enquêtes de 8 instituts depuis août), consultée le 12 décembre.</p>
+      <p class="hint">Moyenne publiée par franceinfo (44 enquêtes de 8 instituts depuis août), consultée le 12 décembre. Marine Tondelier s’est retirée le lendemain, le 13 décembre, au profit de Jean-Luc Mélenchon.</p>
       <div id="avg"></div>
     </section>
   </div>
@@ -671,13 +671,13 @@ const PROG={
      soc:["Pôle public du médicament, médecine du travail et santé scolaire unifiées"]},
   note:"Programme de sa campagne, désormais retirée (287 mesures).",
   src:[["Votons 2027","https://votons-2027.fr/candidats/ruffin/programme"],["LCP","https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de"]]},
- tondelier:{p:"Les Écologistes",st:"Toujours candidate jusqu’au vote des militants (10–13 décembre) sur un accord avec LFI ; si validé, elle ne sera plus candidate et fera campagne pour Mélenchon",tag:"vote des militants le 13 déc.",
+ tondelier:{p:"Les Écologistes",st:"S’est retirée de la présidentielle le 13 décembre 2026, après le vote des adhérents écologistes (67 % pour l’accord avec LFI) ; elle soutient Jean-Luc Mélenchon",tag:"retirée",
   t:{eco:["Smic à 2 000 € brut dès 2027, encadrement des loyers et des prix de biens essentiels, ISF rétabli","7 Md€ par an pour l’adaptation au changement climatique, moratoire sur les mégabassines, 110 km/h pour les thermiques sur autoroute"],
      imm:["Droit du sol, accès aux soins et à la scolarisation pour les exilés, fin des refoulements aux frontières","Police de proximité, légalisation encadrée du cannabis, 9 000 magistrats en plus sur 10 ans"],
      eur:["Proportionnelle intégrale aux législatives","Budget de l’UE porté à 2 % du PIB européen en 2035, soutien à l’Ukraine"],
      soc:["2 000 centres de santé d’ici 2030, soins essentiels remboursés à 100 %, droit à mourir dans la dignité","Classes de 19 élèves en 2032, +15 % de salaire pour les enseignants, remplacement de Parcoursup"]},
-  note:"Programme de 292 mesures ; pas de mesure retraites détaillée dans ma source.",
-  src:[["Votons 2027","https://votons-2027.fr/candidats/tondelier/programme"],["Euronews (1er déc.)","https://fr.euronews.com/2026/12/01/presidentielle-la-cheffe-des-ecologistes-marine-tondelier-sallie-a-melenchon"]]},
+  note:"Programme de sa campagne, désormais retirée (292 mesures) ; pas de mesure retraites détaillée dans ma source.",
+  src:[["Public Sénat (13 déc.)","https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"],["Votons 2027","https://votons-2027.fr/candidats/tondelier/programme"],["Euronews (1er déc.)","https://fr.euronews.com/2026/12/01/presidentielle-la-cheffe-des-ecologistes-marine-tondelier-sallie-a-melenchon"]]},
  villepin:{p:"La France humaniste",st:"Candidat (déclaré le 20 novembre 2026)",
   t:{eco:["Loi fixant un déficit sous 3 % en 2031, « big bang » fiscal, ouverture des « boîtes noires » des niches fiscales","Rétablissement de l’ENA et création d’une inspection interministérielle indépendante"],
      ret:["Pas de réforme « toute crue » : commission d’experts et de citoyens, conférence sociale, convention citoyenne, débat au Parlement jusqu’en avril 2028, puis référendum"],
@@ -711,12 +711,12 @@ const REAL={
  riner:{c:["Pas de proposition économique chiffrée connue au moment de la consultation (iFRAP)."],a:[],o:[],src:[IFR]},
  roussel:{c:["Pas de chiffrage global trouvé (iFRAP)."],a:[],o:[],src:[IFR]},
  ruffin:{c:["Sans objet : candidat retiré le 21 novembre 2026."],a:[],o:[],src:[]},
- tondelier:{c:["Pas de chiffrage global trouvé (iFRAP). Smic à 2 000 € brut, avec accompagnement des petites entreprises, évoqué au débat du Medef (Selectra, 28 août 2026)."],a:[],o:[],src:[IFR,["Selectra, 28 août 2026","https://selectra.info/finance/actualites/marche/debat-medef-2027-dette-propositions-candidats-consequences-epargne"]]},
+ tondelier:{c:["Sans objet : candidate retirée le 13 décembre 2026."],a:[],o:[],src:[]},
  villepin:{c:["Pas de chiffrage global trouvé dans mes sources."],a:[],o:[],src:[IFR]},
  zemmour:{c:["280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts (iFRAP, d’après le candidat)."],a:[],o:[],src:[IFR]}
 };
 // Badge « Programme publié » : le candidat ou son parti a publié un programme complet (document de mesures couvrant l’ensemble des thèmes), d’après les sources de la fiche au 12 décembre 2026. Pas de badge = programme partiel, orientations générales ou rien trouvé.
-const PUB={dupont:"554 mesures",melenchon:"L’Avenir en commun, 1 069 mesures",philippe:"livret de 142 mesures",tondelier:"292 mesures",villepin:"258 propositions"};
+const PUB={dupont:"554 mesures",melenchon:"L’Avenir en commun, 1 069 mesures",philippe:"livret de 142 mesures",villepin:"258 propositions"};
 const RLV={"Exigeant":"r1","Très incertain":"r2","Peu crédible en l’état":"r3"};
 // Mon analyse de la faisabilité de la promesse phare. n = niveau, m = promesse analysée, w = raisons. Même grille pour tous.
 const REF=["Public Sénat, 2025 : Cour des comptes sur le budget 2026","https://www.publicsenat.fr/actualites/economie/budget-2026-la-cour-des-comptes-estime-que-lobjectif-de-reduction-du-deficit-est-loin-detre-garanti"];
@@ -730,7 +730,6 @@ const VERD={
  melenchon:{n:"Très incertain",m:"106 Md€ de recettes nouvelles pour financer 82 Md€ de dépenses (dont l’abrogation de la réforme des retraites)",w:["Côté dépenses, le chiffrage de l’abrogation (9 Md€ selon LFI) est de l’ordre d’une estimation de la Cour des comptes de 2025 (10,4 Md€ en 2035 pour un retour à 62 ans), sans comparaison directe possible.","Le point discuté : les recettes. Trois économistes interrogés par l’AFP les jugent fragiles (départs de contribuables, économie supposée fermée) ; LFI s’appuie sur une note du CAE (2025) selon laquelle les hauts revenus du capital s’expatrient relativement peu. Le désaccord n’est pas tranché.","Smic à 1 700 € net : c’est juridiquement possible (le Smic est fixé par le gouvernement). L’effet sur l’emploi est débattu : de 34 500 à 230 000 emplois détruits selon les estimations citées.","Restructurer la dette détenue par la BCE se heurte à l’interdiction du financement monétaire des États par les traités européens."]},
  philippe:{n:"Très incertain",m:"150 Md€ d’économies d’ici 2032 et un « deal » de 250 Md€ avec les entreprises",w:[ORD(150,30,"1","2,5"),"Le « deal » (baisser les impôts de production et les aides, environ 50 Md€ chacun par an) est neutre pour l’État sur le papier. Je n’ai pas trouvé d’évaluation indépendante ; l’IPP, sur la baisse de la CVAE, observe un effet limité sur l’investissement et aucun sur l’emploi à court terme.","Mes sources ne donnent pas la liste détaillée des 150 Md€ d’économies."]},
  retailleau:{n:"Très incertain",m:"197 Md€ d’économies sur cinq ans (dont 56 Md€ d’allègements fiscaux)",w:[ORD(197,39,"1,3","3,3")+" Nets des baisses d’impôts : 141 Md€, soit environ 28 Md€ par an.","Plan plus détaillé que d’autres (répartition publiée), mais certains montants sont contestables : 7,5 Md€ attendus des opérateurs de l’État contre environ 0,5 Md€ identifiés par le rapport Lavarde de 2025 ; gains sur le numérique et l’IA non documentés ; dépenses de santé non chiffrées (lui-même parle d’« hypothèse très conservatrice »).","Environ 10 Md€ d’économies sur l’immigration dépendent d’une révision constitutionnelle par référendum.","Aucune évaluation indépendante trouvée."]},
- tondelier:{n:"Exigeant",m:"Smic à 2 000 € brut, avec accompagnement des petites entreprises",w:["Le Smic est d’environ 1 800 € brut aujourd’hui : la hausse serait d’environ 10 % (ordre de grandeur), plus modeste que le Smic à 1 700 € net de LFI.","Juridiquement faisable : le Smic est fixé par le gouvernement. Coût pour les employeurs, d’où l’accompagnement évoqué ; je n’en ai pas trouvé le détail.","L’effet sur l’emploi est débattu (estimations de 34 500 à 230 000 emplois détruits citées pour 1 700 € net : pas transposables directement)."]},
  zemmour:{n:"Peu crédible en l’état",m:"280 Md€ de baisse des dépenses d’ici 2032, tout en baissant les impôts",w:[ORD(280,56,"1,9","4,7"),"C’est plus de quatre fois l’effort jugé déjà difficile pour 2026, et il s’y ajoute des baisses d’impôts à financer.","Mes sources ne donnent pas la liste détaillée des économies, ni d’analyse indépendante de ce chiffrage."]}
 };
 const ids3=IDS.filter(id=>id in PROG);
@@ -813,7 +812,9 @@ document.getElementById("none3").onclick=()=>{sel3=new Set();render3()};
 /* ===== MATCH ===== */
 // ---------- Match ton président : données et calcul ----------
 const MK={ar:"arthaud",at:"attal",du:"dupont",gl:"glucksmann",ho:"hollande",lp:"lepen",li:"lisnard",me:"melenchon",ph:"philippe",po:"polony",re:"retailleau",ri:"riner",ro:"roussel",to:"tondelier",vi:"villepin",ze:"zemmour"};
-const MCANDS=Object.values(MK);
+// Candidats retirés : gardés dans les données des questions, mais exclus du calcul et du tirage de l’accueil.
+const RETIRES=["tondelier"];
+const MCANDS=Object.values(MK).filter(c=>!RETIRES.includes(c));
 const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["imm","Immigration"],["sec","Sécurité et justice"],["eur","Europe et défense"],["ins","Institutions"],["san","Santé"],["ecole","École"],["eng","Écologie et énergie"]];
 // p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
 const QS=[
@@ -987,7 +988,7 @@ const SRC={"0": {"n": "Aujourd’hui, l’IFI porte sur le patrimoine immobilier
 // ---------- Match ton président : interface ----------
 const LAB=["Pas du tout d’accord","Plutôt pas d’accord","Pas d’avis","Plutôt d’accord","Très d’accord"];
 const LABP=["très opposé","plutôt opposé","nuancé","plutôt favorable","très favorable"];
-const TAGM={hollande:"pas candidat déclaré",tondelier:"vote des militants le 13 déc."};
+const TAGM={hollande:"pas candidat déclaré"};
 const M={phase:"start",N:0,qs:[],i:0,A:[]};
 
 function mStart(n){M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
@@ -1290,13 +1291,13 @@ function mRenderResult(r){
 
   const n=el("section",{class:"note"});
   n.appendChild(el("p",null,"Calcul : pour chaque question, plus ton avis est proche de la position du candidat, plus il marque de points. Un écart d’un cran rapporte 70 % des points, deux crans 35 %, trois crans 10 %, quatre crans rien. Les questions sans position connue ne comptent pas pour ce candidat, mais un candidat dont on connaît peu de positions est légèrement tiré vers le milieu du classement, pour éviter qu’un score flatteur repose sur trop peu d’éléments. Le camembert et la liste « une par une » suivent une autre logique : chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis, à égalité si plusieurs le sont."));
-  n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin, qui s’est retiré, n’est pas inclus ; Hollande n’est pas candidat déclaré et Tondelier attend un vote interne."));
+  n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }
 
 /* ===== /MATCH ===== */
 
-const PH={"tondelier":{"f":"img/tondelier.jpg","a":"Selbymay (recadrée)","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier.jpg"},"villepin":{"f":"img/villepin.jpg","a":"Georges Seguin (Okki)","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg"},"zemmour":{"f":"img/zemmour.jpg","a":"Anh De France","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg"},"roussel":{"f":"img/roussel.jpg","a":"Zouhair NAKARA","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"},"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"},"polony":{"f":"img/polony.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"},"retailleau":{"f":"img/retailleau.jpg","a":"Anthonymontardyfr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"},"riner":{"f":"img/riner.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"}};
+const PH={"villepin":{"f":"img/villepin.jpg","a":"Georges Seguin (Okki)","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg"},"zemmour":{"f":"img/zemmour.jpg","a":"Anh De France","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg"},"roussel":{"f":"img/roussel.jpg","a":"Zouhair NAKARA","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"},"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"},"polony":{"f":"img/polony.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"},"retailleau":{"f":"img/retailleau.jpg","a":"Anthonymontardyfr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"},"riner":{"f":"img/riner.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"}};
 
 // ---------- accueil : carte d'un candidat tiré au hasard ----------
 const POOL=MCANDS.filter(c=>PH[c]&&c!=="hollande");
