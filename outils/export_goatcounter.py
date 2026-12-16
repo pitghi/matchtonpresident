@@ -10,8 +10,9 @@ import json, sys, datetime, urllib.request, urllib.parse
 API = "https://matchtonpresident.goatcounter.com/api/v0/stats/hits"
 out = sys.argv[1]
 days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
-end = datetime.date.today()
-start = end - datetime.timedelta(days=days - 1)
+today = datetime.datetime.now(datetime.timezone.utc).date()
+start = today - datetime.timedelta(days=days - 1)
+end = today + datetime.timedelta(days=1)  # l'API exclut le jour de fin : on va jusqu'à demain pour inclure aujourd'hui
 
 def get(params):
     url = API + "?" + urllib.parse.urlencode(params, doseq=True)
@@ -41,7 +42,7 @@ rows.sort(key=lambda r: (r["jour"], r["chemin"]))
 code = open(__file__, encoding="utf-8").read()
 json.dump({"rows": rows, "meta": [
     {"label": "export_goatcounter.py", "value": code, "type": "code", "lang": "python"},
-    {"label": "Période", "value": f"{start.isoformat()} au {end.isoformat()}"},
+    {"label": "Période", "value": f"{start.isoformat()} au {today.isoformat()} (UTC)"},
     {"label": "Source", "value": "API GoatCounter, compte matchtonpresident (lecture seule)"},
 ]}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
 print(len(hits), "chemins,", len(rows), "lignes")

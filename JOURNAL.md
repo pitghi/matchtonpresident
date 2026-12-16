@@ -197,6 +197,12 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Export GoatCounter : jour en cours inclus
+
+- L'API exclut le jour de fin : l'export s'arrêtait à hier et renvoyait 0
+  ligne le premier jour. `end` = demain (UTC). Premières données : 30 pages
+  vues, 3 parties de 30 questions lancées et terminées.
+
 ## 16 décembre 2026 – Match : règle de classement, positions et Lalanne
 
 - Règle : un candidat ne peut être classé en tête que si sa position est
