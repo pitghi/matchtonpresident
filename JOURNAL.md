@@ -164,6 +164,21 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Badge de la liste : « projet 2027, 483 mesures ». Note de la fiche mise à jour
   (554 selon Votons 2027) et source officielle ajoutée.
 
+## 16 décembre 2026 – Autres candidats déclarés et mentions légales
+
+- Nouvelle rubrique « Autres candidats déclarés » sous les programmes (`AUTRES`
+  dans `index.html`, `#alist`) : les 22 candidats déclarés selon franceinfo
+  (liste au 3 décembre 2026) qui ne sont pas testés dans les sondages suivis.
+  Règle identique pour tous : parcours en une phrase et une ou deux propositions,
+  sans sondage ni Match, sans mention judiciaire (comme les fiches principales).
+  Ajout demandé à partir de Sylvain Durif (« Christ cosmique »).
+- Hôte `www.franceinfo.fr` ajouté à l'environnement de travail.
+- `mentions-legales.html` : éditeur (repris des mentions de gabin-studio.fr),
+  hébergeur, conditions d'utilisation (pas de consigne de vote, programmes
+  reformulés avec l'aide d'une IA, seul le texte officiel fait foi, Match = jeu),
+  propriété intellectuelle, données personnelles (aucun cookie, aucune collecte).
+  Lien en pied de page. **À mettre à jour quand GoatCounter sera ajouté.**
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque

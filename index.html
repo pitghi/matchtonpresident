@@ -222,6 +222,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 .foot{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:.8rem;color:var(--muted)}
 .foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .foot a{color:inherit}
+.foot .legal{display:inline-flex;align-items:center;min-height:44px}
 .foot ul{margin:0;padding-left:18px}
 @media (min-width:860px){
   .hero{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left;padding:84px 40px 80px;gap:40px}
@@ -396,6 +397,12 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
       <div class="tools"><button class="link" id="all3">Tous</button><button class="link" id="none3">Aucun</button></div>
     </section>
     <div id="plist"></div>
+    <section id="autres">
+      <h2>Autres candidats déclarés</h2>
+      <p class="hint">Personnes qui ont annoncé publiquement leur candidature mais ne sont pas testées dans les sondages suivis par ce site. Même format pour tous : qui elles sont et une ou deux propositions mises en avant, sans sondage ni place dans le Match. Ordre alphabétique ; famille politique selon le classement de franceinfo (ministère de l’Intérieur). Rien ne garantit qu’elles obtiendront les 500 parrainages.</p>
+      <div id="alist"></div>
+      <p class="src">Source : <a href="https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html" target="_blank" rel="noopener noreferrer">trombinoscope des candidats déclarés de franceinfo</a>, liste au 3 décembre 2026, résumée et reformulée.</p>
+    </section>
   </div>
 
   <div id="v4" class="hide"><div id="mroot"></div></div>
@@ -412,6 +419,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 </main>
 <footer class="foot">
   <details><summary>Crédits photos</summary><ul id="credits"></ul></details>
+  <p><a class="legal" href="mentions-legales.html">Mentions légales et conditions d’utilisation</a></p>
 </footer>
 
 <script>
@@ -1460,6 +1468,30 @@ function route(){const i=H.indexOf(location.hash.slice(1));menu(false);show(i<0?
 addEventListener("hashchange",route);
 document.getElementById("s1").onclick=()=>tab(1);
 document.getElementById("s2").onclick=()=>tab(2);
+const AUTRES=[
+["François Asselineau","Union populaire républicaine","Divers","Président de l’UPR, souverainiste. Candidat en 2017 (moins de 1 %), il n’avait pas obtenu ses parrainages en 2012 ni en 2022.",["Sortie de l’Union européenne, de l’OTAN et de l’euro","Référendum d’initiative citoyenne (RIC)"]],
+["Delphine Batho","Génération écologie","Gauche","Ancienne ministre de l’Écologie sous François Hollande et députée des Deux-Sèvres.",["Porter « une écologie de gouvernement »"]],
+["Olivier Becht","Sans parti","Centre","Député du Haut-Rhin apparenté Renaissance, ancien ministre du Commerce extérieur. Il se réclame de « l’extrême centre ».",["Créer un « CDI universel »","Coopération de sécurité entre six à dix pays européens volontaires"]],
+["Augustin Billetdoux","Sans étiquette","Divers","Romancier, auteur de théâtre et cadre dans une ONG, déclaré en septembre 2025. Candidature qu’il dit de gauche et sans parti.",["Un « capitalisme de service public » : des entreprises privées qui s’attaquent aux urgences sociales et environnementales"]],
+["Juan Branco","Les Ruches","Divers","Avocat, ancien conseiller de WikiLeaks, candidat depuis décembre 2025 avec son mouvement Les Ruches.",["Nationaliser l’électricité, l’eau, la santé, les télécoms et les autoroutes","Référendum d’initiative citoyenne (RIC)"]],
+["Joël Chevé","La France adulte","Divers","Kinésithérapeute dans la Manche, fondateur en 2023 de l’association La France adulte. Candidature qui se veut apolitique.",["Une gouvernance nourrie par des « remontées citoyennes »"]],
+["Christian Collovati","Le Peuple français","Divers","Ancien officier de marine installé à Brest, salarié du privé.",["État d’urgence de six mois et couvre-feu contre la délinquance","Moins de parlementaires et expulsion des étrangers en situation irrégulière"]],
+["Sylvain Pierre Durif","Sans étiquette","Divers","Déclaré fin août 2026 dans une vidéo où il se présente comme « le Grand monarque, le Christ cosmique, le roi et le pape Pierre ». Il avait déjà tenté de se présenter en 2017.",["Instaurer une monarchie absolue de droit divin"]],
+["Clara Egger","Solution démocratique","Divers","Politologue, enseignante-chercheuse à l’université de Rotterdam, originaire de l’Ardèche. Elle n’avait pas obtenu ses parrainages en 2022.",["Référendum d’initiative citoyenne (RIC)","Plus de pouvoir aux maires"]],
+["Anasse Kazib","Révolution permanente","Extrême gauche","Cheminot et syndicaliste. Il n’avait pas obtenu ses parrainages en 2022.",["Une candidature « ouvrière, communiste et révolutionnaire »"]],
+["Selma Labib","NPA-Révolutionnaires","Extrême gauche","Porte-parole du NPA-Révolutionnaires et conductrice de bus, tête de liste aux européennes de 2024 (0,15 %).",["Interdire les licenciements et les suppressions d’emplois"]],
+["Francis Lalanne","Sans étiquette","Divers","Chanteur engagé en politique depuis 2007, déclaré le 19 août 2026. Il fait campagne avec l’humoriste Dieudonné, qu’il nommerait Premier ministre.",["Sortie de l’Union européenne et de l’OTAN, retour au franc","Transports publics gratuits et « amitié franco-russe »"]],
+["Jean Lassalle","Résistons","Divers","Député des Pyrénées-Atlantiques de 2002 à 2022, candidat en 2017 (1,21 %) et 2022 (3,13 %).",["Soutien financier aux conjoints d’agriculteurs"]],
+["Jean-François Legendre","À nous maintenant","Divers","Ancien chef d’entreprise des Alpes-de-Haute-Provence, qui veut porter « une alternative citoyenne ».",["Plus de démocratie participative et un ministère dédié aux maires","« Briser la dette »"]],
+["Mira Markovic","Parti animaliste","Divers","Psychologue, cofondatrice du Parti animaliste en 2016 et élue du 18e arrondissement de Paris.",["Fin de l’élevage intensif, de la chasse et de la corrida","Un ministère indépendant de la Condition animale"]],
+["Benoît Mathieu","Sans étiquette","Divers","Ingénieur qui parcourt la France à vélo depuis mars 2026 pour réunir ses parrainages.",["Une démocratie plus directe, où les citoyens sont davantage consultés"]],
+["Antoine Mikolajczak","Équinoxe","Gauche","Ingénieur, désigné en avril par Équinoxe, parti fondé en 2021 qui défend une écologie pragmatique.",["Trois axes : décider collectivement, produire en France, vivre en bonne santé"]],
+["Manolo Mlekuz","Trajectoire","Divers","Militant de la démocratie participative qui parcourt la France en van pour réunir ses parrainages.",["Réunir une Assemblée constituante pour écrire une nouvelle Constitution"]],
+["Florian Philippot","Les Patriotes","Extrême droite","Ancien proche de Marine Le Pen, il a quitté le Front national en 2017 pour fonder Les Patriotes. Il avait renoncé en 2022 faute de parrainages.",["Sortie de l’Union européenne","Opposition au portefeuille numérique européen"]],
+["Gilles Platret","Sans parti","Droite","Maire divers droite de Chalon-sur-Saône depuis 2014 et ancien vice-président des Républicains, déclaré le 8 octobre 2026.",["Abroger les 35 heures et « rétablir les frontières »","Interdire le voile dans l’espace public"]],
+["Erwan Rohou","Mouvement écologiste indépendant","Divers","Ingénieur, 25 ans à la SNCF, il dirige la maintenance du tramway de Luxembourg.",["Une écologie « ni de droite ni de gauche »"]],
+["Serge Tinland","Sans étiquette","Divers","Ancien cadre de l’aéronautique dans le Var, qui porte depuis 2020 un projet de « République citoyenne ». Il n’avait pas obtenu ses parrainages en 2017 ni en 2022.",["Sortie du nucléaire et abrogation du 49.3","Un revenu universel"]]];
+(()=>{const L=document.getElementById("alist");AUTRES.forEach(([n,p,f,d,m])=>{const x=el("details",{class:"p"}),s=el("summary");s.appendChild(el("span",{class:"pn"},n));s.appendChild(el("span",{class:"pp"},p));s.appendChild(el("span",{class:"pill"},f));x.appendChild(s);const b=el("div",{class:"pb"});b.appendChild(el("p",{class:"st"},d));b.appendChild(el("div",{class:"th"},"Propositions mises en avant"));const u=el("ul");m.forEach(t=>u.appendChild(el("li",null,t)));b.appendChild(u);x.appendChild(b);L.appendChild(x)})})();
 route();
 </script>
 </body>

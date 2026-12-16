@@ -19,6 +19,8 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
 - `prog/<id>.json` : programme complet d'un candidat (mesures reformulées,
   jamais recopiées mot pour mot), chargé à la demande par la fenêtre
   « Voir tout le programme » (`FULL` et `openProg()` dans `index.html`).
+- `mentions-legales.html` : mentions légales, conditions d'utilisation et
+  données personnelles. À mettre à jour si le site collecte quoi que ce soit.
 - `img/<id>.jpg` : photos des candidats (Wikimedia Commons, 480 px de large).
   Les crédits sont dans l'objet `PH` de `index.html`.
 
