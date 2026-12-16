@@ -197,6 +197,17 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Lien vers la licence CC BY-SA 4.0 de la liste Wikipédia dans les sources.
 - Hôtes ajoutés : sondax.fr, fr.wikipedia.org, commission-des-sondages.fr.
 
+## 16 décembre 2026 – Tableau de suivi d'audience (privé)
+
+- `outils/export_goatcounter.py` : lit l'API GoatCounter (jeton en lecture
+  seule, enregistré comme secret réseau de l'environnement, jamais dans le
+  dépôt) et écrit un JSON `{rows, meta}` des 30 derniers jours.
+- Tableau de bord privé « Suivi d'audience – Match ton président » :
+  https://claude.ai/artifact/BAiNnsFzhxAD38k2Y4Hd68 (visites, onglets, parties
+  de Match par entrée, plus matchés). Non publié sur le site.
+- Tâche planifiée quotidienne (7 h 47, heure de Paris) qui relance l'export et
+  remplace le fichier du tableau de bord.
+
 ## 16 décembre 2026 – GoatCounter activé
 
 - Compte `matchtonpresident` créé par l'utilisateur (tableau de bord :
