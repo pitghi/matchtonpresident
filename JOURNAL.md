@@ -43,6 +43,24 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Pause au survol, au focus clavier et quand l'onglet est masqué. L'animation
   est désactivée si l'appareil demande à réduire les animations.
 
+## 16 décembre 2026 – Jeu Match en cartes Tinder
+
+- Photo de Roussel ajoutée (11 candidats dans le tirage de l'accueil).
+- Bouton « Ce sujet compte beaucoup pour moi » supprimé : toutes les réponses
+  ont désormais le même poids. Le texte « Calcul » du résultat a été corrigé.
+- Chaque question est une carte posée sur des cartes bleue et rouge, avec une
+  carte blanche « suivante » derrière. L'explication (c'est quoi, arguments
+  pour et contre, sources) se déplie via « Comprendre le sujet ».
+- Cinq boutons ronds, de gauche à droite comme un swipe : double pouce en bas
+  (pas du tout d'accord), pouce en bas, neutre, pouce en haut, double pouce en
+  haut (tout à fait d'accord). « Je passe cette question » reste en lien.
+- La carte part à droite si on est d'accord, à gauche si on ne l'est pas, vers
+  le bas si on est neutre, vers le haut si on passe. Pas d'animation si
+  l'appareil demande à réduire les animations.
+- Icône neutre : la balance (« ni pour ni contre »), recommandée. Deux autres
+  options ont été proposées : un pouce à l'horizontale (« bof ») et une vague
+  (« mitigé »).
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
@@ -50,11 +68,10 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
 - Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
-  Mélenchon, Polony, Retailleau, Riner.
-- **À ajouter** : Philippe, Roussel, Tondelier, de Villepin, Zemmour.
+  Mélenchon, Polony, Retailleau, Riner, Roussel.
+- **À ajouter** : Philippe, Tondelier, de Villepin, Zemmour.
   Fichiers repérés sur Commons :
   - Philippe : `File:Édouard_Philippe_2019_(cropped).jpg`
-  - Roussel : `File:Roussel_Fabien_1.jpg`
   - Tondelier : `File:Huma2023MarineTondelier.jpg`
   - de Villepin : `File:Dominique_de_Villepin_(2010).jpg`
   - Zemmour : `File:Portrait_d'Éric_Zemmour,_avril_2022.jpg`

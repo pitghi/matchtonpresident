@@ -191,6 +191,39 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 @media (max-width:859px) and (max-height:760px){.hero{padding-top:14px}.stage{transform:scale(.86);transform-origin:top center;margin-bottom:-42px}.hero h1{font-size:38px;margin-top:12px}}
 .bar svg,.mpanel svg,.hero svg{width:auto;height:auto;display:block;flex:none}
 @media (prefers-reduced-motion:reduce){.fc{transition:none}}
+/* ===== Match : cartes Tinder ===== */
+.qz{padding:4px 0 8px}
+.qstack{position:relative;margin:22px 8px 0}
+.qstack .bk{position:absolute;inset:14px 4px -6px;width:auto;height:auto;border-radius:26px}
+.qstack .bk.l{background:var(--blue);transform:rotate(-3.5deg)}
+.qstack .bk.r{background:var(--red);transform:rotate(3.5deg)}
+.qstack .nx{position:absolute;inset:0;background:var(--card);border-radius:26px;transform:translateY(12px) scale(.95);box-shadow:0 10px 24px rgba(15,23,42,.14)}
+.qc{position:relative;background:var(--card);border-radius:26px;padding:20px 18px 14px;min-height:270px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(15,23,42,.2);transition:transform .3s cubic-bezier(.3,.7,.4,1),opacity .3s cubic-bezier(.8,0,1,.6)}
+.qc.out-r{transform:translateX(130%) rotate(16deg);opacity:0}.qc.out-l{transform:translateX(-130%) rotate(-16deg);opacity:0}
+.qc.out-d{transform:translateY(60px) scale(.92);opacity:0}.qc.out-u{transform:translateY(-80px) scale(.95);opacity:0}
+.qc.in{transform:scale(.92) translateY(16px);opacity:0;transition:none}
+.qth{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blueT);background:var(--chipbg);border-radius:999px;padding:4px 10px}
+.qc .qq{flex:1;display:flex;align-items:center;font-size:1.45rem;line-height:1.28;font-weight:750;letter-spacing:-.015em;margin:14px 0 12px}
+.qmore{border-top:1px solid var(--line);margin:0 -4px}
+.qmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 4px;font-size:.88rem;font-weight:600;color:var(--blueT)}
+.qmore .expl{margin:2px 0 6px}
+.vote{display:flex;justify-content:center;align-items:flex-start;gap:3px;margin:28px 0 4px}
+.vb{display:flex;flex-direction:column;align-items:center;gap:7px;width:69px;white-space:nowrap;background:none;border:0;padding:0;font:inherit;font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer;--ib:var(--card)}
+.vb .ic{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 16px rgba(15,23,42,.12);transition:transform .15s;margin:3px 0}
+.vb:active .ic{transform:scale(.92)}
+.vb.sy .ic,.vb.sn .ic{width:60px;height:60px;margin:0}
+.vb.sy{--ib:var(--blue)}.vb.sy .ic{background:var(--blue);border-color:var(--blue);color:#fff}
+.vb.y .ic{border-color:var(--blue);color:var(--blueT)}
+.vb.sn{--ib:var(--red)}.vb.sn .ic{background:var(--red);border-color:var(--red);color:#fff}
+.vb.n .ic{border-color:var(--red);color:var(--redT)}
+.vb.z .ic{width:50px;height:50px;color:var(--muted);margin:5px 0}
+.vb[aria-pressed="true"] .ic{outline:3px solid var(--fg);outline-offset:3px}
+.vb[aria-pressed="true"]{color:var(--fg)}
+.vote svg{width:auto;height:auto;display:block}
+.qskip{display:block;margin:14px auto 0;min-height:44px;color:var(--muted)}
+.qskip[aria-pressed="true"]{color:var(--fg);font-weight:600}
+@media (prefers-reduced-motion:reduce){.qc{transition:none}}
+
 </style>
 </head>
 <body>
@@ -933,18 +966,18 @@ const SRC={"0": {"n": "Aujourd’hui, l’IFI porte sur le patrimoine immobilier
 const LAB=["Pas du tout d’accord","Plutôt pas d’accord","Ni l’un ni l’autre","Plutôt d’accord","Tout à fait d’accord"];
 const LABP=["très opposé","plutôt opposé","nuancé","plutôt favorable","très favorable"];
 const TAGM={hollande:"pas candidat déclaré",tondelier:"vote des militants le 13 déc."};
-const M={phase:"start",N:0,qs:[],i:0,A:[],imp:false};
+const M={phase:"start",N:0,qs:[],i:0,A:[]};
 
-function mStart(n){M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];M.imp=false;render4();window.scrollTo(0,0)}
+function mStart(n){M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
 function mAnswer(u){
   const q=M.qs[M.i];
-  M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:M.imp?2:1};
-  M.imp=false;M.i++;
+  M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
+  M.i++;
   if(M.i>=M.N)M.phase="result";
   render4();window.scrollTo(0,0);
 }
 function mBack(){
-  if(M.i===0){M.phase="start"}else{M.i--;M.imp=!!(M.A[M.i]&&M.A[M.i].w===2)}
+  if(M.i===0){M.phase="start"}else{M.i--}
   render4();window.scrollTo(0,0);
 }
 
@@ -973,40 +1006,62 @@ function mRenderStart(r){
   r.appendChild(n);
 }
 
+const TH_P='<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>';
+const SVGA='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICO={
+ one:(down)=>'<svg width="24" height="24" viewBox="0 0 24 24" '+SVGA+'><g'+(down?' transform="rotate(180 12 12)"':'')+'>'+TH_P+'</g></svg>',
+ two:(down)=>'<svg width="34" height="26" viewBox="0 0 34 26" '+SVGA+'><g opacity=".5" transform="translate(1 2)'+(down?' rotate(180 12 12)':'')+'">'+TH_P+'</g><g transform="translate(10 0)'+(down?' rotate(180 12 12)':'')+'" style="fill:var(--ib)">'+TH_P+'</g></svg>',
+ neutral:()=>'<svg width="24" height="24" viewBox="0 0 24 24" '+SVGA+'><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>'
+};
+const VOTES=[[-2,"Pas du tout","two",true,"vb sn"],[-1,"Pas d’accord","one",true,"vb n"],[0,"Neutre","neutral",false,"vb z"],[1,"D’accord","one",false,"vb y"],[2,"Tout à fait","two",false,"vb sy"]];
+const RMq=matchMedia("(prefers-reduced-motion: reduce)");
+let qIn=false,qBusy=false;
+function mGo(u){
+  const c=document.querySelector(".qc");
+  if(qBusy)return;
+  if(!c||RMq.matches){mAnswer(u);return}
+  qBusy=true;c.classList.add(u===null?"out-u":u>0?"out-r":u<0?"out-l":"out-d");
+  setTimeout(()=>{qBusy=false;qIn=true;mAnswer(u)},300);
+}
 function mRenderQuiz(r){
   const q=QS[M.qs[M.i].id],cur=M.A[M.i];
-  const s=el("section");
+  const s=el("div",{class:"qz"});
   const top=el("div",{class:"mtop"});
   top.appendChild(el("span",{class:"pp"},"Question "+(M.i+1)+" sur "+M.N));
   const bk=el("button",{class:"link"},"← Retour");bk.onclick=mBack;top.appendChild(bk);
   s.appendChild(top);
-  const pr=el("div",{class:"track",style:"margin:6px 0 12px"});
-  pr.appendChild(el("div",{class:"fill",style:"width:"+Math.round(M.i/M.N*100)+"%;background:var(--fg)"}));
+  const pr=el("div",{class:"track",style:"margin:6px 0 0;height:8px"});
+  pr.appendChild(el("div",{class:"fill",style:"width:"+Math.round(M.i/M.N*100)+"%;background:var(--blue)"}));
   s.appendChild(pr);
-  s.appendChild(el("div",{class:"th",style:"margin:0"},QTH.find(t=>t[0]===q.th)[1]));
-  s.appendChild(el("p",{class:"qq"},q.q));
+  const st=el("div",{class:"qstack"});
+  st.appendChild(el("div",{class:"bk l"}));st.appendChild(el("div",{class:"bk r"}));st.appendChild(el("div",{class:"nx","aria-hidden":"true"}));
+  const c=el("div",{class:"qc"+(qIn?" in":"")});
+  c.appendChild(el("span",{class:"qth"},QTH.find(t=>t[0]===q.th)[1]));
+  c.appendChild(el("p",{class:"qq"},q.q));
+  const d=el("details",{class:"qmore"});d.appendChild(el("summary",null,"Comprendre le sujet"));
   const e=el("div",{class:"expl"});
   const X=EXPL3[q.id];
   e.appendChild(el("b",null,"C’est quoi ? "));e.appendChild(document.createTextNode(X[0]));
   const pl=el("p",{class:"pc"});pl.appendChild(el("b",{class:"pl"},"＋ Arguments souvent avancés pour : "));pl.appendChild(document.createTextNode(X[1]));e.appendChild(pl);
   const mo=el("p",{class:"pc"});mo.appendChild(el("b",{class:"mo"},"－ Arguments souvent avancés contre : "));mo.appendChild(document.createTextNode(X[2]));e.appendChild(mo);
-  const ai=el("p",{class:"qai"},"Synthèse rédigée par Claude (IA) à partir du débat public, non sourcée individuellement. Ce n’est ni un avis d’expert ni du journalisme.");e.appendChild(ai);
+  e.appendChild(el("p",{class:"qai"},"Synthèse rédigée par Claude (IA) à partir du débat public, non sourcée individuellement. Ce n’est ni un avis d’expert ni du journalisme."));
   const sb=el("div",{class:"qsrc"});const SS=SRC[q.id];
   if(SS){sb.appendChild(el("b",null,"📎 Ce que disent les sources publiques : "));sb.appendChild(document.createTextNode(SS.n));const ul=el("div",{class:"qsl"});SS.l.forEach(x=>ul.appendChild(el("a",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0])));sb.appendChild(ul)}
   else sb.appendChild(el("span",{class:"qsn"},"📎 Pas encore de source publique citée pour cette question (travail en cours)."));
-  e.appendChild(sb);
-  s.appendChild(e);
-  const im=el("button",{class:"mbtn mstar","aria-pressed":M.imp},(M.imp?"★":"☆")+" Ce sujet compte beaucoup pour moi");
-  im.onclick=()=>{M.imp=!M.imp;render4()};
-  s.appendChild(im);
-  LAB.forEach((l,k)=>{
-    const u=k-2;
-    const b=el("button",{class:"mbtn","aria-pressed":!!(cur&&cur.u===u)},l);
-    b.onclick=()=>mAnswer(u);s.appendChild(b);
+  e.appendChild(sb);d.appendChild(e);c.appendChild(d);
+  st.appendChild(c);s.appendChild(st);
+  const v=el("div",{class:"vote",role:"group","aria-label":"Ta réponse"});
+  VOTES.forEach(x=>{
+    const b=el("button",{class:x[4],"aria-label":LAB[x[0]+2],"aria-pressed":!!(cur&&cur.u===x[0])});
+    const ic=el("span",{class:"ic"});ic.innerHTML=ICO[x[2]](x[3]);b.appendChild(ic);
+    b.appendChild(el("span",{class:"vl","aria-hidden":"true"},x[1]));
+    b.onclick=()=>mGo(x[0]);v.appendChild(b);
   });
-  const sk=el("button",{class:"mbtn mskip","aria-pressed":!!(cur&&cur.skip)},"Je passe cette question");
-  sk.onclick=()=>mAnswer(null);s.appendChild(sk);
+  s.appendChild(v);
+  const sk=el("button",{class:"link qskip","aria-pressed":!!(cur&&cur.skip)},"Je passe cette question");
+  sk.onclick=()=>mGo(null);s.appendChild(sk);
   r.appendChild(s);
+  if(qIn){qIn=false;void c.offsetWidth;c.classList.remove("in")}
 }
 
 function mName(id){return NAMES[id]}
@@ -1111,7 +1166,7 @@ function mRenderAnswers(r,AT){
     const li=el("li");
     li.appendChild(el("div",{class:"aq"},(x.i+1)+". "+QS[x.a.id].q));
     if(x.skip){li.appendChild(el("div",{class:"ar"},"Question passée."));ul.appendChild(li);return}
-    li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()+(x.a.w===2?" ★":"")));
+    li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()));
     const w=el("div",{class:"aw"});
     if(x.ws.length){
       w.appendChild(document.createTextNode("Plus proche : "));
@@ -1211,14 +1266,14 @@ function mRenderResult(r){
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul : pour chaque question, plus ton avis est proche de la position du candidat, plus il marque de points ; une question marquée « compte beaucoup » pèse double. Un écart d’un cran rapporte 70 % des points, deux crans 35 %, trois crans 10 %, quatre crans rien. Les questions sans position connue ne comptent pas pour ce candidat, mais un candidat dont on connaît peu de positions est légèrement tiré vers le milieu du classement, pour éviter qu’un score flatteur repose sur trop peu d’éléments. Le camembert et la liste « une par une » suivent une autre logique : chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis, à égalité si plusieurs le sont."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question, plus ton avis est proche de la position du candidat, plus il marque de points. Un écart d’un cran rapporte 70 % des points, deux crans 35 %, trois crans 10 %, quatre crans rien. Les questions sans position connue ne comptent pas pour ce candidat, mais un candidat dont on connaît peu de positions est légèrement tiré vers le milieu du classement, pour éviter qu’un score flatteur repose sur trop peu d’éléments. Le camembert et la liste « une par une » suivent une autre logique : chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis, à égalité si plusieurs le sont."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin, qui s’est retiré, n’est pas inclus ; Hollande n’est pas candidat déclaré et Tondelier attend un vote interne."));
   r.appendChild(n);
 }
 
 /* ===== /MATCH ===== */
 
-const PH={"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"},"polony":{"f":"img/polony.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"},"retailleau":{"f":"img/retailleau.jpg","a":"Anthonymontardyfr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"},"riner":{"f":"img/riner.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"}};
+const PH={"roussel":{"f":"img/roussel.jpg","a":"Zouhair NAKARA","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"},"arthaud":{"f":"img/arthaud.jpg","a":"Kokluts","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"},"attal":{"f":"img/attal.jpg","a":"Ismail Aissoub","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"},"dupont":{"f":"img/dupont.jpg","a":"Debout la France","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"},"glucksmann":{"f":"img/glucksmann.jpg","a":"European Union 2024 - Source : EP","l":"licence Parlement européen","u":"https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"},"lepen":{"f":"img/lepen.jpg","a":"Vox España","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"},"lisnard":{"f":"img/lisnard.jpg","a":"Grégor Sauvagère","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"},"melenchon":{"f":"img/melenchon.jpg","a":"jlm2017.fr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"},"polony":{"f":"img/polony.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"},"retailleau":{"f":"img/retailleau.jpg","a":"Anthonymontardyfr","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"},"riner":{"f":"img/riner.jpg","a":"Georges Biard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"}};
 
 // ---------- accueil : carte d'un candidat tiré au hasard ----------
 const POOL=MCANDS.filter(c=>PH[c]&&c!=="hollande");
