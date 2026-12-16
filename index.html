@@ -840,9 +840,9 @@ function render3(){
 
 // ---------- Programme complet (fenêtre plein écran) ----------
 // FULL : programmes complets reformulés, chargés à la demande (prog/<id>.json).
-const FULL={melenchon:"prog/melenchon.json"};
-const FULLN={melenchon:"1 069"};
-const PTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["san","Santé"],["ecole","École et recherche"],["eng","Écologie et énergie"],["log","Logement"],["imm","Immigration"],["sec","Sécurité et justice"],["ins","Institutions"],["eur","Europe et international"],["soc","Société et égalités"],["cult","Culture et sport"],["fut","Numérique, espace et mer"]];
+const FULL={melenchon:"prog/melenchon.json",villepin:"prog/villepin.json"};
+const FULLN={melenchon:"1 069",villepin:"258"};
+const PTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["san","Santé"],["ecole","École et recherche"],["eng","Écologie et énergie"],["log","Logement"],["terr","Territoires et transports"],["imm","Immigration"],["sec","Sécurité et justice"],["ins","Institutions"],["eur","Europe et international"],["soc","Société et égalités"],["cult","Culture et sport"],["fut","Numérique, espace et mer"]];
 const PCACHE={};
 function pmDlg(){let d=document.getElementById("pm");if(!d){d=el("dialog",{id:"pm","aria-labelledby":"pmt"});document.body.appendChild(d);d.addEventListener("close",()=>document.documentElement.classList.remove("pmopen"))}return d}
 function closeProg(){const d=pmDlg();if(d.open)d.close()}
@@ -851,7 +851,7 @@ async function openProg(id){
   const w=el("div",{class:"pmw"});d.appendChild(w);
   const top=el("div",{class:"pmtop"});w.appendChild(top);
   const hd=el("div",{class:"pmhd"});top.appendChild(hd);
-  const ti=el("div");ti.appendChild(el("h2",{id:"pmt"},"Programme de "+NAMES[id]));hd.appendChild(ti);
+  const ti=el("div");ti.appendChild(el("h2",{id:"pmt"},"Programme de "+NAMES[id].replace(/^de /,"")));hd.appendChild(ti);
   const x=el("button",{class:"pmx","aria-label":"Fermer"},"×");x.onclick=closeProg;hd.appendChild(x);
   document.documentElement.classList.add("pmopen");
   if(!d.open)d.showModal();
@@ -865,7 +865,7 @@ async function openProg(id){
   const off=el("a",{class:"pmoff",href:P.off,target:"_blank",rel:"noopener noreferrer"},"Lire le document officiel ↗");top.appendChild(off);
   const sr=el("input",{class:"pmsr",type:"search",placeholder:"Rechercher une mesure (ex. retraite, SMIC, nucléaire)","aria-label":"Rechercher une mesure"});top.appendChild(sr);
   const cnt=s=>s.m.reduce((a,m)=>a+1+(m.s?m.s.length:0),0);
-  const byTh={};P.s.forEach(s=>byTh[s.th]=(byTh[s.th]||0)+cnt(s));
+  const mth=(s,m)=>m.th||[s.th];const byTh={};P.s.forEach(s=>s.m.forEach(m=>{const k=1+(m.s?m.s.length:0);mth(s,m).forEach(z=>byTh[z]=(byTh[z]||0)+k)}));
   const tot=P.s.reduce((a,s)=>a+cnt(s),0);
   const cs=el("div",{class:"pmc",role:"group","aria-label":"Filtrer par thème"});top.appendChild(cs);
   const n=el("p",{class:"pmn","aria-live":"polite"});top.appendChild(n);
@@ -878,13 +878,12 @@ async function openProg(id){
   function draw(){
     body.textContent="";const q=norm(sr.value.trim());let shown=0,lastP=null;
     P.s.forEach(s=>{
-      if(th!=="all"&&s.th!==th)return;
       const inT=q&&norm(s.t).includes(q);
-      const ms=s.m.filter(m=>!q||inT||norm(m.x).includes(q)||(m.s||[]).some(y=>norm(y).includes(q)));
+      const ms=s.m.filter(m=>(th==="all"||mth(s,m).includes(th))&&(!q||inT||norm(m.x).includes(q)||(m.s||[]).some(y=>norm(y).includes(q))));
       if(!ms.length)return;
       if(s.p!==lastP){body.appendChild(el("h3",{class:"pmpart"},s.p));lastP=s.p}
       const c=el("section",{class:"pmsec"});c.appendChild(el("h3",null,s.t));
-      const sm=el("div",{class:"pmsm"});sm.appendChild(el("span",null,(PTH.find(t=>t[0]===s.th)||["",""])[1]));
+      const sm=el("div",{class:"pmsm"});if(!s.m[0].th)sm.appendChild(el("span",null,(PTH.find(t=>t[0]===s.th)||["",""])[1]));
       if(s.o)sm.appendChild(el("a",{href:s.o,target:"_blank",rel:"noopener noreferrer"},"texte officiel ↗"));c.appendChild(sm);
       const ol=el("ol");
       ms.forEach(m=>{const li=el(m.k?"div":"li",m.k?{class:"pmkey"}:{value:String(m.i)});if(m.k)li.appendChild(el("b",null,"Mesure clé"));li.appendChild(document.createTextNode(m.x));shown++;

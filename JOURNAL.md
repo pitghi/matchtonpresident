@@ -123,6 +123,26 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   travail (extraction, reformulation par lots, assemblage) ne sont pas dans le
   dépôt.
 
+## 16 décembre 2026 – Programme complet de Villepin
+
+- Bouton « Voir tout le programme (258 mesures) » dans la fiche de Villepin,
+  même fenêtre que pour Mélenchon. Données : `prog/villepin.json`.
+- Source officielle : « Réussir à nouveau », 258 propositions en 4 parties et
+  25 chapitres, sur lafrancehumaniste.fr (le site renvoie une erreur 403 aux
+  requêtes simples ; la page a été lue dans Chromium).
+- Thèmes : chaque proposition garde les thèmes attribués par le site officiel
+  (une proposition peut en avoir plusieurs). La fenêtre gère désormais un champ
+  `th` par mesure (`m.th`, sinon le thème de la section). Nouveau thème
+  « Territoires et transports » (`terr`) dans `PTH`.
+- Reformulation par Claude, contrôle des nombres (les 6 écarts restants sont
+  des nombres écrits en lettres ou des détails de contexte).
+- Philippe : le site de campagne publie 122 « propositions phares » réparties
+  en 18 thèmes. Le livret de 142 mesures n'est envoyé qu'en échange de ses
+  coordonnées (formulaire), donc il n'a pas été récupéré.
+- Dupont-Aignan : debout-la-france.fr est en cours d'actualisation pour 2027
+  (certaines pages datent de 2022, d'autres de décembre 2026). Le chiffre de
+  554 mesures vient de Votons 2027, pas du parti.
+
 ## Photos des candidats
 
 - Source : Wikimedia Commons, image principale de la catégorie de chaque
@@ -153,8 +173,9 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 
 ## Environnement de travail
 
-- Environnement cloud Claude « matchtonpresident ». Hôtes autorisés :
-  `pitghi.github.io`, `gabin-studio.fr`, `commons.wikimedia.org`,
-  `upload.wikimedia.org`.
+- Environnement cloud Claude « matchtonpresident ». Hôtes autorisés : GitHub
+  Pages, Wikimedia, et les sites des candidats utilisés comme sources
+  (melenchon2027.fr, lafrancehumaniste.fr, edouardphilippe.fr,
+  debout-la-france.fr, horizonsleparti.fr, etc.).
 - Chaque push sur `main` redéploie le site en une à deux minutes (workflow
   « pages build and deployment »).
