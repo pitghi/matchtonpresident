@@ -313,6 +313,9 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   inscription. » Reprise à l'identique dans `og:description`,
   `twitter:description` et la fiche structurée `WebSite`. `og:title` et
   `twitter:title` inchangés.
+- Le titre de l'accueil est aussi réécrit par `show()` (`document.title`) :
+  même chaîne mise à jour. Google exécute le JS, les deux doivent rester
+  identiques.
 - À revoir dans une ou deux semaines avec le rapport Performances de Search
   Console (requêtes réelles, taux de clic).
 
