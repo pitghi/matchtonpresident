@@ -65,7 +65,8 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 
 - Ajout des trois photos (Commons) et de leurs crédits dans `PH`. Elles entrent
   dans le tirage de l'accueil. Il ne manque plus que Philippe.
-- Match : le bouton « Neutre » devient « Pas d'avis » 🤷.
+- Match : le bouton « Neutre » devient « Pas d'avis » 🤷, et « Tout à fait »
+  devient « Très d'accord ».
 
 ## Photos des candidats
 
