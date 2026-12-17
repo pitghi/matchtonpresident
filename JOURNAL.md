@@ -417,3 +417,20 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Correctif : l'encadré du résultat portait la classe `hero`, déjà utilisée
   par l'accueil. Sur ordinateur, il s'affichait en ligne, à l'envers et en
   colonnes étroites. Renommé `mhero`.
+
+## 17 décembre 2026 – Nouveau domaine matchtonpresident2027.fr (en cours)
+
+- Domaine `matchtonpresident2027.fr` acheté par l'utilisateur chez OVH
+  (commande 266228009, 1 an, DNSSEC et un compte e-mail Zimbra Starter
+  inclus, sans hébergement : le site reste sur GitHub Pages).
+- Préparé sur la branche de travail, **pas encore sur `main`** : fichier
+  `CNAME`, URL absolues remplacées (canonique, og:url, og:image,
+  twitter:image, fiche `WebSite`, `sitemap.xml`, canonique des mentions
+  légales, `CLAUDE.md`). L'adresse de contact reste contact@gabin-studio.fr.
+- Ordre prévu : 1) domaine livré par OVH ; 2) zone DNS : supprimer les A/AAAA
+  par défaut (domaine nu et `www`), ajouter A 185.199.108.153 à
+  185.199.111.153, AAAA 2606:50c0:8000::153 à 2606:50c0:8003::153, CNAME
+  `www` → `pitghi.github.io.`, garder MX/SPF/TXT ; 3) pousser sur `main` ;
+  4) cocher « Enforce HTTPS » dans les réglages Pages ; 5) vérifier la
+  redirection des anciennes adresses (pitghi.github.io et gabin-studio.fr) ;
+  6) ajouter la propriété dans Google Search Console et renvoyer le sitemap.
