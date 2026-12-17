@@ -231,6 +231,12 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 .scrim{position:fixed;inset:0;z-index:1;background:rgba(15,23,42,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 @media (min-width:860px){.nav{display:flex}.cta-d{display:inline-flex}.burger,.mpanel,.scrim{display:none!important}}
 #v0{overflow-x:clip}
+/* Accueil plein écran : le pied de page n'apparaît qu'après défilement. --hh = hauteur de l'en-tête (barre 60 px + marge haute).
+   Le bloc couvre la plus grande hauteur d'écran (barres du navigateur masquées, lvh) ; le contenu est centré dans la plus petite (svh). */
+body{--hh:calc(60px + max(12px,env(safe-area-inset-top)))}
+#v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100lvh - var(--hh))}
+#v0 .hero{box-sizing:border-box;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));justify-content:center}
+body.home .foot{margin-top:0}
 .hero{max-width:1120px;margin:0 auto;padding:26px 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hart{display:flex;flex-direction:column;align-items:center}
 .stage{position:relative;width:300px;height:300px}

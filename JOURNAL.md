@@ -528,3 +528,17 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   (`line-height:1.5; min-height:3em`). Mesuré dans Chromium pour les 13
   candidats du tirage à 320, 390, 430 et 1280 px : position des boutons
   identique ; clair et sombre, aucune erreur JS.
+
+## 17 décembre 2026 – Accueil plein écran
+
+- L'accueil (`#v0`) occupe toute la hauteur de l'écran moins l'en-tête
+  (`--hh` = 60 px + marge haute, zone sûre comprise) : le pied de page n'est
+  plus visible avant de défiler et le dégradé va jusqu'en bas. Hauteur prise
+  en `lvh` (barres du navigateur masquées) pour que le pied ne se montre pas
+  quand Safari réduit ses barres ; contenu centré en `svh` (barres visibles),
+  repli `vh`. `margin-top` du pied de page à 0 sur l'accueil.
+- Vérifié dans Chromium (iPhone SE, 13, 15 Pro Max, Pixel 7, iPad, paysage,
+  1280×800, 1366×620, 1440×900, 1920×1080 ; clair et sombre) : haut du pied
+  de page ≥ hauteur de l'écran partout, pas de défilement horizontal, aucune
+  erreur JS. Sur iPhone SE (568 px), le contenu dépasse déjà l'écran
+  (inchangé).
