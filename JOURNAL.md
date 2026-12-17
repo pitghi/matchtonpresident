@@ -542,3 +542,11 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   de page ≥ hauteur de l'écran partout, pas de défilement horizontal, aucune
   erreur JS. Sur iPhone SE (568 px), le contenu dépasse déjà l'écran
   (inchangé).
+- Correctif iPhone (Safari iOS 26) : le pied de page restait visible sous la
+  barre d'adresse flottante. Safari dessine la page jusqu'en bas de l'écran,
+  sous la barre, mais `vh`/`lvh` s'arrêtent au-dessus d'elle (~100 px de
+  moins). Sur écran tactile (`pointer:coarse`), `setScr()` pose `--scr` =
+  hauteur physique de l'écran (`screen.height`, ou la plus petite dimension
+  en paysage) et `#v0` prend `max(100lvh, --scr) - --hh`. Le contenu reste
+  centré en `svh`. Chromium ne reproduit pas la barre flottante : à vérifier
+  sur l'iPhone de l'utilisateur.
