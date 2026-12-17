@@ -518,3 +518,13 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   domaine. « 2027 » prend la couleur du texte (ni bleu ni rouge). Vérifié dans
   Chromium : tient sans débordement à 320 px à côté du menu, et à 1024 px à
   côté de la navigation ; clair et sombre, aucune erreur JS.
+
+## 17 décembre 2026 – Accueil : les boutons ne bougent plus
+
+- Les boutons « Fais ton match » et « Voir les programmes » montaient et
+  descendaient de 16 px selon le candidat tiré : le crédit photo sous la carte
+  tient sur une ou deux lignes selon la longueur du nom de l'auteur (la photo
+  elle-même a une taille fixe). `.credit` réserve désormais deux lignes
+  (`line-height:1.5; min-height:3em`). Mesuré dans Chromium pour les 13
+  candidats du tirage à 320, 390, 430 et 1280 px : position des boutons
+  identique ; clair et sombre, aucune erreur JS.
