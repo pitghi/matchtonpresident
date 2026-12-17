@@ -1,7 +1,8 @@
 # Journal du projet – Match ton président
 
-Site en ligne : https://gabin-studio.fr/matchtonpresident/
-(l'ancienne adresse https://pitghi.github.io/matchtonpresident/ y redirige)
+Site en ligne : https://matchtonpresident2027.fr/
+(les anciennes adresses https://gabin-studio.fr/matchtonpresident/ et
+https://pitghi.github.io/matchtonpresident/ y redirigent)
 
 ## 13 décembre 2026 – Contenu de la page
 
@@ -504,7 +505,9 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   intercepte le domaine (certificat refusé), sans doute parce qu'il est tout
   neuf. Demande de reclassement FortiGuard envoyée le 17 décembre (catégorie
   « News and Media »), confirmée par FortiGuard ; réponse attendue par
-  e-mail. À vérifier depuis un autre réseau : accueil, `#sondages`,
-  `#programmes`, `#match`.
+  e-mail. Vérifié par l'utilisateur sur son téléphone en 4G : le site
+  s'affiche en HTTPS (cadenas). Le blocage ne vient que du réseau de bureau.
+- L'étape 6 du plan « Nouveau domaine » (Search Console et sitemap) est donc
+  faite. La mise en ligne du domaine est terminée.
 - À revoir dans quelques jours : rapports Indexation et Performances de la
   nouvelle propriété.
