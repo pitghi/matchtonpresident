@@ -570,3 +570,16 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   59 pt Dynamic Island, 44 pt encoche, 20 pt bouton ; valeurs basses pour
   rester sous le bord). iPhone 16 Pro simulé : pied de page à 3 px sous le
   bas de l'écran (avant : ~60 px).
+
+## 17 décembre 2026 – Réponse FortiGuard
+
+- FortiGuard a reclassé `matchtonpresident2027.fr` le 17 décembre (18 h 29,
+  heure de Paris) dans **« Political Organizations »**, pas dans « News and
+  Media » comme demandé. Le domaine n'est plus « non classé ».
+- L'accès depuis le réseau de bureau dépend désormais de la politique du
+  pare-feu : cette catégorie est souvent bloquée en entreprise. Le
+  changement peut aussi mettre un moment à arriver (cache du filtrage).
+- À faire : tester depuis le réseau de bureau. Si c'est bloqué, contester la
+  catégorie via https://www.fortiguard.com/contactus (site d'information
+  indépendant, pas une organisation politique : aucun parti, aucune
+  consigne de vote) ou demander une exception au service informatique.
