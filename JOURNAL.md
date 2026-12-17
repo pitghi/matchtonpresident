@@ -484,3 +484,26 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   arrivent en https://matchtonpresident2027.fr/ (vérifié).
 - **Reste à faire par l'utilisateur** : ajouter `https://matchtonpresident2027.fr/` dans Google Search Console
   (validation DNS par TXT chez OVH, ou balise) et y renvoyer `sitemap.xml`.
+
+## 17 décembre 2026 – Search Console sur le nouveau domaine
+
+- Propriété `https://matchtonpresident2027.fr/` (préfixe d'URL) ajoutée dans
+  Google Search Console. L'ancienne propriété
+  `https://gabin-studio.fr/matchtonpresident/` est gardée.
+- Validation par **balise HTML**. Le compte Google utilisé n'est pas celui qui
+  avait créé la balise `eoH_…` : Google en proposait une autre. Seconde balise
+  `google-site-verification` (`nDozdN…`) ajoutée juste sous la première
+  (commit 73d41c5, fait dans l'éditeur web de GitHub, le compte
+  `paul-renauldon` de la ligne de commande n'ayant pas les droits d'écriture).
+  **Ne supprimer aucune des deux balises.**
+- `sitemap.xml` envoyé : lu sans erreur, 2 pages découvertes. Indexation de la
+  page d'accueil demandée (outil « Inspection de l'URL »).
+- GitHub Pages : « DNS check successful » (vert) sous « Custom domain »,
+  « Enforce HTTPS » coché, certificat valable jusqu'au 17 mars 2027.
+- Site impossible à vérifier depuis le réseau de bureau : le pare-feu Fortinet
+  intercepte le domaine (certificat refusé), sans doute parce qu'il est tout
+  neuf. Demande de reclassement FortiGuard préparée (catégorie « News and
+  Media »). À vérifier depuis un autre réseau : accueil, `#sondages`,
+  `#programmes`, `#match`.
+- À revoir dans quelques jours : rapports Indexation et Performances de la
+  nouvelle propriété.
