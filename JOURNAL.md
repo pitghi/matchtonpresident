@@ -418,7 +418,7 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   par l'accueil. Sur ordinateur, il s'affichait en ligne, à l'envers et en
   colonnes étroites. Renommé `mhero`.
 
-## 17 décembre 2026 – Nouveau domaine matchtonpresident2027.fr (en cours)
+## 17 décembre 2026 – Nouveau domaine matchtonpresident2027.fr
 
 - Domaine `matchtonpresident2027.fr` acheté par l'utilisateur chez OVH
   (commande 266228009, 1 an, DNSSEC et un compte e-mail Zimbra Starter
@@ -467,3 +467,20 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   premières semaines se passent bien.
 - Consignes en plus : silence électoral, ne pas toucher à l'algorithme du
   Match, au CNAME, à la balise Google ni à GoatCounter.
+
+## 17 décembre 2026 – Domaine en ligne
+
+- Zone DNS OVH modifiée par l'utilisateur (vue texte) : 4 A et 4 AAAA
+  GitHub sur `@`, CNAME `www` → `pitghi.github.io.`, MX/SPF gardés, lignes
+  d'attente OVH (213.186.33.5, TXT « welcome ») supprimées. 16 entrées.
+  Propagation vérifiée (dns.google) quelques minutes après.
+- `CNAME` et URL absolues poussés sur `main`. Vérifié : https://matchtonpresident2027.fr/
+  répond 200 (certificat déjà émis), `www` redirige vers le domaine nu,
+  gabin-studio.fr/matchtonpresident/ et pitghi.github.io/matchtonpresident/
+  redirigent (301) vers le nouveau domaine, pages internes comprises.
+- Hôtes `matchtonpresident2027.fr`, `www.matchtonpresident2027.fr` et
+  `dns.google` ajoutés à l'environnement pour ces vérifications.
+- **Reste à faire par l'utilisateur** : cocher « Enforce HTTPS » (dépôt >
+  Settings > Pages ; les redirections pointent encore vers http://) ;
+  ajouter `https://matchtonpresident2027.fr/` dans Google Search Console
+  (validation DNS par TXT chez OVH, ou balise) et y renvoyer `sitemap.xml`.
