@@ -66,6 +66,16 @@ td.n,th.n{text-align:right}
 .fill{height:100%;border-radius:6px}
 .duel{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
 .duel small{color:var(--muted);display:block}
+.stp{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--fg);color:var(--bg);font-size:.78rem;margin-right:8px;vertical-align:.1em}
+.vs{padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.vs:last-child{border-bottom:0}
+.vsh{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.vsh .lo{color:var(--muted)}
+.vsb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+.vsb i{display:block;height:100%}
+.vsb i.lo{opacity:.4}
+.vs small{color:var(--muted);display:block;margin-top:5px}
+.vs small b{color:var(--fg)}
 .note{font-size:.8rem;color:var(--muted)}
 .note p{margin:0 0 6px}
 .tab{padding:10px 2px;font-size:.9rem;white-space:nowrap}
@@ -385,20 +395,22 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 
   <div id="v2" class="hide">
     <section>
-      <h2>Candidat observé</h2>
-      <p class="hint">Choisis un candidat : tu vois son score dans chaque duel de second tour testé.</p>
+      <h2><span class="stp">1</span>Choisis un candidat</h2>
+      <p class="hint">Ses duels de second tour s’affichent en dessous.</p>
       <div class="chips" id="chips2"></div>
     </section>
     <section>
-      <h2>Évolution dans les duels</h2>
-      <p class="hint">Part du candidat observé face à chaque adversaire. Le trait pointillé marque 50 %. Touche un adversaire pour le masquer.</p>
+      <h2><span class="stp">2</span>Qui gagne ?</h2>
+      <p class="hint">Dernier sondage de chaque duel. La part la plus grande l’emporte.</p>
+      <div id="last"></div>
+    </section>
+    <section>
+      <h2><span class="stp">3</span>Évolution dans le temps</h2>
+      <p class="hint" id="h2c"></p>
+      <div class="th" style="margin-top:0">Duels affichés <span class="nc" style="text-transform:none;font-weight:400">(touche pour masquer)</span></div>
       <div class="chips" id="opp"></div>
       <svg id="c2" role="img" aria-label="Évolution des duels de second tour" style="margin-top:10px"></svg>
       <div class="ro" id="ro2"></div>
-    </section>
-    <section>
-      <h2>Dernière mesure de chaque duel</h2>
-      <div id="last"></div>
     </section>
     <section>
       <h2>Tous les sondages du candidat</h2>
@@ -515,6 +527,9 @@ function chart(svg,ro,series,o){
     svg.appendChild(sv("text",{x:X(t),y:B+18,"text-anchor":i===0?"start":i===3?"end":"middle",style:"fill:var(--muted);font-size:10px"},F(ISO(t))));
   }
   if(o.ref!=null)svg.appendChild(sv("line",{x1:L,x2:R,y1:Y(o.ref),y2:Y(o.ref),style:"stroke:var(--fg);stroke-width:1;stroke-dasharray:4 3;opacity:.6"}));
+  const halo="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;fill:var(--muted);font-size:9.5px;font-weight:600";
+  if(o.up)svg.appendChild(sv("text",{x:L+4,y:Y(o.ref)-5,style:halo},"▲ "+o.up));
+  if(o.down)svg.appendChild(sv("text",{x:L+4,y:Y(o.ref)+13,style:halo},"▼ "+o.down));
   series.forEach(s=>{
     const p=s.p.slice().sort((a,b)=>a[0]-b[0]);
     if(p.length>1)svg.appendChild(sv("polyline",{points:p.map(q=>X(q[0])+","+Y(q[1])).join(" "),style:"fill:none;stroke-width:2;stroke:"+s.color}));
@@ -536,7 +551,7 @@ function chart(svg,ro,series,o){
       if(i)ro.appendChild(document.createTextNode(" · "));
       const d=el("span",{class:"dot",style:"background:"+r[1].color});d.style.margin="0 4px 0 0";
       ro.appendChild(d);
-      ro.appendChild(document.createTextNode(r[1].name+" "+N(r[0])+" %"+(r[2]&&o.inst?" ("+r[2]+")":"")));
+      ro.appendChild(document.createTextNode(o.fmt?o.fmt(r[1],r[0],r[2]):r[1].name+" "+N(r[0])+" %"+(r[2]&&o.inst?" ("+r[2]+")":"")));
     });
   };
   svg.onpointerdown=show;svg.onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)show(e)};
@@ -608,25 +623,34 @@ function render2(){
   duels.forEach(x=>{
     const b=el("button",{class:"chip","aria-pressed":!hidden.has(x.opp)});
     b.appendChild(el("i",{style:"background:"+COL(x.opp)}));
-    b.appendChild(document.createTextNode(NAMES[x.opp]+" ("+x.d.p.length+")"));
+    b.appendChild(document.createTextNode("contre "+NAMES[x.opp]+" ("+x.d.p.length+")"));
+    b.setAttribute("aria-label","Duel contre "+NAMES[x.opp]+", "+x.d.p.length+" sondages");
     b.onclick=()=>{hidden.has(x.opp)?hidden.delete(x.opp):hidden.add(x.opp);render2()};
     oc.appendChild(b);
   });
   const vis=duels.filter(x=>!hidden.has(x.opp));
   chart(document.getElementById("c2"),document.getElementById("ro2"),
-    vis.map(x=>({name:"face à "+NAMES[x.opp],color:COL(x.opp),p:x.d.p.map(m=>[T("2026-"+m[0]),score(x.d,m,focus),m[1]])})),
-    {step:5,ref:50,inst:true});
+    vis.map(x=>({name:NAMES[x.opp],color:COL(x.opp),p:x.d.p.map(m=>[T("2026-"+m[0]),score(x.d,m,focus),m[1]])})),
+    {step:5,ref:50,up:NAMES[focus]+" gagne",down:NAMES[focus]+" perd",
+     fmt:(s,v,i)=>NAMES[focus]+" "+N(v)+" – "+N(100-v)+" "+s.name+(i?" ("+i+")":"")});
+  const h=document.getElementById("h2c");
+  h.textContent="Chaque courbe suit le score de "+NAMES[focus]+" contre un adversaire (couleur de l’adversaire). Au-dessus du pointillé (50 %), "+NAMES[focus]+" gagne ; en dessous, perd. Touche le graphique pour lire une date.";
   const last=document.getElementById("last");last.textContent="";
   duels.slice().sort((a,b)=>b.d.p[0][0].localeCompare(a.d.p[0][0])).forEach(x=>{
-    const m=x.d.p[0],s=score(x.d,m,focus);
-    const row=el("div",{class:"duel"});
-    const l=el("div");l.appendChild(el("b",null,NAMES[focus]+" "+N(s)+" – "+N(100-s)+" "+NAMES[x.opp]));
-    l.appendChild(el("small",null,m[1]+", "+F("2026-"+m[0])));
-    const r=el("div",{style:"text-align:right"});
-    const sc=x.d.p.map(q=>score(x.d,q,focus));
-    r.appendChild(el("small",null,x.d.p.length+(x.d.p.length>1?" mesures":" mesure")));
-    r.appendChild(el("small",null,x.d.p.length>1?"de "+N(Math.min(...sc))+" à "+N(Math.max(...sc))+" %":"dernier connu"));
-    row.appendChild(l);row.appendChild(r);last.appendChild(row);
+    const m=x.d.p[0],s=score(x.d,m,focus),o=100-s;
+    const row=el("div",{class:"vs"});
+    const hd=el("div",{class:"vsh"});
+    const a=el("span",{class:s<o?"lo":""});a.appendChild(el("b",null,NAMES[focus]));a.appendChild(document.createTextNode(" "+N(s)+" %"));
+    const b=el("span",{class:o<s?"lo":""});b.appendChild(document.createTextNode(N(o)+" % "));b.appendChild(el("b",null,NAMES[x.opp]));
+    hd.appendChild(a);hd.appendChild(b);row.appendChild(hd);
+    const br=el("div",{class:"vsb",role:"img","aria-label":NAMES[focus]+" "+N(s)+" %, "+NAMES[x.opp]+" "+N(o)+" %"});
+    const fa=el("i",{class:s<o?"lo":"",style:"background:"+COL(focus)});fa.style.width=s+"%";
+    const fb=el("i",{class:o<s?"lo":"",style:"background:"+COL(x.opp)});fb.style.flex="1";
+    br.appendChild(fa);br.appendChild(fb);row.appendChild(br);
+    const sm=el("small"),sc=x.d.p.map(q=>score(x.d,q,focus));
+    sm.appendChild(el("b",null,s===o?"Égalité":(s>o?NAMES[focus]:NAMES[x.opp])+" gagne"));
+    sm.appendChild(document.createTextNode(" · "+m[1]+", "+F("2026-"+m[0])+(x.d.p.length>1?" · "+x.d.p.length+" sondages, "+NAMES[focus]+" entre "+N(Math.min(...sc))+" et "+N(Math.max(...sc))+" %":" · seul sondage")));
+    row.appendChild(sm);last.appendChild(row);
   });
   const tb=document.getElementById("tb2");tb.textContent="";
   const hr=el("tr");["Date","Institut","Adversaire"].forEach(h=>hr.appendChild(el("th",null,h)));

@@ -375,3 +375,16 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   debout-la-france.fr, horizonsleparti.fr, etc.).
 - Chaque push sur `main` redéploie le site en une à deux minutes (workflow
   « pages build and deployment »).
+
+## 17 décembre 2026 – Page du 2d tour plus lisible
+
+- Retour utilisateur : on ne savait pas quelle rangée de boutons utiliser ni
+  qui gagnait (« face à Hollande 58 % » demandait de réfléchir).
+- La page suit trois étapes numérotées : 1. Choisis un candidat ; 2. Qui
+  gagne ? ; 3. Évolution dans le temps.
+- « Qui gagne ? » (remonté sous le choix) : une barre partagée par duel, le
+  nom et le score de chaque camp de part et d'autre, le perdant estompé, et
+  « X gagne » écrit en toutes lettres.
+- Graphique : boutons « contre X » (pour masquer un duel), repères
+  « ▲ X gagne » et « ▼ X perd » de part et d'autre des 50 %, lecture au
+  toucher sous la forme « Le Pen 59 – 41 Hollande ».
