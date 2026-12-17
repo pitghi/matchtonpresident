@@ -388,3 +388,7 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Graphique : boutons « contre X » (pour masquer un duel), repères
   « ▲ X gagne » et « ▼ X perd » de part et d'autre des 50 %, lecture au
   toucher sous la forme « Le Pen 59 – 41 Hollande ».
+- Quand le candidat choisi n'a qu'un duel testé (Lisnard, Attal, Retailleau,
+  Hollande…), « Qui gagne ? » précise : « Seul duel testé par les instituts.
+  Les autres affiches possibles n'ont pas encore été sondées. » Un retour
+  utilisateur avait compris qu'un tel candidat ne pouvait affronter que Le Pen.

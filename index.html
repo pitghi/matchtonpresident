@@ -652,6 +652,7 @@ function render2(){
     sm.appendChild(document.createTextNode(" · "+m[1]+", "+F("2026-"+m[0])+(x.d.p.length>1?" · "+x.d.p.length+" sondages, "+NAMES[focus]+" entre "+N(Math.min(...sc))+" et "+N(Math.max(...sc))+" %":" · seul sondage")));
     row.appendChild(sm);last.appendChild(row);
   });
+  if(duels.length===1)last.appendChild(el("p",{class:"hint",style:"margin:10px 0 0"},"Seul duel testé par les instituts. Les autres affiches possibles n’ont pas encore été sondées."));
   const tb=document.getElementById("tb2");tb.textContent="";
   const hr=el("tr");["Date","Institut","Adversaire"].forEach(h=>hr.appendChild(el("th",null,h)));
   hr.appendChild(el("th",{class:"n"},NAMES[focus]));hr.appendChild(el("th",{class:"n"},"Adversaire"));
