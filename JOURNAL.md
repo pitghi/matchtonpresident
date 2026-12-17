@@ -411,3 +411,9 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   comme avant.
 - Limite connue : deux candidats aux positions voisines (Le Pen et Zemmour
   par exemple) se partagent les réponses communes.
+- Photo du candidat gagnant dans l'encadré du résultat (rond, bordure à sa
+  couleur), avec le crédit (auteur, licence) dessous. Pas de photo pour
+  Hollande et Lalanne (absents de `PH`).
+- Correctif : l'encadré du résultat portait la classe `hero`, déjà utilisée
+  par l'accueil. Sur ordinateur, il s'affichait en ligne, à l'envers et en
+  colonnes étroites. Renommé `mhero`.

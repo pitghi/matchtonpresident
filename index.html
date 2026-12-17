@@ -120,9 +120,12 @@ td.n,th.n{text-align:right}
 .al .aq{font-weight:600;margin-bottom:2px}
 .al .ar{color:var(--muted)}
 .al .aw{margin-top:2px}
-.hero{text-align:center;padding:18px 14px}
+.mhero{text-align:center;padding:18px 14px}
 .hname{font-size:1.7rem;font-weight:700;margin:6px 0 2px}
 .hname .dot{width:14px;height:14px}
+.hph{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;margin:12px auto 0;display:block;border:4px solid;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hcr{font-size:.7rem;color:var(--muted);margin:4px 0 0}
+.hcr a{color:inherit}
 .hpct{margin:0 0 6px;color:var(--muted)}
 details.p{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card)}
 details.p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:44px}
@@ -1388,14 +1391,17 @@ function mRenderResult(r){
   const rk={};res.forEach((x,i)=>rk[x.c]=i);
   const SH=x=>Math.round(x.sh);
   const best=res[0];
-  const hero=el("section",{class:"hero"});
+  const hero=el("section",{class:"mhero"});
   hero.appendChild(el("div",{class:"th",style:"margin:0"},"Le candidat le plus proche de tes réponses"));
+  const P=PH[best.c];
+  if(P){const im=el("img",{class:"hph",src:P.f,alt:"Photo de "+mName(best.c),width:120,height:120});im.style.borderColor=COL(best.c);hero.appendChild(im)}
   const h=el("div",{class:"hname"});
   h.appendChild(el("span",{class:"dot",style:"background:"+COL(best.c)}));h.appendChild(document.createTextNode(mName(best.c)));
   hero.appendChild(h);
   hero.appendChild(el("p",{class:"hpct"},AT.tot>0?"Le plus proche de toi sur "+SH(best)+" % de tes réponses":best.pct+" % d’affinité avec tes réponses"));
   if(AT.tot>0)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Affinité moyenne : "+best.pct+" %."));
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
+  if(P){const cr=el("p",{class:"hcr"},"Photo : "+P.a+" · ");cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));hero.appendChild(cr)}
   hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur "+best.known+" positions connues, sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":"")+")":"")+"."));
   if(!best.elig)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Aucun candidat n’a de position connue sur au moins un cinquième de tes questions : ce résultat est très incertain."));
   else if(best.known<5)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de données sur ce candidat dans mes sources : prends ce résultat avec prudence."));
