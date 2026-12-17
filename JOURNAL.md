@@ -550,3 +550,8 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   en paysage) et `#v0` prend `max(100lvh, --scr) - --hh`. Le contenu reste
   centré en `svh`. Chromium ne reproduit pas la barre flottante : à vérifier
   sur l'iPhone de l'utilisateur.
+- Correctif suivant : une bande sombre unie apparaissait sous la barre de
+  Safari. Le calque fixe du dégradé (`body::before`, `inset:0`) s'arrêtait
+  au-dessus de la barre ; dessous, on voyait le fond uni de la page (avant,
+  le pied de page couvrait cette zone). Le calque prend désormais
+  `height:max(100lvh, --scr)` depuis le haut. À vérifier sur iPhone.
