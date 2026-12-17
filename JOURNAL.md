@@ -417,3 +417,16 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - Correctif : l'encadré du résultat portait la classe `hero`, déjà utilisée
   par l'accueil. Sur ordinateur, il s'affichait en ligne, à l'envers et en
   colonnes étroites. Renommé `mhero`.
+
+## 17 décembre 2026 – Vrai pied de page
+
+- Remplace les deux liens « Crédits photos » et « Mentions légales » qui
+  flottaient sous la page. Pleine largeur, fond de carte, trait en haut.
+- Contenu : logo, phrase de présentation et lien « Fais ton match » ;
+  colonne « Explorer » (Accueil, Sondages 1er et 2d tour, Programmes) ;
+  colonne « À propos » (Mentions légales, Données personnelles, Signaler une
+  erreur par e-mail, Crédits photos) ; bas de page « Aucune consigne de
+  vote. Site indépendant… » et « © 2026 Gabin ».
+- « Crédits photos » est un bouton qui déplie un encadré (3 colonnes sur
+  ordinateur). Liens de 44 px de haut. Mobile : logo en haut, deux colonnes
+  de liens ; ordinateur (≥ 720 px) : trois colonnes.

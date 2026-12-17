@@ -253,11 +253,33 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 .ctas{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .small{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .ptitle{margin:4px 0 4px}
-.foot{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:.8rem;color:var(--muted)}
-.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.foot a{color:inherit}
-.foot .legal{display:inline-flex;align-items:center;min-height:44px}
-.foot ul{margin:0;padding-left:18px}
+.foot{margin-top:28px;border-top:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.86rem;padding:28px 16px max(20px,env(safe-area-inset-bottom))}
+.foot .fin{max-width:1120px;margin:0 auto}
+.foot .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.foot .fbrand{grid-column:1/-1}
+.foot .fbrand .logo{display:inline-flex;align-items:center;min-height:44px}
+.foot .fbrand p{margin:2px 0 0;max-width:340px;line-height:1.45}
+.foot h2{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg);margin:0 0 4px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot nav li a,.foot nav li button{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.foot nav li a:hover,.foot nav li button:hover{color:var(--fg);text-decoration:underline}
+.foot .fcta{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;font-weight:600;color:var(--blueT);text-decoration:none}
+.foot .fcta:hover{text-decoration:underline}
+.foot svg{width:auto;height:auto;display:block;flex:none}
+.foot .fcred h2{margin-bottom:8px}
+.foot .fcred{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:.8rem}
+.foot .fcred ul{list-style:disc;padding-left:18px}
+.foot .fcred li{margin:0 0 6px;break-inside:avoid}
+.foot .fcred a{color:inherit}
+.foot .fbot{display:flex;flex-direction:column;gap:4px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem}
+.foot .fbot p{margin:0}
+@media (min-width:720px){
+  .foot{padding-top:40px}
+  .foot .fgrid{grid-template-columns:2fr 1fr 1fr;gap:24px 40px}
+  .foot .fbrand{grid-column:auto}
+  .foot .fcred ul{columns:3;column-gap:32px}
+  .foot .fbot{flex-direction:row;justify-content:space-between;gap:16px}
+}
 @media (min-width:860px){
   .hero{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left;padding:84px 40px 80px;gap:40px}
   .stage{transform:scale(1.4);transform-origin:top center;margin-bottom:120px}
@@ -456,8 +478,38 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
   </section>
 </main>
 <footer class="foot">
-  <details><summary>Crédits photos</summary><ul id="credits"></ul></details>
-  <p><a class="legal" href="mentions-legales.html">Mentions légales et conditions d’utilisation</a></p>
+  <div class="fin">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="#accueil"><span class="b">match</span>ton<span class="r">président</span></a>
+        <p>Sondages, programmes et un jeu pour voir de quels candidats tu es proche à la présidentielle 2027. Gratuit, sans inscription.</p>
+        <a class="fcta" href="#match">Fais ton match <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <nav aria-labelledby="fh1">
+        <h2 id="fh1">Explorer</h2>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#sondages">Sondages 1er tour</a></li>
+          <li><a href="#sondages-2">Sondages 2d tour</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fh2">
+        <h2 id="fh2">À propos</h2>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Données personnelles</a></li>
+          <li><a href="mailto:contact@gabin-studio.fr?subject=Match%20ton%20pr%C3%A9sident">Signaler une erreur</a></li>
+          <li><button type="button" id="fcredb" aria-expanded="false" aria-controls="fcred">Crédits photos</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fcred hide" id="fcred"><h2>Crédits photos</h2><ul id="credits"></ul></div>
+    <div class="fbot">
+      <p>Aucune consigne de vote. Site indépendant, sans lien avec un candidat ou un parti.</p>
+      <p>© 2026 Gabin</p>
+    </div>
+  </div>
 </footer>
 
 <script>
@@ -1521,6 +1573,7 @@ document.getElementById("fch").onclick=()=>{swipe("out-r");startAuto()};
 startAuto();
 showCand(nextCand());
 POOL.forEach(c=>{const P=PH[c],li=el("li",null,NAMES[c]+" : "+P.a+" · ");li.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l));document.getElementById("credits").appendChild(li)});
+document.getElementById("fcredb").onclick=e=>{const b=e.currentTarget,o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById("fcred").classList.toggle("hide",!o)};
 
 // ---------- menu mobile ----------
 const burger=document.getElementById("burger"),mpanel=document.getElementById("mpanel"),scrim=document.getElementById("scrim");
