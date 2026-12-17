@@ -392,3 +392,22 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   Hollande…), « Qui gagne ? » précise : « Seul duel testé par les instituts.
   Les autres affiches possibles n'ont pas encore été sondées. » Un retour
   utilisateur avait compris qu'un tel candidat ne pouvait affronter que Le Pen.
+
+## 17 décembre 2026 – Match : le gagnant est celui du camembert
+
+- Retour utilisateur : Arthaud était annoncée première (72 % d'affinité sur
+  7 positions connues) alors que Glucksmann menait le camembert « Ton
+  président idéal ». Incohérent pour l'utilisateur.
+- Nouvelle règle : le classement suit la part des réponses où le candidat
+  est le plus proche (le camembert). L'affinité moyenne départage les
+  égalités et reste affichée (« Affinité moyenne », entre parenthèses dans
+  le classement, dans le détail par candidat).
+- Le titre, le camembert, « Ton classement » et « Le détail par candidat »
+  suivent le même ordre. « Très proche aussi » : écart de 3 points ou moins.
+- Simulation (3 000 profils mélangeant 3 candidats) : le gagnant fait partie
+  du mélange dans 90 % des cas (92 % avant). Joueur qui pense comme un
+  candidat documenté : retrouvé premier dans 86 à 100 % des cas, comme avant.
+  Hollande (11 positions) : 6 % (13 % avant) ; Polony, Riner, Lalanne : ~0,
+  comme avant.
+- Limite connue : deux candidats aux positions voisines (Le Pen et Zemmour
+  par exemple) se partagent les réponses communes.

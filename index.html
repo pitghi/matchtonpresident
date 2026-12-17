@@ -1279,12 +1279,12 @@ function mRound(vals){
   vals.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,r).forEach(x=>f[x[1]]++);
   return f;
 }
-function mRenderMix(r,AT){
+function mRenderMix(r,AT,rk){
   const s=el("section");
   s.appendChild(el("h2",null,"Ton président idéal"));
   if(AT.tot<=0){s.appendChild(el("p",{class:"hint"},"Aucun candidat n’est assez proche de tes réponses pour composer un profil."));return r.appendChild(s)}
   s.appendChild(el("p",{class:"hint"},"Chaque réponse est attribuée au(x) candidat(s) le(s) plus proche(s) de ton avis. Le camembert montre d’où viennent tes convictions : on n’est pas toujours d’accord avec un seul candidat."));
-  let ent=MCANDS.map(c=>({c,v:AT.per[c]/AT.tot*100})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v||a.c.localeCompare(b.c));
+  let ent=MCANDS.map(c=>({c,v:AT.per[c]/AT.tot*100})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v||rk[a.c]-rk[b.c]);
   const big=ent.filter(x=>x.v>=3),small=ent.filter(x=>x.v<3);
   const slices=big.map(x=>({n:mName(x.c),col:COL(x.c),v:x.v}));
   const so=small.reduce((t,x)=>t+x.v,0);
@@ -1380,35 +1380,42 @@ function mRenderResult(r){
     return r.appendChild(s);
   }
   const res=mScore(answered);
+  // Classement principal = part de tes réponses où le candidat est le plus proche (le camembert) ;
+  // à égalité, l’affinité départage.
+  const AT=mAttrib();
+  res.forEach(x=>x.sh=AT.tot>0?AT.per[x.c]/AT.tot*100:0);
+  res.sort((x,y)=>(y.sh-x.sh)||(y.elig-x.elig)||y.adj-x.adj||x.c.localeCompare(y.c));
+  const rk={};res.forEach((x,i)=>rk[x.c]=i);
+  const SH=x=>Math.round(x.sh);
   const best=res[0];
   const hero=el("section",{class:"hero"});
   hero.appendChild(el("div",{class:"th",style:"margin:0"},"Le candidat le plus proche de tes réponses"));
   const h=el("div",{class:"hname"});
   h.appendChild(el("span",{class:"dot",style:"background:"+COL(best.c)}));h.appendChild(document.createTextNode(mName(best.c)));
   hero.appendChild(h);
-  hero.appendChild(el("p",{class:"hpct"},best.pct+" % d’affinité avec tes réponses"));
+  hero.appendChild(el("p",{class:"hpct"},AT.tot>0?"Le plus proche de toi sur "+SH(best)+" % de tes réponses":best.pct+" % d’affinité avec tes réponses"));
+  if(AT.tot>0)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Affinité moyenne : "+best.pct+" %."));
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
   hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur "+best.known+" positions connues, sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":"")+")":"")+"."));
   if(!best.elig)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Aucun candidat n’a de position connue sur au moins un cinquième de tes questions : ce résultat est très incertain."));
   else if(best.known<5)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de données sur ce candidat dans mes sources : prends ce résultat avec prudence."));
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
-  if(c2&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
+  if(c2&&(AT.tot>0?c2.sh>=best.sh-3:c2.pct>=best.pct-3))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+(AT.tot>0?SH(c2)+" % de tes réponses":c2.pct+" %")+"). L’écart est trop faible pour les départager sûrement."));
   r.appendChild(hero);
-  const AT=mAttrib();
-  mRenderMix(r,AT);
+  mRenderMix(r,AT,rk);
   mRenderThemes(r);
 
   const pod=el("section");
   pod.appendChild(el("h2",null,"Ton classement"));
-  pod.appendChild(el("p",{class:"hint"},"Affinité = proximité entre tes réponses et les positions connues du candidat. Ce n’est pas une intention de vote. Un candidat dont on connaît la position sur moins d’un cinquième de tes questions est classé après les autres : sur si peu de questions, son score dépend trop du hasard."));
+  pod.appendChild(el("p",{class:"hint"},"Même ordre que le camembert : la barre donne la part de tes réponses où le candidat est le plus proche de ton avis. L’affinité, entre parenthèses, mesure la proximité moyenne avec ses positions connues ; elle départage les égalités. Ce n’est pas une intention de vote."));
   res.forEach(x=>{
     const b=el("div",{class:"bar"});
     const nm=el("span",null,mName(x.c));
     if(!x.elig){nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"peu de positions connues"))}
     b.appendChild(nm);
-    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+COL(x.c)}));
-    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.pct+" %"));
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.sh/Math.max(1,res[0].sh)*100)+"%;background:"+COL(x.c)}));
+    b.appendChild(t);const v=el("span",{style:"text-align:right;line-height:1.15"},SH(x)+" %");v.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.7rem"},"("+x.pct+" %)"));b.appendChild(v);
     pod.appendChild(b);
   });
   r.appendChild(pod);
@@ -1423,7 +1430,7 @@ function mRenderResult(r){
     const sm=el("summary");
     sm.appendChild(el("span",{class:"dot",style:"background:"+COL(x.c)}));
     sm.appendChild(el("span",{class:"pn"},mName(x.c)));
-    sm.appendChild(el("span",{class:"pp"},x.pct+" %"));
+    sm.appendChild(el("span",{class:"pp"},SH(x)+" % · affinité "+x.pct+" %"));
     if(TAGM[x.c])sm.appendChild(el("span",{class:"pill"},TAGM[x.c]));
     d.appendChild(sm);
     const b=el("div",{class:"pb"});
