@@ -480,7 +480,7 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   redirigent (301) vers le nouveau domaine, pages internes comprises.
 - Hôtes `matchtonpresident2027.fr`, `www.matchtonpresident2027.fr` et
   `dns.google` ajoutés à l'environnement pour ces vérifications.
-- **Reste à faire par l'utilisateur** : cocher « Enforce HTTPS » (dépôt >
-  Settings > Pages ; les redirections pointent encore vers http://) ;
-  ajouter `https://matchtonpresident2027.fr/` dans Google Search Console
+- « Enforce HTTPS » coché : les anciennes adresses passent par http:// puis
+  arrivent en https://matchtonpresident2027.fr/ (vérifié).
+- **Reste à faire par l'utilisateur** : ajouter `https://matchtonpresident2027.fr/` dans Google Search Console
   (validation DNS par TXT chez OVH, ou balise) et y renvoyer `sitemap.xml`.
