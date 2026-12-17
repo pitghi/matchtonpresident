@@ -200,9 +200,12 @@ html.pmopen{overflow:hidden}
 :root[data-theme="dark"]{--bg:#0f1117;--card:#1b1e27;--fg:#eceef3;--muted:#a1a8b7;--line:#2c313d;--chipbg:#252b3d;
   --blue:#2f55e4;--blueT:#9fb3ff;--redT:#ff8593;--glass:rgba(27,30,39,.66);--glassb:rgba(255,255,255,.08);--line2:#3a4150}
 body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;bottom:auto;height:100vh;height:max(100lvh,var(--scr,0px));z-index:-1;pointer-events:none;transition:opacity .4s;
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s;
   background:radial-gradient(60% 40% at 0% 0%,rgba(37,84,235,.16),transparent 70%),radial-gradient(50% 35% at 100% 8%,rgba(225,29,52,.11),transparent 70%)}
-body.home::before{background:radial-gradient(70% 45% at 0% 20%,rgba(37,84,235,.42),transparent 70%),radial-gradient(70% 45% at 100% 22%,rgba(225,29,52,.36),transparent 70%),radial-gradient(80% 40% at 50% 100%,rgba(37,84,235,.16),transparent 70%)}
+body.home::before{opacity:0}
+/* Dégradé de l'accueil : porté par #v0 (qui défile) et non par le calque fixe, car Safari iOS 26 coupe les éléments fixes au-dessus de sa barre flottante. Il remonte sous l'en-tête (--hh). */
+#v0{position:relative}
+#v0::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--hh));bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 0% 20%,rgba(37,84,235,.42),transparent 70%),radial-gradient(70% 45% at 100% 22%,rgba(225,29,52,.36),transparent 70%),radial-gradient(80% 40% at 50% 100%,rgba(37,84,235,.16),transparent 70%)}
 main{padding-top:18px}
 section{border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
@@ -233,8 +236,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 #v0{overflow-x:clip}
 /* Accueil plein écran : le pied de page n'apparaît qu'après défilement. --hh = hauteur de l'en-tête (barre 60 px + marge haute).
    Le bloc couvre la plus grande hauteur d'écran (barres du navigateur masquées, lvh) ; le contenu est centré dans la plus petite (svh).
-   Safari iOS 26 dessine la page sous sa barre flottante, que lvh ne compte pas : sur écran tactile, --scr (hauteur physique de l'écran, posée en JS) sert de minimum.
-   Le calque du dégradé (body::before, fixe) prend la même hauteur, sinon il s'arrête au-dessus de la barre et laisse une bande unie dessous. */
+   Safari iOS 26 dessine la page sous sa barre flottante, que lvh ne compte pas : sur écran tactile, --scr (hauteur physique de l'écran, posée en JS) sert de minimum. */
 body{--hh:calc(60px + max(12px,env(safe-area-inset-top)))}
 #v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100lvh - var(--hh));min-height:max(calc(100lvh - var(--hh)),calc(var(--scr,0px) - var(--hh)))}
 #v0 .hero{box-sizing:border-box;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));justify-content:center}

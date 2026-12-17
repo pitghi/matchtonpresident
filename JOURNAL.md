@@ -555,3 +555,12 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   au-dessus de la barre ; dessous, on voyait le fond uni de la page (avant,
   le pied de page couvrait cette zone). Le calque prend désormais
   `height:max(100lvh, --scr)` depuis le haut. À vérifier sur iPhone.
+- Le correctif précédent (allonger `body::before`) n'a pas suffi : sur la
+  capture iPhone, la zone sous la barre était exactement `--bg` (#0f1117).
+  Safari iOS 26 dessine sous sa barre le contenu qui défile (on y voyait le
+  pied de page avant), mais coupe les éléments `position:fixed` au-dessus
+  d'elle. Le dégradé de l'accueil est donc porté par `#v0::before`
+  (`position:absolute`, remonte de `--hh` sous l'en-tête, descend jusqu'au
+  bas de `#v0`) ; `body.home::before` passe à `opacity:0`. Les autres pages
+  gardent le calque fixe. Effet : sur l'accueil, le dégradé défile avec la
+  page au lieu de rester fixe.
