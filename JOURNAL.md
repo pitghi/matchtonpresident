@@ -508,3 +508,10 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   `#programmes`, `#match`.
 - À revoir dans quelques jours : rapports Indexation et Performances de la
   nouvelle propriété.
+
+## 17 décembre 2026 – « 2027 » dans le logo
+
+- Logo de l'en-tête et du pied de page : « matchtonprésident2027 », comme le
+  domaine. « 2027 » prend la couleur du texte (ni bleu ni rouge). Vérifié dans
+  Chromium : tient sans débordement à 320 px à côté du menu, et à 1024 px à
+  côté de la navigation ; clair et sombre, aucune erreur JS.
