@@ -447,3 +447,23 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
 - « Crédits photos » est un bouton qui déplie un encadré (3 colonnes sur
   ordinateur). Liens de 44 px de haut. Mobile : logo en haut, deux colonnes
   de liens ; ordinateur (≥ 720 px) : trois colonnes.
+
+## 17 décembre 2026 – Tâche hebdomadaire : le site au lieu de l'artefact
+
+- L'ancienne tâche « Suivi présidentielle 2027 : mise à jour hebdo » mettait à
+  jour l'artefact Claude, plus le site. Elle est **désactivée** (pas
+  supprimée, pour garder son historique).
+- Nouvelle tâche « Match ton président : mise à jour hebdo du site », le
+  dimanche à 17 h 43 (heure de Paris), dans l'environnement
+  « matchtonpresident », une nouvelle session à chaque fois, notification
+  sur le téléphone à la fin.
+- Elle reprend les mêmes rubriques (sondages avec fiche META, programmes,
+  réalisme, quiz, sources) mais travaille dans le dépôt, vérifie dans
+  Chromium et écrit dans ce journal.
+- **Validation avant mise en ligne** (choix de l'utilisateur) : elle pousse
+  sur la branche de sa session, jamais sur `main`, et demande « Je mets en
+  ligne ? ». Elle ne fusionne qu'après le « mets en ligne » de
+  l'utilisateur dans cette session. Passer en automatique plus tard si les
+  premières semaines se passent bien.
+- Consignes en plus : silence électoral, ne pas toucher à l'algorithme du
+  Match, au CNAME, à la balise Google ni à GoatCounter.
