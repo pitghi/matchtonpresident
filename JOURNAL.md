@@ -502,8 +502,9 @@ Site en ligne : https://gabin-studio.fr/matchtonpresident/
   « Enforce HTTPS » coché, certificat valable jusqu'au 17 mars 2027.
 - Site impossible à vérifier depuis le réseau de bureau : le pare-feu Fortinet
   intercepte le domaine (certificat refusé), sans doute parce qu'il est tout
-  neuf. Demande de reclassement FortiGuard préparée (catégorie « News and
-  Media »). À vérifier depuis un autre réseau : accueil, `#sondages`,
+  neuf. Demande de reclassement FortiGuard envoyée le 17 décembre (catégorie
+  « News and Media »), confirmée par FortiGuard ; réponse attendue par
+  e-mail. À vérifier depuis un autre réseau : accueil, `#sondages`,
   `#programmes`, `#match`.
 - À revoir dans quelques jours : rapports Indexation et Performances de la
   nouvelle propriété.
