@@ -564,3 +564,9 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   bas de `#v0`) ; `body.home::before` passe à `opacity:0`. Les autres pages
   gardent le calque fixe. Effet : sur l'accueil, le dégradé défile avec la
   page au lieu de rester fixe.
+- `setScr()` resserré : seulement Safari 26 sur iPhone en portrait (pas
+  Chrome/Firefox/Edge iOS, pas Android, pas le paysage, où `lvh` suffit), et
+  `--scr` = hauteur de l'écran − barre d'état (la page commence sous elle :
+  59 pt Dynamic Island, 44 pt encoche, 20 pt bouton ; valeurs basses pour
+  rester sous le bord). iPhone 16 Pro simulé : pied de page à 3 px sous le
+  bas de l'écran (avant : ~60 px).

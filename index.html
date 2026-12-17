@@ -236,7 +236,7 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 #v0{overflow-x:clip}
 /* Accueil plein écran : le pied de page n'apparaît qu'après défilement. --hh = hauteur de l'en-tête (barre 60 px + marge haute).
    Le bloc couvre la plus grande hauteur d'écran (barres du navigateur masquées, lvh) ; le contenu est centré dans la plus petite (svh).
-   Safari iOS 26 dessine la page sous sa barre flottante, que lvh ne compte pas : sur écran tactile, --scr (hauteur physique de l'écran, posée en JS) sert de minimum. */
+   Safari iOS 26 dessine la page sous sa barre flottante, que lvh ne compte pas : --scr (bas de l'écran, posé par setScr() pour Safari iPhone seulement) sert de minimum. */
 body{--hh:calc(60px + max(12px,env(safe-area-inset-top)))}
 #v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100lvh - var(--hh));min-height:max(calc(100lvh - var(--hh)),calc(var(--scr,0px) - var(--hh)))}
 #v0 .hero{box-sizing:border-box;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));justify-content:center}
@@ -1555,11 +1555,17 @@ function showCand(c){
   const cr=document.getElementById("fccr");cr.textContent="Photo : "+P.a+" · ";
   cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));
 }
-// Accueil plein écran sur mobile : hauteur physique de l'écran (voir --scr dans le CSS)
+// Accueil plein écran sur iPhone avec Safari 26 : la page est dessinée jusqu'en bas de l'écran, sous la barre
+// flottante, mais vh/lvh s'arrêtent au-dessus d'elle. --scr = bas de l'écran vu depuis le haut de la page,
+// soit la hauteur de l'écran moins la barre d'état (la page commence sous elle). Valeurs basses pour que le
+// pied de page reste juste sous le bord. Ailleurs (Chrome, Android, ordinateur, paysage) lvh suffit.
 function setScr(){
-  if(!matchMedia("(pointer:coarse)").matches){document.documentElement.style.removeProperty("--scr");return}
-  const a=screen.width,b=screen.height,land=innerWidth>innerHeight;
-  document.documentElement.style.setProperty("--scr",(land?Math.min(a,b):Math.max(a,b))+"px");
+  const ua=navigator.userAgent,v=ua.match(/Version\/(\d+)/);
+  const ok=/iPhone/.test(ua)&&v&&+v[1]>=26&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(ua)&&innerHeight>innerWidth;
+  if(!ok){document.documentElement.style.removeProperty("--scr");return}
+  const H=Math.max(screen.width,screen.height);
+  const sb=[852,874,932,956].includes(H)?59:H>=812?44:20; // Dynamic Island, encoche, bouton
+  document.documentElement.style.setProperty("--scr",(H-sb)+"px");
 }
 setScr();addEventListener("resize",setScr);addEventListener("orientationchange",setScr);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
