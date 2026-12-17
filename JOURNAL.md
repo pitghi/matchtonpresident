@@ -583,3 +583,26 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   catégorie via https://www.fortiguard.com/contactus (site d'information
   indépendant, pas une organisation politique : aucun parti, aucune
   consigne de vote) ou demander une exception au service informatique.
+
+## 17 décembre 2026 – Accueil : s'adapte au téléphone et au navigateur
+
+- Retour utilisateur : parfait sur Safari (iPhone 17) ; sur Brave iOS, barres
+  du bas opaques et plus hautes, le pied de page ne commençait pas juste
+  au-dessus ; sur iPhone 14, « Voir les programmes » était coupé.
+- Brave iOS a le même user-agent que Safari : exclu de la règle Safari 26 via
+  `navigator.brave` (Chrome, Firefox, Edge, Opera, Google, DuckDuckGo exclus
+  par leur user-agent). Hors Safari 26, l'accueil prend `100svh` (barres
+  affichées) au lieu de `100lvh` : le pied de page commence juste au-dessus
+  de la barre du navigateur.
+- `fitHero()` (mobile, < 860 px) : mesure le contenu de l'accueil et la
+  hauteur visible (relevée au chargement et à chaque changement de largeur,
+  pas quand Safari replie ses barres) ; si ça dépasse de plus de 40 px, classe
+  `.tight` (espacements et textes réduits, boutons 50/46 px) ; puis réduit la
+  carte (`--st`, de 1 à 0,55, `margin-bottom` compensé). Rappelée à chaque
+  retour sur l'accueil.
+- Ordinateur à écran peu haut (≤ 760 px) : marges de l'accueil réduites.
+- Vérifié dans Chromium (hauteurs estimées des vrais navigateurs) : iPhone 17
+  Pro Safari et Brave, iPhone 14 Safari et Brave, iPhone SE, 15 Pro Max,
+  Pixel 7, Galaxy S9, iPad, 1280×800, 1366×620 : tout le contenu tient, pied
+  de page au bas de l'écran (Safari 26 : sous le bord), aucune erreur JS.
+  Paysage sur téléphone : le contenu dépasse (défilement), inchangé.

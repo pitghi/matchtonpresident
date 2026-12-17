@@ -235,10 +235,11 @@ h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 @media (min-width:860px){.nav{display:flex}.cta-d{display:inline-flex}.burger,.mpanel,.scrim{display:none!important}}
 #v0{overflow-x:clip}
 /* Accueil plein écran : le pied de page n'apparaît qu'après défilement. --hh = hauteur de l'en-tête (barre 60 px + marge haute).
-   Le bloc couvre la plus grande hauteur d'écran (barres du navigateur masquées, lvh) ; le contenu est centré dans la plus petite (svh).
-   Safari iOS 26 dessine la page sous sa barre flottante, que lvh ne compte pas : --scr (bas de l'écran, posé par setScr() pour Safari iPhone seulement) sert de minimum. */
+   Le bloc prend la hauteur visible avec les barres du navigateur affichées (svh) : le pied de page commence juste au-dessus de la barre du bas.
+   Safari iOS 26 dessine la page sous sa barre flottante : --scr (bas de l'écran, posé par setScr() pour Safari iPhone seulement) sert alors de minimum.
+   Sur mobile, fitHero() réduit la carte (--st) pour que tout le contenu tienne dans la hauteur visible. */
 body{--hh:calc(60px + max(12px,env(safe-area-inset-top)))}
-#v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100lvh - var(--hh));min-height:max(calc(100lvh - var(--hh)),calc(var(--scr,0px) - var(--hh)))}
+#v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));min-height:max(calc(100svh - var(--hh)),calc(var(--scr,0px) - var(--hh)))}
 #v0 .hero{box-sizing:border-box;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));justify-content:center}
 body.home .foot{margin-top:0}
 .hero{max-width:1120px;margin:0 auto;padding:26px 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -300,7 +301,17 @@ body.home .foot{margin-top:0}
   .ctas{flex-direction:row;max-width:none;margin-top:32px}
   .htxt{max-width:580px}
 }
-@media (max-width:859px) and (max-height:760px){.hero{padding-top:14px}.stage{transform:scale(.86);transform-origin:top center;margin-bottom:-42px}.hero h1{font-size:38px;margin-top:12px}}
+/* Accueil serré (posé par fitHero() quand le contenu dépasse) : espacements et textes réduits avant de réduire la carte. Boutons ≥ 44 px. */
+#v0 .hero.tight{padding-top:8px;padding-bottom:16px}
+#v0 .tight .credit{margin-top:8px}
+#v0 .tight h1{font-size:34px;margin-top:8px}
+#v0 .tight .lead{font-size:15px;margin-top:8px}
+#v0 .tight .ctas{margin-top:14px;gap:8px}
+#v0 .tight .btn.p{height:50px}#v0 .tight .btn.s{height:46px}
+#v0 .tight .small{margin-top:8px}
+@media (max-width:859px){.stage{transform:scale(var(--st,1));transform-origin:top center;margin-bottom:calc(300px * (var(--st,1) - 1))}}
+@media (min-width:860px) and (max-height:760px){#v0 .hero{padding-top:24px;padding-bottom:24px}.stage{margin-bottom:96px}}
+@media (max-width:859px) and (max-height:760px){.hero{padding-top:14px}.stage{--st:.86}.hero h1{font-size:38px;margin-top:12px}}
 .hdr .bar svg,.mpanel svg,.hero svg{width:auto;height:auto;display:block;flex:none}
 @media (prefers-reduced-motion:reduce){.fc{transition:none}}
 /* ===== Match : cartes Tinder ===== */
@@ -1556,18 +1567,37 @@ function showCand(c){
   cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));
 }
 // Accueil plein écran sur iPhone avec Safari 26 : la page est dessinée jusqu'en bas de l'écran, sous la barre
-// flottante, mais vh/lvh s'arrêtent au-dessus d'elle. --scr = bas de l'écran vu depuis le haut de la page,
+// flottante, mais vh/svh/lvh s'arrêtent au-dessus d'elle. --scr = bas de l'écran vu depuis le haut de la page,
 // soit la hauteur de l'écran moins la barre d'état (la page commence sous elle). Valeurs basses pour que le
-// pied de page reste juste sous le bord. Ailleurs (Chrome, Android, ordinateur, paysage) lvh suffit.
+// pied de page reste juste sous le bord. Les autres navigateurs (Chrome, Brave, Firefox… dont les barres sont
+// opaques) et le paysage gardent svh. Brave iOS a le même user-agent que Safari : on le reconnaît à navigator.brave.
 function setScr(){
   const ua=navigator.userAgent,v=ua.match(/Version\/(\d+)/);
-  const ok=/iPhone/.test(ua)&&v&&+v[1]>=26&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(ua)&&innerHeight>innerWidth;
+  const ok=/iPhone/.test(ua)&&v&&+v[1]>=26&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|Ddg\//.test(ua)&&!navigator.brave&&innerHeight>innerWidth;
   if(!ok){document.documentElement.style.removeProperty("--scr");return}
   const H=Math.max(screen.width,screen.height);
   const sb=[852,874,932,956].includes(H)?59:H>=812?44:20; // Dynamic Island, encoche, bouton
   document.documentElement.style.setProperty("--scr",(H-sb)+"px");
 }
-setScr();addEventListener("resize",setScr);addEventListener("orientationchange",setScr);
+// Sur mobile, réduit la carte du candidat (--st, de 1 à 0,55) si le contenu de l'accueil dépasse la hauteur
+// visible (barres affichées). Hauteur relevée au chargement et à chaque changement de largeur ou d'orientation,
+// pas quand Safari replie ses barres en défilant (sinon la carte changerait de taille pendant le défilement).
+let visH=0,visW=0;
+function fitHero(){
+  const v0=document.getElementById("v0"),st=v0.querySelector(".stage");
+  if(innerWidth!==visW||!visH){visW=innerWidth;visH=innerHeight}
+  if(innerWidth>=860){st.style.removeProperty("--st");return}
+  if(v0.classList.contains("hide"))return;
+  const hero=v0.querySelector(".hero");
+  const need=()=>{const cs=getComputedStyle(hero);return v0.querySelector(".htxt").getBoundingClientRect().bottom-v0.querySelector(".hart").getBoundingClientRect().top+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)};
+  const avail=visH-(v0.getBoundingClientRect().top+scrollY);
+  st.style.setProperty("--st","1");hero.classList.remove("tight");
+  if(need()-avail>40)hero.classList.add("tight"); // d'abord resserrer, ensuite réduire la carte
+  const over=need()-avail,s=over>0?Math.max(.55,1-over/300):1;
+  st.style.setProperty("--st",s.toFixed(3));
+}
+function fitAll(){setScr();fitHero()}
+fitAll();addEventListener("resize",fitAll);addEventListener("orientationchange",()=>{visH=0;setTimeout(fitAll,300)});
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 let busy=false,auto=null,paused=false;
 POOL.forEach(c=>{const i=new Image();i.src=PH[c].f});
@@ -1613,6 +1643,7 @@ const TITLES=["","Sondages","Sondages","Programmes","Fais ton match"];
 function show(n){
   [0,1,2,3,4].forEach(i=>document.getElementById("v"+i).classList.toggle("hide",n!==i));
   document.body.classList.toggle("home",n===0);
+  if(n===0)requestAnimationFrame(fitHero);
   document.getElementById("main").classList.toggle("hide",n===0);
   document.getElementById("ptitle").textContent=TITLES[n];
   document.getElementById("psub").classList.toggle("hide",n>2);
