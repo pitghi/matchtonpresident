@@ -650,3 +650,19 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   aléatoires). Affichage en barres séparées (0-100 %), plus de barre empilée ;
   `mRound` et `.fbar` supprimés. Note « profil mixte » si au moins 3 familles
   atteignent 20 %.
+- Suite : « affinité 72 % » incompris (Arthaud, 8 positions connues sur 30).
+  1. L'affinité devient le **taux d'accord** brut sur les questions où la
+     position est connue, affiché avec ce nombre : « Tu es d'accord à X % avec
+     ses positions, sur les N questions où on les connaît » (encadré),
+     « d'accord X % sur N q. » sous chaque nom du classement et dans le détail.
+  2. Avertissement « On ne connaît sa position que sur N de tes questions »
+     dès que N < max(5, réponses/3) (10 sur 30) ; « peu de données » dans le
+     classement (fonction `LOW`). Avant : seuil fixe de 5.
+  3. Départage des égalités : `K` passe de 5 à 10 (taux tiré vers 50 % quand
+     peu de positions sont connues). Simulation : quasi aucun effet sur le
+     classement (l'affinité ne sert qu'aux égalités ; un candidat sans
+     position ne peut déjà pas gagner la question).
+- Constat : sur 30 questions, positions connues en moyenne : Arthaud 7,4,
+  Hollande 5,5, Polony 4,8, Lalanne 3,7, Riner 2,1 ; Le Pen 14,9, Zemmour
+  14,1, Glucksmann 13,6, Attal 13,2. À faire : compléter les positions
+  manquantes (`QS[...].p`) depuis les programmes, surtout Arthaud.
