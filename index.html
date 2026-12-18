@@ -63,6 +63,7 @@ td.n,th.n{text-align:right}
 .nc{color:var(--muted)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .bar{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.84rem}
+.bar.fb{grid-template-columns:minmax(120px,38%) 1fr 44px}
 .track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
 .fill{height:100%;border-radius:6px}
 .duel{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
@@ -108,8 +109,6 @@ td.n,th.n{text-align:right}
 .lg{list-style:none;margin:0;padding:0;flex:1 1 170px;min-width:160px}
 .lg li{display:flex;align-items:center;gap:6px;font-size:.88rem;padding:2px 0}
 .lg .ln{flex:1}
-.fbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:2px 0 8px;background:var(--chipbg)}
-.fbar span{display:block;height:100%}
 .trow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
 .trow .tn{font-weight:600}
 .trow .tw{grid-column:1;color:var(--fg)}
@@ -1346,7 +1345,7 @@ function mAttrib(){
     ans+=a.w;
     if(dm<=1&&ws.length){
       ws.forEach(c=>hit[c]+=a.w);
-      const fs=[...new Set(ws.map(c=>FAM[c]))];fs.forEach(f=>fam[f]=(fam[f]||0)+a.w/fs.length);
+      new Set(ws.map(c=>FAM[c])).forEach(f=>fam[f]=(fam[f]||0)+a.w);
       tot+=a.w;rows.push({i,a,ws,dm})}
     else rows.push({i,a,ws:[],dm})
   });
@@ -1359,26 +1358,21 @@ function mRank(answered){
   res.sort((x,y)=>(y.sh-x.sh)||(y.elig-x.elig)||y.adj-x.adj||x.c.localeCompare(y.c));
   return {res,AT};
 }
-function mRound(vals){
-  const f=vals.map(v=>Math.floor(v)),r=100-f.reduce((x,y)=>x+y,0);
-  vals.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,r).forEach(x=>f[x[1]]++);
-  return f;
-}
 function mRenderFam(r,AT){
   if(AT.tot<=0)return;
   const s=el("section");
   s.appendChild(el("h2",null,"Par famille politique"));
-  s.appendChild(el("p",{class:"hint"},"Chaque réponse est attribuée à la famille du ou des candidats les plus proches de ton avis. Ça montre de quel côté penchent tes réponses, toutes familles confondues (total : 100 %)."));
-  const fm={};Object.keys(AT.fam).forEach(f=>fm[f]=AT.fam[f]/AT.tot*100);
+  s.appendChild(el("p",{class:"hint"},"Même règle que pour les candidats : une famille compte une réponse dès qu’un de ses candidats est parmi les plus proches de ton avis. Une famille a donc toujours au moins le score de son meilleur candidat, et le total peut dépasser 100 %."));
+  const fm={};Object.keys(FAML).forEach(f=>fm[f]=(AT.fam[f]||0)/AT.ans*100);
   const fl=Object.keys(fm).sort((a,b)=>fm[b]-fm[a]);
-  const fr=mRound(fl.map(f=>fm[f]));
-  const bar=el("div",{class:"fbar"});
-  fl.forEach(f=>bar.appendChild(el("span",{style:"width:"+fm[f]+"%;background:"+FAMC[f],title:FAML[f]})));
-  s.appendChild(bar);
-  const fg=el("ul",{class:"lg"});
-  fl.forEach((f,i)=>{const li=el("li");li.appendChild(el("span",{class:"dot",style:"background:"+FAMC[f]}));li.appendChild(el("span",{class:"ln"},FAML[f]));li.appendChild(el("b",null,fr[i]+" %"));fg.appendChild(li)});
-  s.appendChild(fg);
-  if(fl.length>=3&&fm[fl[0]]<55)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tes avis se répartissent entre plusieurs familles. Ton classement peut donc placer côte à côte des candidats éloignés ; ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
+  fl.forEach(f=>{
+    const b=el("div",{class:"bar fb"});
+    b.appendChild(el("span",null,FAML[f]));
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,fm[f])+"%;background:"+FAMC[f]}));
+    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},Math.round(fm[f])+" %"));
+    s.appendChild(b);
+  });
+  if(fl.filter(f=>fm[f]>=20).length>=3)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tes avis se répartissent entre plusieurs familles. Ton classement peut donc placer côte à côte des candidats éloignés ; ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats (repère indicatif)."));
   r.appendChild(s);
 }
@@ -1521,7 +1515,7 @@ function mRenderResult(r){
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul du classement : pour chaque réponse, on cherche le ou les candidats dont la position est la plus proche de ton avis (un cran d’écart au plus). Chacun d’eux compte cette réponse en entier, même s’ils sont plusieurs : un candidat n’est pas pénalisé parce que d’autres pensent comme lui. Son score est la part de tes réponses où il est ainsi le plus proche. Les familles, elles, se partagent chaque réponse pour totaliser 100 %. L’affinité départage les égalités : plus ton avis est proche de la position du candidat, plus il marque de points (un cran d’écart : 70 %, deux : 35 %, trois : 10 %, quatre : rien) ; les questions sans position connue ne comptent pas, et un candidat dont on connaît peu de positions est légèrement tiré vers le milieu."));
+  n.appendChild(el("p",null,"Calcul du classement : pour chaque réponse, on cherche le ou les candidats dont la position est la plus proche de ton avis (un cran d’écart au plus). Chacun d’eux compte cette réponse en entier, même s’ils sont plusieurs : un candidat n’est pas pénalisé parce que d’autres pensent comme lui. Son score est la part de tes réponses où il est ainsi le plus proche. Les familles suivent la même règle : une famille compte une réponse dès qu’un de ses candidats est parmi les plus proches. L’affinité départage les égalités : plus ton avis est proche de la position du candidat, plus il marque de points (un cran d’écart : 70 %, deux : 35 %, trois : 10 %, quatre : rien) ; les questions sans position connue ne comptent pas, et un candidat dont on connaît peu de positions est légèrement tiré vers le milieu."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }

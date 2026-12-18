@@ -641,3 +641,12 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   de réponses décalées d'un cran) : bon candidat retrouvé 69 % / 63 % des fois
   (avant : 65 % / 56 %), bonne famille 76 % / 71 % (avant : 74 % / 68 %).
   Aucune erreur JS ; mobile et ordinateur, clair et sombre vérifiés.
+- Suite (même jour) : sur une partie réelle, Attal 1er à 30 % mais « Centre »
+  à 12 % : Attal était souvent à égalité avec des candidats d'autres familles,
+  et les familles se partageaient encore la réponse. Les familles suivent
+  désormais la même règle que les candidats : une famille compte une réponse
+  en entier dès qu'un de ses candidats est parmi les plus proches. Score
+  famille ≥ score de son meilleur candidat (vérifié sur 18 000 parties
+  aléatoires). Affichage en barres séparées (0-100 %), plus de barre empilée ;
+  `mRound` et `.fbar` supprimés. Note « profil mixte » si au moins 3 familles
+  atteignent 20 %.
