@@ -606,3 +606,19 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   Pixel 7, Galaxy S9, iPad, 1280×800, 1366×620 : tout le contenu tient, pied
   de page au bas de l'écran (Safari 26 : sous le bord), aucune erreur JS.
   Paysage sur téléphone : le contenu dépasse (défilement), inchangé.
+
+## 18 décembre 2026 – Match : expliquer un 1er candidat hors de la famille majoritaire
+
+- Retour utilisateur : Attal 1er (15 %) alors que la famille « Gauche » faisait
+  43 % (Arthaud 13, Glucksmann 13, Mélenchon 8, Roussel 5, Hollande 4).
+  Raison : `mAttrib()` partage une réponse entre les candidats à égalité ;
+  les candidats d'une même famille, souvent d'accord, se divisent les points.
+- Ajout dans l'encadré du résultat d'un bloc « Pourquoi X alors que tes
+  réponses penchent … ? », affiché seulement si la famille majoritaire n'est
+  pas celle du 1er candidat et compte au moins 2 candidats. Texte généré pour
+  toutes les familles (`FAMP`, `FAMA`, `FAMD`, `FEM` pour elle/lui).
+- Testé dans Chromium sur 3 000 parties tirées au hasard (réponses
+  aléatoires) : aucune erreur JS ; le bloc apparaît dans ~40 % des parties
+  aléatoires (surtout « à gauche », 5 candidats dans cette famille).
+- Piste discutée : donner 1 point entier à chaque candidat à égalité pour le
+  classement (le camembert garderait le partage). En attente de décision.

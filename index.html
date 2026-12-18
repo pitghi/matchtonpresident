@@ -122,6 +122,8 @@ td.n,th.n{text-align:right}
 .al .ar{color:var(--muted)}
 .al .aw{margin-top:2px}
 .mhero{text-align:center;padding:18px 14px}
+.mhero .why{text-align:left;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--muted) 10%,transparent);font-size:.88rem;line-height:1.45}
+.mhero .why p{margin:4px 0 0;color:var(--muted)}
 .hname{font-size:1.7rem;font-weight:700;margin:6px 0 2px}
 .hname .dot{width:14px;height:14px}
 .hph{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;margin:12px auto 0;display:block;border:4px solid;box-shadow:0 6px 20px rgba(0,0,0,.18)}
@@ -1335,6 +1337,10 @@ function mName(id){return NAMES[id]}
 const FAM={arthaud:"g",melenchon:"g",roussel:"g",glucksmann:"g",tondelier:"g",hollande:"g",attal:"c",philippe:"c",lisnard:"d",retailleau:"d",dupont:"s",lepen:"s",zemmour:"s",villepin:"h",polony:"h",riner:"h",lalanne:"h"};
 const FAML={g:"Gauche et écologistes",c:"Centre",d:"Droite",s:"Souverainistes et droite radicale",h:"Hors partis"};
 const FAMC={g:"#7a6bb0",c:"#4aa3a0",d:"#d19a3d",s:"#b5645a",h:"#8c8c8c"};
+const FAMP={g:"à gauche",c:"au centre",d:"à droite",s:"vers les souverainistes et la droite radicale",h:"vers les candidats hors partis"};
+const FAMA={g:"de gauche",c:"du centre",d:"de droite",s:"souverainistes ou de droite radicale",h:"proches des candidats hors partis"};
+const FAMD={g:"la gauche",c:"le centre",d:"la droite",s:"les souverainistes et la droite radicale",h:"les candidats hors partis"};
+const FEM={arthaud:1,lepen:1,polony:1,tondelier:1};
 function mNS(tag,at){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in at)e.setAttribute(k,at[k]);return e}
 function mDot(c){return el("span",{class:"dot",style:"background:"+COL(c)})}
 // Pour chaque réponse : le ou les candidats les plus proches (écart d’un cran au plus)
@@ -1482,6 +1488,19 @@ function mRenderResult(r){
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
   if(c2&&(AT.tot>0?c2.sh>=best.sh-3:c2.pct>=best.pct-3))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+(AT.tot>0?SH(c2)+" % de tes réponses":c2.pct+" %")+"). L’écart est trop faible pour les départager sûrement."));
+  // Le 1er candidat n’est pas de la famille majoritaire : expliquer la dispersion
+  if(AT.tot>0){
+    const fm={},fn={};
+    MCANDS.forEach(c=>{const v=AT.per[c]/AT.tot*100;if(v<=0)return;const f=FAM[c];fm[f]=(fm[f]||0)+v;fn[f]=(fn[f]||0)+1});
+    const fl=Object.keys(fm).sort((a,b)=>fm[b]-fm[a]),fr=mRound(fl.map(f=>fm[f]));
+    const tf=fl[0],bf=FAM[best.c];
+    if(tf&&bf&&tf!==bf&&fm[tf]>(fm[bf]||0)+0.5&&fn[tf]>=2){
+      const nm=mName(best.c),ex=el("div",{class:"why"});
+      ex.appendChild(el("b",null,"Pourquoi "+nm+" alors que tes réponses penchent "+FAMP[tf]+" ("+fr[0]+" %) ?"));
+      ex.appendChild(el("p",null,"Tes avis "+FAMA[tf]+" sont partagés entre "+fn[tf]+" candidats"+(tf==="h"?"":" qui pensent souvent pareil")+". Chacun en reçoit donc une petite part. "+nm.charAt(0).toUpperCase()+nm.slice(1)+" défend des positions moins partagées et garde ses points entiers. Pris un par un, c’est "+(FEM[best.c]?"elle":"lui")+" qui te ressemble le plus ; par famille, "+(/^les /.test(FAMD[tf])?"ce sont ":"c’est ")+FAMD[tf]+"."));
+      hero.appendChild(ex);
+    }
+  }
   r.appendChild(hero);
   mRenderMix(r,AT,rk);
   mRenderThemes(r);
