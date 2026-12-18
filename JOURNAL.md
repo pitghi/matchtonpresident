@@ -620,5 +620,24 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
 - Testé dans Chromium sur 3 000 parties tirées au hasard (réponses
   aléatoires) : aucune erreur JS ; le bloc apparaît dans ~40 % des parties
   aléatoires (surtout « à gauche », 5 candidats dans cette famille).
-- Piste discutée : donner 1 point entier à chaque candidat à égalité pour le
-  classement (le camembert garderait le partage). En attente de décision.
+
+## 18 décembre 2026 – Match : nouveau classement, barres au lieu du camembert
+
+- Décision de l'utilisateur : quand plusieurs candidats sont à égalité les plus
+  proches d'une réponse, **chacun compte la réponse en entier** (plus de
+  partage). Score d'un candidat = part des réponses (non passées) où il est le
+  plus proche, à un cran au plus. Le total peut dépasser 100 %. L'affinité
+  départage les égalités. Fonction `mRank()` (utilisée aussi pour la
+  statistique « Meilleur match » et « Copier mon résultat »).
+- Le camembert « Ton président idéal » est supprimé (il exigeait un total de
+  100 %, donc le partage, et contredisait le classement). Les barres de « Ton
+  classement » viennent juste après l'encadré, à l'échelle absolue (0-100 %).
+- « Par famille politique » devient une section à part (`mRenderFam`) :
+  chaque réponse est partagée entre les **familles** distinctes des candidats
+  les plus proches (et non plus entre candidats), total 100 %.
+- Le bloc « Pourquoi X alors que… » ajouté plus tôt dans la journée est retiré :
+  la nouvelle méthode supprime la cause.
+- Simulation (4 000 joueurs calqués sur un candidat, 30 questions, 30 % ou 50 %
+  de réponses décalées d'un cran) : bon candidat retrouvé 69 % / 63 % des fois
+  (avant : 65 % / 56 %), bonne famille 76 % / 71 % (avant : 74 % / 68 %).
+  Aucune erreur JS ; mobile et ordinateur, clair et sombre vérifiés.
