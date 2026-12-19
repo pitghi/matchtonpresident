@@ -983,3 +983,112 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
     nouveau.
 - Contrôles : 1 411 parties jouées à l'écran sans anomalie ; aucune erreur
   JS ; mobile et ordinateur, clair et sombre.
+
+## 19 décembre 2026 – Match : thèmes peu renseignés complétés (sécurité, santé, puis le reste)
+
+- Question de l'utilisateur : pourquoi Roussel n°1 puis Villepin n°2 ? Ils
+  n'étaient comparés que sur 9 et 11 de ses réponses (Villepin presque
+  inconnu en immigration, sécurité et santé). Demande : compléter les thèmes
+  peu renseignés, sécurité et santé d'abord, pour tous les candidats. Même
+  règle qu'avant : une position seulement si la source la dit clairement,
+  ±1 si elle ne répond qu'en partie, rien en cas de doute, jamais déduite
+  d'un autre candidat ni de la famille.
+- Sources : pages thématiques de Votons 2027 (consultées le 19 décembre),
+  qui citent les programmes officiels mesure par mesure, et les programmes
+  complets déjà repris dans `prog/`.
+- 28 positions ajoutées, 2 corrigées. Positions sur 60 : Mélenchon 33 → 41,
+  Glucksmann 27 → 32, Le Pen 29 → 33, Philippe 29 → 32, Villepin 23 → 26,
+  Dupont-Aignan 40 → 43, Roussel 30 → 31, Attal 27 → 28.
+- Mélenchon (« L'Avenir en commun » 2027, melenchon2027.fr) :
+  - places de prison (-1) : « Sortir de la logique du tout carcéral… »,
+    avec un « mécanisme contraignant de régulation carcérale » ;
+  - centres de santé et médecins salariés (2) : « Mailler le territoire de
+    centres de santé publics en exercice salarié », « Recruter des médecins
+    salariés du public » ;
+  - AME (-2) : l'intégrer au régime général, « abroger les restrictions
+    d'accès instaurées en 2026 et renforcer sa couverture » ;
+  - asile à l'étranger ou à la frontière (-1) : « Refuser d'appliquer le
+    pacte européen sur la migration et l'asile », « Garantir sans
+    concession le droit d'asile » ;
+  - supprimer des agences (-1) : donner aux opérateurs de l'État (Cerema,
+    ONF, OFB, Météo-France…) « le personnel et les budgets nécessaires » ;
+  - moins d'élèves par classe (2) : sous « la moyenne européenne de 19 » ;
+  - uniforme obligatoire (-2) : « Arrêter l'expérimentation de
+    l'uniforme » ;
+  - enseignants +15 % (1) : point d'indice +10 % et grilles revalorisées,
+    sans chiffre propre aux enseignants.
+- Le Pen (« 22 mesures » du RN, relevées par Votons) : magistrats (2,
+  « doublement du nombre de magistrats »), impôts de production (2,
+  supprimer la CFE et « les impôts de production »), libre-échange (1,
+  « revoir les accords de libre-échange qui ne respectent pas les intérêts
+  de la France »), cotisations (1, hausse des salaires de 10 % exonérée de
+  cotisations patronales). Corrigé : perpétuité réelle 1 → 2 (« Établir
+  une perpétuité réelle »).
+- Philippe (propositions phares d'edouardphilippe.fr, relevées par Votons) :
+  pouvoirs des maires (1, « Donner un pouvoir de sanction pénale aux
+  maires »), intégration européenne (1, « Achever le marché unique
+  européen », union européenne des marchés de capitaux), fondamentaux (1,
+  primaire recentré sur lire, écrire et compter). Corrigé : expulsion des
+  étrangers condamnés 1 → 2 (« Être intraitable avec les étrangers
+  délinquants : expulsion immédiate et fin des aides sociales »).
+- Glucksmann (« L'Acte I » de Place publique, relevé par Votons) :
+  magistrats (1, « Augmenter les effectifs des services judiciaires et
+  pénitentiaires »), centres de santé (1, « centres ou maisons de santé,
+  dispensaires, permanences mobiles » : pas de médecins salariés cités),
+  réduire l'immigration (-1, voies légales d'immigration de travail et
+  régularisation facilitée des travailleurs sans papiers), RIC (1, « droit
+  d'initiative citoyenne » avec « des référendums à l'échelle locale et
+  nationale »), nouvelle Constitution (2, convention citoyenne qui
+  « jettera les bases d'une assemblée constituante »).
+- Villepin (« Réussir à nouveau », lafrancehumaniste.fr) : expulsion des
+  étrangers condamnés (1, réadmission des personnes sous OQTF « en
+  priorisant » celles qui troublent l'ordre public) ; retraite à 65 ans
+  (-1) et durée de cotisation liée à l'espérance de vie (1) : régime par
+  points où « chacun part à l'âge qu'il souhaite » selon une formule qui
+  intègre « l'espérance de vie ».
+- Dupont-Aignan (debout-la-france.fr) : cotisations (1, Smic à 1 600 € net
+  « en baissant d'autant les cotisations salariales »), quotas (1, quotas
+  d'étudiants étrangers par filière et par pays), maires (1, « Renforcer
+  l'autorité et le statut des maires », pouvoirs de police accrus).
+- Roussel (programme de 2022, même source que ses autres positions) :
+  limiter l'indemnisation du chômage (-1, abrogation de la loi El Khomri,
+  des ordonnances Macron et de la réforme de l'assurance-chômage).
+- Attal (attalpresident.fr, relevé par Votons) : fondamentaux (1,
+  certificat d'études en fin de CM2 et année passerelle « consacrée à la
+  lecture, à l'écriture et au calcul »).
+- Non retenus, source pas assez nette : assureurs privés (Glucksmann,
+  Dupont-Aignan), centres de santé (Le Pen, Lisnard, Polony, Dupont-Aignan,
+  Villepin : maisons de santé seulement), urgences et maternités (Lisnard,
+  Roussel, Villepin), sortie de l'UE (Retailleau, Roussel), intégration
+  européenne (Roussel), OTAN et subventions aux renouvelables (Philippe),
+  ISF et gros patrimoines (Le Pen), places de prison (Villepin : places de
+  semi-liberté ; Polony), retraite à 60 ans (Villepin), RIC et nouvelle
+  Constitution (Attal), nouvelle Constitution (Dupont-Aignan), maires
+  (Mélenchon ; Polony : Outre-mer seulement), fondamentaux (Mélenchon).
+  Assurance maladie de Roussel laissée à -1.
+- Rien de neuf : Retailleau (sécurité et santé encore « à venir » sur son
+  site d'après Votons ; rien de net dans la presse), Zemmour (pas de
+  programme 2027 détaillé ; la page Wikipédia sur le programme de 2022 ne
+  donne pas de mesure de sécurité précise ; l'API Wikipédia a répondu 429,
+  page lue normalement), Polony, Lalanne, Arthaud, Hollande (pas de page
+  Votons) et Riner (pas de programme).
+- Fiches Programmes : Mélenchon (immigration, prisons, santé, école ; plus
+  de « pas détaillé dans ma source »), Philippe (Europe et maires au lieu de
+  « pas détaillé à ce stade »), Glucksmann (santé au lieu de « volet annoncé
+  pour plus tard », immigration, justice, institutions), Attal (école),
+  Villepin (retraite par points, OQTF), Le Pen (perpétuité réelle,
+  magistrats). Notes et sources mises à jour (Votons ajouté pour Attal,
+  Glucksmann, Mélenchon, Philippe et Villepin).
+- Effet sur la question de départ : Roussel et Villepin sont comparés sur 17
+  questions au lieu de 15 (accord 62 % au lieu de 65 %). Villepin reste peu
+  renseigné en immigration (1/7) et en santé (0/4) : son programme renvoie
+  l'immigration à un « Livre blanc » et ses mesures de santé (maisons de
+  santé, urgences réorganisées…) ne répondent pas aux quatre questions.
+- Simulations (joueurs calqués sur un candidat, ≥ 17 positions) : bon n°1
+  69 / 89 / 97 % (10 / 20 / 30 q.), contre 65 / 88 / 97 % ; Mélenchon 90 %
+  en 10 q. (82 avant), Glucksmann 74 (66), Le Pen 64 (57), Roussel 66 (60),
+  Villepin 53 (46) ; Retailleau 59 (67), ses voisins étant mieux
+  renseignés. Même n°1 en rejouant : 51 / 82 / 94 % (47 / 79 / 91 avant).
+- Contrôles : 1 427 parties jouées à l'écran sans anomalie ; aucune erreur
+  JS ; mobile et ordinateur, clair et sombre ; pas de débordement
+  horizontal.
