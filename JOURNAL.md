@@ -871,23 +871,33 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
 - Villepin (`prog/villepin.json`) : mathématiques et compréhension de
   l'écrit en chantier présidentiel (1). Le reste du programme ne répond pas
   aux autres questions.
-- Polony (projet « Nous sommes la France », 94 mesures) : autonomie fiscale
-  des communes (1). Corrigé : gros patrimoines et héritages 1 → 2 (5 Md€ de
-  recettes en plus). Non ajouté : « les rémunérations seront augmentées de
-  20 % » (rubrique éducation) ne dit pas qui est concerné ; à vérifier sur
-  npolony.fr.
-- Lalanne (27 mesures) : baisse radicale des impôts et des charges des
-  PME (1, comme Riner).
+- Polony (« 15 mesures pour changer la France » et propositions du site
+  npolony.fr, aussi relevées par Votons) : salaires des enseignants
+  augmentés d'au moins 20 % (2, mesure n° 6 « Enseignants »). Corrigé : gros
+  patrimoines et héritages 1 → 2 (5 Md€ de recettes en plus). Non retenu :
+  « rendre aux maires leur pouvoir d'agir » (autonomie fiscale des
+  communes), qui ne vise que l'Outre-mer.
+- Lalanne (27 mesures, identiques sur son site officiel
+  dieudolalanne2027.com) : baisse radicale des impôts et des charges des
+  PME (1, comme Riner). lalanne2027.com est un domaine en vente, pas un site
+  de campagne.
 - Écartés par prudence : clauses miroirs ou de réciprocité (Lisnard,
   Retailleau) comptées comme suspension du libre-échange ; maisons de santé
   (Lisnard, Polony) comptées comme médecins salariés ; seuil du RIP abaissé
   (Retailleau) compté comme RIC.
-- Fiches Programmes mises à jour (mesures, note, source Votons) : Arthaud,
+- Fiches Programmes mises à jour (mesures, note, sources) : Arthaud,
   Lisnard (la note ne parle plus de « cette conversation »), Polony (fiche
   complète au lieu d'« orientations générales »), Retailleau, Roussel.
-- Bloqués : Riner n'a pas de programme (Votons : « en cours de collecte ») et
-  Hollande n'a pas de fiche Votons. Les articles qui les concernent (JDD,
-  LCP, Slate) et les sites de campagne (npolony.fr, sites de Lalanne, PDF de
-  LO) ne sont pas autorisés par le réseau de la session. D'après un résumé de
-  recherche, le JDD rapporte que Riner veut de nouvelles places de prison,
-  sans chiffre : à ajouter (1) après lecture de l'article.
+  Hollande : statut corrigé, il attend désormais janvier pour se décider
+  (liste LCP mise à jour le 3 décembre 2026). Note « Limites » du Match :
+  positions au 19 décembre 2026.
+- Réseau : l'utilisateur a autorisé lcp.fr, www.npolony.fr,
+  dieudolalanne2027.com, lalanne2027.com, www.lejdd.fr et www.slate.fr. Le
+  JDD et Slate refusent quand même les lectures automatiques (403 renvoyé
+  par le site) : pas contourné.
+- Riner : rien de neuf dans l'article de LCP (orientations déjà prises en
+  compte), pas de programme (Votons : « en cours de collecte »). D'après un
+  résumé de recherche, le JDD (visite à la prison de Béziers, 27 novembre)
+  rapporte qu'il veut de nouvelles places de prison, sans chiffre : à
+  ajouter (1) si on peut lire l'article. Hollande : l'article de LCP sur son
+  livre « Unir » ne donne rien de plus que ses 11 positions.
