@@ -678,3 +678,28 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
 - Rappel du fonctionnement : sous chaque réponse, seuls les candidats au plus
   petit écart sont affichés ; un candidat à un cran disparaît dès qu'un autre
   a exactement le même avis.
+- Suite (même jour) : revue des 60 questions du Match face aux programmes
+  complets (`prog/` : Mélenchon, Dupont-Aignan, Philippe, Villepin).
+  35 corrections ou ajouts, tous tirés d'une mesure explicite du programme :
+  - Mélenchon : 35 h (-2), jours de carence (-2), droit du sol (-2), réduire
+    l'immigration (-2), présomption de légitime défense (-1 → -2), magistrats
+    (1), assureurs privés (-2, « 100 % Sécu »), urgences à moins de 45 min (2),
+    supprimer Parcoursup (2).
+  - Dupont-Aignan : impôts de production (1), 100 Md€ d'économies (1, il en
+    prévoit 40), Smic (2), héritages (-1), libre-échange (1 → 2), 65 ans (-2),
+    60 ans (-1), indexation des pensions (2), droit du sol (2), asile à la
+    frontière (1 → 2), aides réservées (2), peines planchers (2), prisons (2),
+    expulsions (2), magistrats (2), primauté du droit national (1 → 2), ARS
+    (2), Parcoursup (-1, le réformer), service civique obligatoire (2).
+  - Philippe : 100 Md€ d'économies (1 → 2, il en prévoit 150), cotisations
+    contre dépenses (2), pénibilité (1), droit du sol (2, fin de toute
+    acquisition automatique), expulsions (1, double peine), agences (1),
+    service national obligatoire (2).
+- Question Smic : « au moins 1 500 € net » était déjà atteint (1 502 € net
+  depuis le 1er décembre 2026). Passée à 1 600 € net ; les positions restent
+  valables (Mélenchon 1 700, Roussel ~1 740, Glucksmann +200 €, Arthaud
+  2 000, Dupont-Aignan 1 600).
+- Non vérifiables faute de programme complet dans `prog/` : Le Pen, Zemmour,
+  Retailleau, Attal, Glucksmann, Lisnard, Roussel, Arthaud, Polony, Riner,
+  Hollande, Lalanne. À faire : même revue quand leurs programmes seront
+  ajoutés.
