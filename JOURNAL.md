@@ -827,3 +827,67 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
 - Limite restante : avec peu de réponses comptées, un candidat connu sur 3
   questions seulement peut arriver n°1 (avertissement « prends ce résultat
   avec prudence » affiché). Remède : compléter les positions.
+
+## 19 décembre 2026 – Match : positions complétées (candidats peu renseignés)
+
+- Demande de l'utilisateur : compléter les positions des candidats peu
+  renseignés. Source principale : Votons 2027, qui relève les programmes
+  officiels mesure par mesure (consulté le 19 décembre). Règle suivie : une
+  position seulement si la mesure la dit clairement ; ±1 si elle est
+  partielle ; rien en cas de doute.
+- Nombre de positions sur 60 : Lisnard 22 → 38, Retailleau 25 → 31,
+  Roussel 24 → 30, Arthaud 17 → 19, Villepin 22 → 23, Polony 10 → 11,
+  Lalanne 7 → 8. Riner (5) et Hollande (11) inchangés (voir plus bas).
+- Lisnard (programme Nouvelle Énergie, 245 mesures) : règle d'or sur les
+  dépenses de fonctionnement (1), dérogations à la durée légale du travail
+  (1), heures sup défiscalisées pour les soignants (1), fin de
+  l'automaticité du droit du sol (2, comme Philippe), quotas de main-d'œuvre
+  qualifiée (1), regroupement familial sous conditions et titres « vie
+  privée et familiale » strictement limités (2), asile demandé dans les
+  consulats (2), prestations non contributives après 5 ans (2), peines
+  planchers pour les récidivistes (2), expulsion systématique des condamnés
+  pour délits graves (1), procureurs doublés (2), primauté du droit national
+  en matière migratoire (1), littérature, histoire et fondamentaux (2), EPR
+  et petits réacteurs (2), fin des dérogations des renouvelables (1),
+  sortie du nucléaire (-2). Corrigés : ISF -1 → -2 (il supprime aussi
+  l'IFI), AME 1 → 2 (supprimée), réduire l'immigration 1 → 2 (titres de
+  séjour divisés par huit).
+- Retailleau (avecretailleau.fr/projet, 133 mesures) : âges liés à
+  l'espérance de vie (1), taux plein à 63 ans pour les carrières complètes
+  et pénibilité par branche (1), asile retenu aux frontières et transféré
+  vers des pays tiers sûrs (1), clause de sauvegarde nationale (1), agences
+  supprimées ou rapatriées (2), lire-écrire-compter, mathématiques, histoire
+  (2). Corrigés : cotisations 1 → 2 (30 Md€ par an, la moitié en salaire
+  net), AME 1 → 2 (supprimée). Rien sur la santé (thème « à venir ») ni
+  sur les prisons et les peines.
+- Roussel (programme de 2022 « La France des jours heureux », repris par
+  Votons, la même source que ses autres positions) : accords de libre-échange
+  remis en cause (1), changements institutionnels majeurs (1), revalorisation
+  des enseignants (1), 2 à 4 élèves de moins par classe (2), suppression de
+  Parcoursup (2), politique climatique de 140 Md€ par an (1).
+- Arthaud (dépliant LO de novembre 2026) : suppression de la TVA (2),
+  classes surchargées (1). Corrigé : postes de fonctionnaires -1 → -2
+  (centaines de milliers d'embauches dans les services publics).
+- Villepin (`prog/villepin.json`) : mathématiques et compréhension de
+  l'écrit en chantier présidentiel (1). Le reste du programme ne répond pas
+  aux autres questions.
+- Polony (projet « Nous sommes la France », 94 mesures) : autonomie fiscale
+  des communes (1). Corrigé : gros patrimoines et héritages 1 → 2 (5 Md€ de
+  recettes en plus). Non ajouté : « les rémunérations seront augmentées de
+  20 % » (rubrique éducation) ne dit pas qui est concerné ; à vérifier sur
+  npolony.fr.
+- Lalanne (27 mesures) : baisse radicale des impôts et des charges des
+  PME (1, comme Riner).
+- Écartés par prudence : clauses miroirs ou de réciprocité (Lisnard,
+  Retailleau) comptées comme suspension du libre-échange ; maisons de santé
+  (Lisnard, Polony) comptées comme médecins salariés ; seuil du RIP abaissé
+  (Retailleau) compté comme RIC.
+- Fiches Programmes mises à jour (mesures, note, source Votons) : Arthaud,
+  Lisnard (la note ne parle plus de « cette conversation »), Polony (fiche
+  complète au lieu d'« orientations générales »), Retailleau, Roussel.
+- Bloqués : Riner n'a pas de programme (Votons : « en cours de collecte ») et
+  Hollande n'a pas de fiche Votons. Les articles qui les concernent (JDD,
+  LCP, Slate) et les sites de campagne (npolony.fr, sites de Lalanne, PDF de
+  LO) ne sont pas autorisés par le réseau de la session. D'après un résumé de
+  recherche, le JDD rapporte que Riner veut de nouvelles places de prison,
+  sans chiffre : à ajouter (1) après lecture de l'article.
