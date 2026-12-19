@@ -1132,6 +1132,8 @@ function draw(n){
 // answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
 const LOW=x=>x.known<Math.max(5,Math.ceil(x.total/3)); // « peu de positions connues » (10 sur 30 questions)
 const SIM=[1,0.7,0.35,0.1,0];
+// Réponse qui compte dans le calcul : ni « Je passe » ni « Pas d’avis » (décision du 19 décembre 2026)
+const AVIS=a=>!!a&&!a.skip&&a.u!==0;
 function mScore(answers){
   const res=MCANDS.map(c=>{
     let s=0,d=0,known=0,agree=[],gap=[],unk=[];
@@ -1236,7 +1238,7 @@ function mAnswer(u){
   M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
   M.i++;
   if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
-    const ok=M.A.filter(x=>x&&!x.skip);if(ok.length>=3){const b=mScore(ok)[0];if(b.elig)stat("top-"+b.c,"Meilleur match : "+NAMES[b.c],1)}}
+    const ok=M.A.filter(AVIS);if(ok.length>=3){const b=mScore(ok)[0];if(b.elig)stat("top-"+b.c,"Meilleur match : "+NAMES[b.c],1)}}
   render4();window.scrollTo(0,0);
 }
 function mBack(){
@@ -1261,7 +1263,7 @@ function mRenderStart(r){
     b.appendChild(el("b",null,x[1]));b.appendChild(el("small",{class:"mhint"},x[2]));
     b.onclick=()=>mStart(x[0]);s.appendChild(b);
   });
-  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. Les questions sont tirées au hasard parmi 60, réparties entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). Tu peux passer n’importe quelle question."));
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. Les questions sont tirées au hasard parmi 60, réparties entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). Tu peux passer n’importe quelle question : « Pas d’avis » et « Je passe » ne comptent pas dans le résultat."));
   s.appendChild(el("p",{class:"expl",style:"margin:10px 0 0"},"🔒 Tes réponses sont anonymes et ne sont pas enregistrées : elles restent sur ton appareil, personne ne les voit, pas même moi, et tout disparaît quand tu fermes la page."));
   r.appendChild(s);
   const n=el("section",{class:"note"});
@@ -1339,7 +1341,7 @@ function mAttrib(){
   let tot=0,ans=0;const rows=[];
   M.A.forEach((a,i)=>{
     if(!a)return;
-    if(a.skip){rows.push({i,a,skip:true});return}
+    if(!AVIS(a)){rows.push({i,a,skip:true});return}
     const q=QS[a.id];let dm=9,ws=[];
     MCANDS.forEach(c=>{const p=q.p[c];if(p===undefined)return;const d=Math.abs(a.u-p);if(d<dm){dm=d;ws=[c]}else if(d===dm)ws.push(c)});
     ans+=a.w;
@@ -1387,7 +1389,7 @@ function mRenderThemes(r,res){
   s.appendChild(el("p",{class:"hint"},"Pour chaque thème, le candidat classé avec qui tu es le plus d’accord sur ce thème. Ça montre où tu te situes selon les sujets."));
   let any=false;
   QTH.forEach(t=>{
-    const ans=M.A.filter(a=>a&&!a.skip&&QS[a.id].th===t[0]);
+    const ans=M.A.filter(a=>AVIS(a)&&QS[a.id].th===t[0]);
     if(!ans.length)return;
     // Même règle que le classement, à l’échelle du thème : position connue sur au moins la moitié de tes questions du thème
     const need=Math.ceil(ans.length/2);
@@ -1416,7 +1418,7 @@ function mRenderAnswers(r,AT){
   AT.rows.forEach(x=>{
     const li=el("li");
     li.appendChild(el("div",{class:"aq"},(x.i+1)+". "+QS[x.a.id].q));
-    if(x.skip){li.appendChild(el("div",{class:"ar"},"Question passée."));ul.appendChild(li);return}
+    if(x.skip){li.appendChild(el("div",{class:"ar"},x.a.u===0?"Toi : pas d’avis (ne compte pas dans le calcul).":"Question passée."));ul.appendChild(li);return}
     li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()));
     const w=el("div",{class:"aw"});
     if(x.ws.length){
@@ -1431,12 +1433,14 @@ function mRenderAnswers(r,AT){
   r.appendChild(s);
 }
 function mRenderResult(r){
-  const answered=M.A.filter(a=>a&&!a.skip);
-  const skipped=M.N-answered.length;
+  const answered=M.A.filter(AVIS);
+  const skipped=M.A.filter(a=>a&&a.skip).length,noOp=M.A.filter(a=>a&&!a.skip&&a.u===0).length;
+  const parts=[];if(noOp)parts.push(noOp+" « pas d’avis »");if(skipped)parts.push(skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""));
+  const notCounted=parts.length?" ; "+parts.join(" et ")+(noOp+skipped>1?" ne comptent pas":" ne compte pas"):"";
   if(answered.length<3){
     const s=el("section");
     s.appendChild(el("h2",null,"Pas assez de réponses"));
-    s.appendChild(el("p",{class:"hint"},"Tu as passé presque toutes les questions : il faut au moins 3 réponses pour calculer un résultat."));
+    s.appendChild(el("p",{class:"hint"},"Tu as passé ou répondu « pas d’avis » à presque toutes les questions : il faut au moins 3 réponses avec un avis pour calculer un résultat."));
     const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4()};s.appendChild(b);
     return r.appendChild(s);
   }
@@ -1445,7 +1449,7 @@ function mRenderResult(r){
   const hero=el("section",{class:"mhero"});
   if(!best.elig){
     hero.appendChild(el("div",{class:"th",style:"margin:0"},"Pas de résultat fiable"));
-    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses, on ne connaît la position d’aucun candidat sur assez de questions (au moins un cinquième, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
+    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses avec un avis, on ne connaît la position d’aucun candidat sur assez de questions (au moins un cinquième, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
     const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};hero.appendChild(b);
     r.appendChild(hero);
   }else{
@@ -1458,7 +1462,7 @@ function mRenderResult(r){
   hero.appendChild(el("p",{class:"hpct"},"Tu es d’accord à "+best.pct+" % avec ses positions"));
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
   if(P){const cr=el("p",{class:"hcr"},"Photo : "+P.a+" · ");cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));hero.appendChild(cr)}
-  hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur les "+best.known+" questions où on connaît sa position (sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""):"")+")."));
+  hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur les "+best.known+" questions où on connaît sa position (sur "+answered.length+" réponses avec un avis"+notCounted+")."));
   if(LOW(best))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ On ne connaît sa position que sur "+best.known+" de tes "+answered.length+" questions : prends ce résultat avec prudence."));
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
@@ -1530,7 +1534,7 @@ function mRenderResult(r){
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » compte comme une position au milieu de l’échelle ; « Je passe » ne compte pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » et « Je passe » ne comptent pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }

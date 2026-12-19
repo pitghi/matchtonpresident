@@ -808,3 +808,22 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
   d'avis », 69 / 84 % au lieu de 59 / 72 ; profils mixtes un peu mieux
   retrouvés. Le lissage vers 50 % (ancien `adj`) réduirait encore le biais
   mais rend le pourcentage affiché moins lisible (déjà écarté le 18 décembre).
+
+## 19 décembre 2026 – Match : « Pas d'avis » ne compte plus
+
+- Décision de l'utilisateur (remplace celle du 16 décembre) : « Pas d'avis »
+  ne compte pas dans le calcul, comme « Je passe ». Le bouton reste. Fonction
+  `AVIS(a)` : réponse ni passée ni « pas d'avis », utilisée pour le résultat,
+  les thèmes, « Tes réponses » (« Toi : pas d'avis (ne compte pas dans le
+  calcul) ») et la statistique « Meilleur match ». La carte du haut indique
+  « sur N réponses avec un avis ; X « pas d'avis » et Y questions passées ne
+  comptent pas ». Textes de l'accueil du Match et du « Calcul » mis à jour.
+- Raison : compté comme le milieu de l'échelle, « pas d'avis » avantageait
+  les candidats aux positions nuancées (±1).
+- Simulation (mêmes joueurs que l'audit) : bon candidat n°1 59 / 86 / 94 %
+  (10 / 20 / 30 q.), top 3 75 / 96 / 98 %, bonne famille 71 / 90 / 97 % ; même
+  n°1 en rejouant 41 / 77 / 91 %. Contrôles d'affichage sur 1 410 parties : aucune
+  anomalie (dont : retirer les « pas d'avis » ne change pas le résultat).
+- Limite restante : avec peu de réponses comptées, un candidat connu sur 3
+  questions seulement peut arriver n°1 (avertissement « prends ce résultat
+  avec prudence » affiché). Remède : compléter les positions.
