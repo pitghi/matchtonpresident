@@ -1092,3 +1092,59 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
 - Contrôles : 1 427 parties jouées à l'écran sans anomalie ; aucune erreur
   JS ; mobile et ordinateur, clair et sombre ; pas de débordement
   horizontal.
+
+## 19 décembre 2026 – Match : nombre de positions, positions nuancées et égalités (analyse, rien changé)
+
+- Question de l'utilisateur : un candidat dont on connaît plus de positions
+  est-il avantagé ? Et faudrait-il l'avantager, puisqu'il serait « plus
+  fiable et confirmé » ?
+- Test contrôlé (milliers de parties avec des avis au hasard ; positions
+  retirées au hasard jusqu'à 26, dans la page seulement) : avec moins de
+  positions, le score moyen ne change pas (47 %) mais varie plus (± 10 →
+  ± 12 points en 30 questions, ± 17 → ± 23 en 10), donc le candidat sort
+  plus souvent n°1 par chance. En 30 questions : Dupont-Aignan 3,1 → 6,8 %,
+  Mélenchon 7,3 → 10,4 %, Lisnard 4,9 → 7,3 %. Seule pénalité : le seuil
+  d'un tiers (Dupont-Aignan classé 100 → 93 % des parties en 30 questions,
+  99 → 76 % en 10). Riner, Lalanne, Hollande et Polony ne sont presque
+  jamais classés (0 à 4 % des parties en 20 questions).
+- Avantager les candidats les plus renseignés : non retenu. Le nombre de
+  positions dépend du moment où le programme est publié et de la façon dont
+  il répond aux 60 questions, pas du sérieux du candidat (Villepin : 258
+  propositions mais 26 positions ; Retailleau : sécurité et santé « à
+  venir » ; Philippe : second volet annoncé pour janvier). Ce serait
+  contraire à la neutralité.
+- Correction « prudente » testée (score ramené vers 50 % par k questions
+  fictives) : k = 2 donne un bon n°1 de 68 → 70 % (10 q.), 91 → 92 %
+  (20 q.), 97 → 97 % (30 q.) ; k = 4 n'apporte rien. Gain trop faible :
+  non retenue.
+- Effet plus fort trouvé pendant les tests : les positions nuancées (±1). Un
+  candidat « plutôt pour » n'est jamais à 0 % d'accord avec une réponse :
+  au hasard, score moyen de 52 % pour Villepin (77 % de ±1) contre 47 % pour
+  Dupont-Aignan (23 % de ±1). Part de n°1 au hasard en 30 questions :
+  Villepin 14,2 %, mais 5,4 % si ses ±1 devenaient ±2 ; Attal 11,7 → 6,2 % ;
+  à l'inverse, Dupont-Aignan 3,5 → 14,1 % et Arthaud 13,5 → 23,4 % si leurs
+  ±2 devenaient ±1. Variante testée « aucun point quand on est de côtés
+  opposés » (SIM = [1, 0,7, 0, 0, 0]) : Villepin au hasard 13,4 → 9,3 %,
+  mais bon n°1 68,7 → 65 % (10 q.), 89,7 → 85,8 % (20 q.), 96,8 → 94,4 %
+  (30 q.). Arthaud reste la plus fréquente au hasard (autre cause, non
+  étudiée ici). Non retenue : on garde le calcul actuel, logique dans son
+  principe (« plutôt contre » est moins loin de « plutôt pour » que de
+  « tout à fait pour »).
+- Partie de l'utilisateur après la mise à jour (capture, 28 avis et 2 « pas
+  d'avis ») : Villepin 74 % sur 13 questions, Glucksmann 72 % sur 19,
+  Philippe 69 % sur 16, Attal 69 % sur 13, Mélenchon 58 % sur 22, Roussel
+  58 % sur 12, Retailleau 51 % sur 18, Arthaud 51 % sur 10, Le Pen 44 % sur
+  18, Dupont-Aignan 41 % sur 23, Lisnard 39 % sur 18, Zemmour 39 % sur 13 ;
+  pas de score pour Riner (1), Hollande (6), Polony (7), Lalanne (3), le
+  seuil étant de 10. Jugée cohérente : règles bien appliquées (égalités
+  départagées par le nombre de questions), quatre modérés en tête, droite
+  radicale en bas.
+- « Je devrais matcher avec Glucksmann ? » Réponse : égalité. 19 questions
+  rendent son score plus sûr, pas plus haut ; sur 13 questions, une seule
+  réponse peut faire bouger un score de 8 points. Avec la correction k = 2,
+  Villepin resterait devant (environ 71 % contre 70 %).
+- Proposition d'afficher les deux candidats à égalité en haut du résultat
+  quand l'écart est de 3 points ou moins : refusée par l'utilisateur. La
+  mention « Très proche aussi : … L'écart est trop faible pour les
+  départager sûrement. » reste telle quelle.
+- Aucun changement du site.
