@@ -1135,7 +1135,7 @@ function draw(n){
   return shuffle(out);
 }
 // answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
-const LOW=x=>x.known<Math.max(5,Math.ceil(x.total/3)); // « peu de positions connues » (10 sur 30 questions)
+const LOW=x=>x.known<5; // « peu de positions connues » : seulement dans les petites parties (le classement exige déjà un tiers des réponses)
 const SIM=[1,0.7,0.35,0.1,0];
 // Réponse qui compte dans le calcul : ni « Je passe » ni « Pas d’avis » (décision du 19 décembre 2026)
 const AVIS=a=>!!a&&!a.skip&&a.u!==0;
@@ -1150,8 +1150,8 @@ function mScore(answers){
       s+=a.w*SIM[dist];
       (dist<=1?agree:gap).push({a,p});
     });
-    // Classé seulement si sa position est connue sur au moins un cinquième des réponses (et au moins 3)
-    const elig=known>=Math.max(3,Math.ceil(answers.length/5));
+    // Classé seulement si sa position est connue sur au moins un tiers des réponses (et au moins 3) : 10 sur 30, 7 sur 20, 4 sur 10
+    const elig=known>=Math.max(3,Math.ceil(answers.length/3));
     return {c,pct:d?Math.round(s/d*100):0,known,total:answers.length,agree,gap,unk,elig};
   });
   // Classés d’abord, par taux d’accord affiché ; à égalité, celui dont on connaît le plus de positions
@@ -1454,7 +1454,7 @@ function mRenderResult(r){
   const hero=el("section",{class:"mhero"});
   if(!best.elig){
     hero.appendChild(el("div",{class:"th",style:"margin:0"},"Pas de résultat fiable"));
-    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses avec un avis, on ne connaît la position d’aucun candidat sur assez de questions (au moins un cinquième, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
+    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses avec un avis, on ne connaît la position d’aucun candidat sur assez de questions (au moins un tiers, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
     const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};hero.appendChild(b);
     r.appendChild(hero);
   }else{
@@ -1488,7 +1488,7 @@ function mRenderResult(r){
   };
   res.filter(x=>x.elig).forEach(row);
   const lo=res.filter(x=>!x.elig);
-  if(lo.length)pod.appendChild(el("p",{class:"note",style:"margin:12px 0 0"},"Pas de score pour "+lo.map(x=>mName(x.c)+" ("+(x.known?x.known+" question"+(x.known>1?"s":""):"aucune position connue")+")").join(", ")+" : on connaît leur position sur trop peu de tes questions pour calculer un taux fiable."+(M.N<30?" Avec plus de questions, ils pourront être classés.":"")));
+  if(lo.length)pod.appendChild(el("p",{class:"note",style:"margin:12px 0 0"},"Pas de score pour "+lo.map(x=>mName(x.c)+" ("+(x.known?x.known+" question"+(x.known>1?"s":""):"aucune position connue")+")").join(", ")+" : on connaît leur position sur trop peu de tes questions (il en faut au moins un tiers, et au moins 3) pour calculer un taux fiable."+(M.N<30?" Avec plus de questions, ils pourront être classés.":"")));
   r.appendChild(pod);
   mRenderFam(r,res);
   mRenderThemes(r,res);
@@ -1539,7 +1539,7 @@ function mRenderResult(r){
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » et « Je passe » ne comptent pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » et « Je passe » ne comptent pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un tiers de tes réponses (et au moins 3) : en dessous, on ne lui donne pas de score. En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 19 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }

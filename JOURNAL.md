@@ -901,3 +901,40 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
   rapporte qu'il veut de nouvelles places de prison, sans chiffre : à
   ajouter (1) si on peut lire l'article. Hollande : l'article de LCP sur son
   livre « Unir » ne donne rien de plus que ses 11 positions.
+
+## 19 décembre 2026 – Match : seuil de classement relevé à un tiers
+
+- Retour utilisateur (site en ligne, partie de 30 questions) : Arthaud
+  première à 86 % alors que sa position n'était connue que sur 7 des 30
+  réponses ; suivaient de Villepin (78 %, 10 questions) et Philippe (68 %,
+  15). Le profil par thème plaçait pourtant le joueur à droite en économie :
+  les questions connues d'Arthaud tombaient presque toutes hors de
+  l'économie. Deuxième signalement du même genre (voir le 17 décembre).
+- Cause : un candidat était classé dès qu'on connaissait sa position sur un
+  cinquième des réponses (6 sur 30). Un taux calculé sur peu de questions
+  varie beaucoup, finit plus souvent en tête, et peut ne refléter qu'un ou
+  deux thèmes.
+- Règle : classé seulement si sa position est connue sur au moins un tiers
+  des réponses avec un avis (et au moins 3) : 10 sur 30, 7 sur 20, 4 sur 10.
+  C'était déjà le seuil de l'avertissement « prends ce résultat avec
+  prudence », qui ne sert plus que dans les petites parties (`LOW` : moins
+  de 5 positions connues). Textes mis à jour : « Pas de résultat fiable »,
+  « Pas de score pour… » (« il en faut au moins un tiers, et au moins 3 »),
+  « Calcul ».
+- Avec les réponses de la capture : Arthaud passe dans « Pas de score » ;
+  n°1 de Villepin (78 %, 10 questions), puis Philippe, Attal, Glucksmann.
+- Simulations (scripts du scratchpad, non versionnés) :
+  - réponses au hasard : n°1 connu sur moins d'un tiers des réponses dans
+    28 % des parties de 30 questions, 0 % désormais ;
+  - positions inconnues imaginées d'après les candidats voisins (test
+    seulement) : écart moyen entre le n°1 affiché et le vrai plus proche
+    inchangé (6,5 points en 30 questions), n°1 « peu connu » 17 % → 0 % ;
+  - joueurs calqués sur un candidat (≥ 17 positions) : bon n°1 61 / 82 /
+    89 % (10 / 20 / 30 q.) contre 62 / 87 / 96 %. La baisse vient d'Arthaud
+    (93 → 20 % en 30 q.) et de Villepin (94 → 80 %) ; les autres sont
+    stables ou mieux retrouvés (Lisnard 94 → 97 %, Roussel 94 → 96 %).
+  - Hollande et Polony (11 positions) ne peuvent plus être classés en 30
+    questions. Remède : compléter les positions, surtout Arthaud (19, dont
+    aucune en sécurité, Europe, institutions ni écologie).
+- Contrôles d'affichage (1 418 parties jouées à l'écran) : aucune anomalie,
+  aucun classé connu sur moins d'un tiers des réponses.
