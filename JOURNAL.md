@@ -1093,7 +1093,7 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
   JS ; mobile et ordinateur, clair et sombre ; pas de débordement
   horizontal.
 
-## 2026-12-19 : résultat du Match en onglets
+## 19 décembre 2026 – Match : résultat rangé en onglets
 
 - Sous la carte du résultat, les sections sont rangées dans 5 onglets
   (`mTabs()` dans `index.html`) : Classement, Familles, Thèmes, Réponses et
