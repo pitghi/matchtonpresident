@@ -751,3 +751,8 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
 - Vérifié sur 6 000 parties aléatoires : n°1 = carte du haut, famille en tête =
   famille du n°1 dans 100 % des cas, ni NaN ni erreur JS ; mobile et
   ordinateur, clair et sombre.
+- Suite : une famille dont aucun candidat n'est classable (ex. « Hors partis »
+  avec Villepin sur 3 questions) apparaissait en bas avec un taux plus élevé
+  que celles du dessus. Elle n'a plus de barre : mention « Pas assez de
+  données pour : … ». L'ordre des familles suit toujours le pourcentage
+  (vérifié sur 3 000 parties).

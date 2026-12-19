@@ -1362,7 +1362,8 @@ function mRank(answered){
 function mRenderFam(r,res){
   // Chaque famille prend le taux d’accord de son candidat le mieux classé : la famille en tête est donc toujours celle du n°1
   const seen={},fl=[];
-  res.forEach(x=>{const f=FAM[x.c];if(f&&!seen[f]&&x.known){seen[f]=1;fl.push({f,x})}});
+  res.forEach(x=>{const f=FAM[x.c];if(f&&!seen[f]&&x.elig){seen[f]=1;fl.push({f,x})}});
+  const miss=Object.keys(FAML).filter(f=>!seen[f]);
   if(!fl.length)return;
   const s=el("section");
   s.appendChild(el("h2",null,"Par famille politique"));
@@ -1370,13 +1371,14 @@ function mRenderFam(r,res){
   fl.forEach(({f,x})=>{
     const b=el("div",{class:"bar fb"});
     const nm=el("span",null,FAML[f]);
-    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"("+mName(x.c)+(x.elig?"":" · peu de données")+")"));
+    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"("+mName(x.c)+")"));
     b.appendChild(nm);
     const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+FAMC[f]}));
     b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.pct+" %"));
     s.appendChild(b);
   });
-  const el2=fl.filter(o=>o.x.elig);
+  if(miss.length)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Pas assez de données pour : "+miss.map(f=>FAML[f]).join(", ")+" (positions de leurs candidats trop peu connues sur tes questions)."));
+  const el2=fl;
   if(el2.length>=3&&el2[2].x.pct>=el2[0].x.pct-5)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tu es presque autant d’accord avec plusieurs familles. Ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats (repère indicatif)."));
   r.appendChild(s);
