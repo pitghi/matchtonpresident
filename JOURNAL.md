@@ -703,3 +703,10 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   Retailleau, Attal, Glucksmann, Lisnard, Roussel, Arthaud, Polony, Riner,
   Hollande, Lalanne. À faire : même revue quand leurs programmes seront
   ajoutés.
+- Tâche planifiée « Match ton président : mise à jour et mise en ligne
+  quotidiennes » (tous les jours à 17 h 43, heure de Paris) : fait chaque jour
+  la totale (sondages, programmes, analyses, audit complet des positions du
+  quiz, chiffres et sources) et, à la demande de l'utilisateur, met en ligne
+  elle-même sur `main` si toutes les vérifications passent. Un changement
+  douteux (position incertaine, statut d'un candidat, algorithme) reste sur
+  sa branche et est signalé dans le résumé.
