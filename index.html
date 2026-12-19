@@ -130,6 +130,9 @@ details.p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;
 details.p>summary::-webkit-details-marker{display:none}
 .pn{font-weight:600}
 .pp{color:var(--muted);font-size:.8rem}
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;scroll-margin-top:96px}
+.rtabs .tab{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:999px;font-size:.86rem;font-weight:600}
+.rpan>section:last-child{margin-bottom:14px}
 .pill{font-size:.72rem;border:1px solid var(--line);background:var(--chipbg);border-radius:999px;padding:1px 8px}
 /* Programme complet : fenêtre plein écran */
 .pfull{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:2px 0 10px;padding:0 16px;border-radius:999px;border:1px solid var(--blueT,var(--line));background:var(--chipbg);color:var(--fg);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
@@ -1243,7 +1246,7 @@ function mAnswer(u){
   const q=M.qs[M.i];
   M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
   M.i++;
-  if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
+  if(M.i>=M.N){M.phase="result";M.tab=null;stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
     const ok=M.A.filter(AVIS);if(ok.length>=3){const b=mScore(ok)[0];if(b.elig)stat("top-"+b.c,"Meilleur match : "+NAMES[b.c],1)}}
   render4();window.scrollTo(0,0);
 }
@@ -1383,7 +1386,7 @@ function mRenderFam(r,res){
   });
   if(miss.length)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Pas assez de données pour : "+miss.map(f=>FAML[f]).join(", ")+" (positions de leurs candidats trop peu connues sur tes questions)."));
   const el2=fl;
-  if(el2.length>=3&&el2[2].x.pct>=el2[0].x.pct-5)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tu es presque autant d’accord avec plusieurs familles. Ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
+  if(el2.length>=3&&el2[2].x.pct>=el2[0].x.pct-5)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tu es presque autant d’accord avec plusieurs familles. Ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail dans l’onglet « Thèmes »."));
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats (repère indicatif)."));
   r.appendChild(s);
 }
@@ -1438,6 +1441,33 @@ function mRenderAnswers(r,AT){
   s.appendChild(ul);
   r.appendChild(s);
 }
+function mTabs(r,list){
+  list=list.filter(x=>x[1].childNodes.length);
+  if(!M.tab||!list.some(x=>x[0]===M.tab))M.tab=list[0][0];
+  const bar=el("div",{class:"tabs rtabs",role:"tablist","aria-label":"Détail du résultat"});
+  const tabs=[];
+  list.forEach(([lab,pan],i)=>{
+    const id="rt"+i,on=lab===M.tab;
+    const b=el("button",{class:"tab",role:"tab",id,"aria-controls":id+"p","aria-selected":on,tabindex:on?0:-1},lab);
+    pan.className="rpan";pan.id=id+"p";pan.setAttribute("role","tabpanel");pan.setAttribute("aria-labelledby",id);pan.hidden=!on;
+    b.onclick=()=>pick(i);
+    tabs.push(b);bar.appendChild(b);
+  });
+  function pick(i,focus){
+    M.tab=list[i][0];
+    tabs.forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1;list[j][1].hidden=j!==i});
+    if(focus)tabs[i].focus();
+    // Si le haut des onglets est sorti de l’écran, on y remonte pour lire l’onglet depuis le début
+    if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});
+  }
+  bar.onkeydown=e=>{
+    const i=tabs.indexOf(document.activeElement);if(i<0)return;
+    const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(k===undefined)return;e.preventDefault();pick((k+tabs.length)%tabs.length,true);
+  };
+  r.appendChild(bar);
+  list.forEach(x=>r.appendChild(x[1]));
+}
 function mRenderResult(r){
   const answered=M.A.filter(AVIS);
   const skipped=M.A.filter(a=>a&&a.skip).length,noOp=M.A.filter(a=>a&&!a.skip&&a.u===0).length;
@@ -1490,10 +1520,12 @@ function mRenderResult(r){
   res.filter(x=>x.elig).forEach(row);
   const lo=res.filter(x=>!x.elig);
   if(lo.length)pod.appendChild(el("p",{class:"note",style:"margin:12px 0 0"},"Pas de score pour "+lo.map(x=>mName(x.c)+" ("+(x.known?x.known+" question"+(x.known>1?"s":""):"aucune position connue")+")").join(", ")+" : on connaît leur position sur trop peu de tes questions (il en faut au moins un tiers, et au moins 3) pour calculer un taux fiable."+(M.N<30?" Avec plus de questions, ils pourront être classés.":"")));
-  r.appendChild(pod);
-  mRenderFam(r,res);
-  mRenderThemes(r,res);
-  mRenderAnswers(r,AT);
+  // Onglets : une section par onglet, pour éviter une page trop longue
+  const P1=el("div"),P2=el("div"),P3=el("div"),P4=el("div"),P5=el("div");
+  P1.appendChild(pod);
+  mRenderFam(P2,res);
+  mRenderThemes(P3,res);
+  mRenderAnswers(P4,AT);
 
   const det=el("section");
   det.appendChild(el("h2",null,"Le détail par candidat"));
@@ -1525,7 +1557,8 @@ function mRenderResult(r){
     b.appendChild(el("p",{class:"src"},"Position non trouvée dans mes sources sur "+x.unk.length+" de tes "+x.total+" réponses ; ces questions ne comptent pas pour ce candidat."));
     d.appendChild(b);det.appendChild(d);
   });
-  r.appendChild(det);
+  P5.appendChild(det);
+  mTabs(r,[["Classement",P1],["Familles",P2],["Thèmes",P3],["Réponses",P4],["Par candidat",P5]]);
 
   const act=el("section");
   const again=el("button",{class:"mbtn"},"Rejouer");again.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};

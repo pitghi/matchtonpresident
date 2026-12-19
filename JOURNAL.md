@@ -1092,3 +1092,20 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
 - Contrôles : 1 427 parties jouées à l'écran sans anomalie ; aucune erreur
   JS ; mobile et ordinateur, clair et sombre ; pas de débordement
   horizontal.
+
+## 2026-12-19 : résultat du Match en onglets
+
+- Sous la carte du résultat, les sections sont rangées dans 5 onglets
+  (`mTabs()` dans `index.html`) : Classement, Familles, Thèmes, Réponses et
+  Par candidat. Ça évite une seule page très longue sur mobile. Les boutons
+  « Rejouer » / « Copier mon résultat » et la note de calcul restent
+  visibles sous les onglets.
+- Onglets accessibles : `role="tablist"`, flèches gauche et droite, Début
+  et Fin, cibles de 44 px, retour à la ligne sur mobile (3 + 2). Un onglet
+  vide (famille ou thème sans données) n'est pas affiché. Chaque nouvelle
+  partie rouvre « Classement ». Si on change d'onglet en bas de la page, on
+  remonte en haut des onglets.
+- « Regarde le détail thème par thème ci-dessous » devient « dans l'onglet
+  « Thèmes » ».
+- Contrôles : aucune erreur JS, mobile sombre et ordinateur clair, pas de
+  débordement horizontal.
