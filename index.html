@@ -1352,33 +1352,32 @@ function mAttrib(){
   });
   return {hit,fam,tot,ans,rows};
 }
-// Classement : part de tes réponses où le candidat est le plus proche (point entier même à égalité) ; l’affinité départage
+// Classement : taux d’accord (pct) parmi les candidats classables (elig) ; à égalité, celui dont on connaît le plus de positions passe devant.
+// Les candidats non classables (trop peu de positions connues) viennent après, dans le même ordre.
 function mRank(answered){
   const res=mScore(answered),AT=mAttrib();
-  res.forEach(x=>x.sh=AT.ans>0?AT.hit[x.c]/AT.ans*100:0);
-  res.sort((x,y)=>(y.sh-x.sh)||(y.elig-x.elig)||y.adj-x.adj||x.c.localeCompare(y.c));
+  res.sort((x,y)=>(y.elig-x.elig)||(y.pct-x.pct)||(y.known-x.known)||x.c.localeCompare(y.c));
   return {res,AT};
 }
-function mRenderFam(r,AT){
-  if(AT.tot<=0)return;
+function mRenderFam(r,res){
+  // Chaque famille prend le taux d’accord de son candidat le mieux classé : la famille en tête est donc toujours celle du n°1
+  const seen={},fl=[];
+  res.forEach(x=>{const f=FAM[x.c];if(f&&!seen[f]&&x.known){seen[f]=1;fl.push({f,x})}});
+  if(!fl.length)return;
   const s=el("section");
   s.appendChild(el("h2",null,"Par famille politique"));
-  s.appendChild(el("p",{class:"hint"},"La répartition de ton profil entre les familles, sur 100 %. Même règle que pour les candidats : à chaque réponse, une famille marque un point dès qu’un de ses candidats est parmi les plus proches de ton avis. On ramène ensuite le total des points à 100 %. Ce chiffre n’est donc pas le même que le score des candidats ci-dessus (la part de tes réponses où chacun est le plus proche) : une famille peut afficher moins que son meilleur candidat."));
-  const fm={};Object.keys(FAML).forEach(f=>fm[f]=(AT.fam[f]||0)/AT.ans*100);
-  const fl=Object.keys(fm).sort((a,b)=>fm[b]-fm[a]);
-  // Répartition sur 100 % : points de chaque famille / total des points ; arrondi qui garde un total de 100
-  const pts=fl.reduce((t,f)=>t+fm[f],0),fp={};
-  fl.forEach(f=>fp[f]=pts>0?fm[f]/pts*100:0);
-  const rd={};let left=pts>0?100:0;fl.forEach(f=>{rd[f]=Math.floor(fp[f]);left-=rd[f]});
-  fl.slice().sort((a,b)=>(fp[b]-rd[b])-(fp[a]-rd[a])).slice(0,left).forEach(f=>rd[f]++);
-  fl.forEach(f=>{
+  s.appendChild(el("p",{class:"hint"},"Ton taux d’accord avec chaque famille : celui de son candidat le plus proche de toi, nommé entre parenthèses. La famille en tête est donc toujours celle du candidat le plus proche."));
+  fl.forEach(({f,x})=>{
     const b=el("div",{class:"bar fb"});
-    b.appendChild(el("span",null,FAML[f]));
-    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,fp[f])+"%;background:"+FAMC[f]}));
-    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},rd[f]+" %"));
+    const nm=el("span",null,FAML[f]);
+    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"("+mName(x.c)+(x.elig?"":" · peu de données")+")"));
+    b.appendChild(nm);
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+FAMC[f]}));
+    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.pct+" %"));
     s.appendChild(b);
   });
-  if(fl.filter(f=>fm[f]>=20).length>=3)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tes avis se répartissent entre plusieurs familles. Ton classement peut donc placer côte à côte des candidats éloignés ; ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
+  const el2=fl.filter(o=>o.x.elig);
+  if(el2.length>=3&&el2[2].x.pct>=el2[0].x.pct-5)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tu es presque autant d’accord avec plusieurs familles. Ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats (repère indicatif)."));
   r.appendChild(s);
 }
@@ -1440,7 +1439,6 @@ function mRenderResult(r){
     return r.appendChild(s);
   }
   const {res,AT}=mRank(answered);
-  const SH=x=>Math.round(x.sh);
   const best=res[0];
   const hero=el("section",{class:"mhero"});
   hero.appendChild(el("div",{class:"th",style:"margin:0"},"Le candidat le plus proche de tes réponses"));
@@ -1449,30 +1447,33 @@ function mRenderResult(r){
   const h=el("div",{class:"hname"});
   h.appendChild(el("span",{class:"dot",style:"background:"+COL(best.c)}));h.appendChild(document.createTextNode(mName(best.c)));
   hero.appendChild(h);
-  hero.appendChild(el("p",{class:"hpct"},AT.tot>0?"Le plus proche de toi sur "+SH(best)+" % de tes réponses":"D’accord à "+best.pct+" % avec ses positions connues"));
+  hero.appendChild(el("p",{class:"hpct"},"Tu es d’accord à "+best.pct+" % avec ses positions"));
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
   if(P){const cr=el("p",{class:"hcr"},"Photo : "+P.a+" · ");cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));hero.appendChild(cr)}
-  hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Tu es d’accord à "+best.pct+" % avec ses positions, sur les "+best.known+" questions où on les connaît (sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""):"")+")."));
+  hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur les "+best.known+" questions où on connaît sa position (sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""):"")+")."));
   if(!best.elig)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Aucun candidat n’a de position connue sur au moins un cinquième de tes questions : ce résultat est très incertain."));
   else if(LOW(best))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ On ne connaît sa position que sur "+best.known+" de tes "+answered.length+" questions : prends ce résultat avec prudence."));
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
-  if(c2&&(AT.tot>0?c2.sh>=best.sh-3:c2.pct>=best.pct-3))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+(AT.tot>0?SH(c2)+" % de tes réponses":c2.pct+" %")+"). L’écart est trop faible pour les départager sûrement."));
+  if(c2&&c2.elig&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
   r.appendChild(hero);
   const pod=el("section");
   pod.appendChild(el("h2",null,"Ton classement"));
-  pod.appendChild(el("p",{class:"hint"},"La barre donne la part de tes réponses où le candidat est le plus proche de ton avis. Si plusieurs candidats ont la même position, chacun compte la réponse en entier : le total peut donc dépasser 100 %. Sous le nom : ton taux d’accord avec ses positions, et sur combien de questions on les connaît ; il départage les égalités. Ce n’est pas une intention de vote."));
-  res.forEach(x=>{
+  pod.appendChild(el("p",{class:"hint"},"Ton taux d’accord avec chaque candidat, sur les questions où on connaît sa position (nombre indiqué sous le nom). Ce n’est pas une intention de vote."));
+  const row=x=>{
     const b=el("div",{class:"bar"});
     const nm=el("span",null,mName(x.c));
-    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},(x.known?"d’accord "+x.pct+" % sur "+x.known+" q.":"aucune position connue")+(x.known&&LOW(x)?" · peu de données":"")));
+    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},x.known?"sur "+x.known+" question"+(x.known>1?"s":"")+(LOW(x)?" · peu de données":""):"aucune position connue"));
     b.appendChild(nm);
-    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.sh)+"%;background:"+COL(x.c)}));
-    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},SH(x)+" %"));
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+COL(x.c)}));
+    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.known?x.pct+" %":"–"));
     pod.appendChild(b);
-  });
+  };
+  res.filter(x=>x.elig).forEach(row);
+  const lo=res.filter(x=>!x.elig);
+  if(lo.length){pod.appendChild(el("div",{class:"th",style:"margin:14px 0 4px"},"Non classés : positions trop peu connues"));pod.appendChild(el("p",{class:"hint",style:"margin:0 0 6px"},"On connaît leur position sur trop peu de tes questions : leur taux d’accord est donné à titre indicatif."));lo.forEach(row)}
   r.appendChild(pod);
-  mRenderFam(r,AT);
+  mRenderFam(r,res);
   mRenderThemes(r);
   mRenderAnswers(r,AT);
 
@@ -1485,7 +1486,7 @@ function mRenderResult(r){
     const sm=el("summary");
     sm.appendChild(el("span",{class:"dot",style:"background:"+COL(x.c)}));
     sm.appendChild(el("span",{class:"pn"},mName(x.c)));
-    sm.appendChild(el("span",{class:"pp"},SH(x)+" % · d’accord "+x.pct+" % sur "+x.known+" q."));
+    sm.appendChild(el("span",{class:"pp"},x.known?"d’accord "+x.pct+" % sur "+x.known+" q.":"aucune position connue"));
     if(TAGM[x.c])sm.appendChild(el("span",{class:"pill"},TAGM[x.c]));
     d.appendChild(sm);
     const b=el("div",{class:"pb"});
@@ -1513,14 +1514,14 @@ function mRenderResult(r){
   act.appendChild(again);
   const cp=el("button",{class:"mbtn"},"Copier mon résultat");
   cp.onclick=()=>{
-    const nice=("Match ton président : "+mName(best.c)+" ("+SH(best)+" %), puis "+mName(res[1].c)+" ("+SH(res[1])+" %) et "+mName(res[2].c)+" ("+SH(res[2])+" %) · "+M.N+" questions");
+    const nice=("Match ton président : "+mName(best.c)+" (d’accord à "+best.pct+" %), puis "+mName(res[1].c)+" ("+res[1].pct+" %) et "+mName(res[2].c)+" ("+res[2].pct+" %) · "+M.N+" questions");
     try{navigator.clipboard.writeText(nice).then(()=>{cp.textContent="Copié ✓"},()=>{cp.textContent="Copie impossible ici"})}catch(e){cp.textContent="Copie impossible ici"}
   };
   act.appendChild(cp);
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul du classement : pour chaque réponse, on cherche le ou les candidats dont la position est la plus proche de ton avis (un cran d’écart au plus). Chacun d’eux compte cette réponse en entier, même s’ils sont plusieurs : un candidat n’est pas pénalisé parce que d’autres pensent comme lui. Son score est la part de tes réponses où il est ainsi le plus proche. Les familles suivent la même règle : une famille compte une réponse dès qu’un de ses candidats est parmi les plus proches. Le taux d’accord mesure à quel point tu es d’accord avec le candidat sur les questions où on connaît sa position (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), en moyenne. Les autres questions ne comptent ni pour lui ni contre lui. Il départage les égalités ; pour ce départage, un candidat dont on connaît peu de positions est tiré vers 50 %, pour qu’un taux élevé sur quelques questions ne passe pas trop facilement devant un taux solide sur beaucoup de questions."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat le plus proche de toi."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }

@@ -724,3 +724,30 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   son meilleur candidat (les deux chiffres ne mesurent pas la même chose).
 - Testé sur 4 000 parties aléatoires : total toujours 100 %, aucune erreur JS ;
   mobile sombre et ordinateur clair.
+
+## 19 décembre 2026 – Match : un seul pourcentage, le taux d'accord
+
+- Retour utilisateur : deux pourcentages par candidat (part des réponses où il
+  est le plus proche, et taux d'accord) incompréhensibles ensemble (ex.
+  Mélenchon « 0 % » mais « d'accord 28 % »). Décision de l'utilisateur : un
+  seul pourcentage, le taux d'accord, et cohérence garantie entre le n°1 et la
+  famille en tête.
+- Classement (`mRank`) : candidats classables (`elig` : position connue sur au
+  moins un cinquième des réponses et au moins 3) triés par taux d'accord
+  (`pct`), puis par nombre de positions connues. Les non classables sont dans
+  un groupe à part « Non classés : positions trop peu connues ». Remplace le
+  classement par questions gagnées du 18 décembre.
+- Familles (`mRenderFam(r,res)`) : chaque famille prend le taux de son candidat
+  le mieux classé (nommé entre parenthèses) ; la famille en tête est donc
+  toujours celle du n°1. Plus de répartition sur 100 %. Note « profil mixte »
+  si la 3e famille est à 5 points ou moins de la 1re.
+- Inchangé : « Plus proche » question par question (`mAttrib`), profil par
+  thème.
+- Simulation (3 000 joueurs calqués sur un candidat par cas, 30 % ou 50 % de
+  réponses décalées d'un cran) : bon candidat en tête 69 % / 56 % (10 q.),
+  90 % / 81 % (20 q.), 97 % / 91 % (30 q.), contre 57 / 45, 70 / 54, 74 / 58
+  avec les questions gagnées. Trier par taux ajusté (`adj`) gagnerait 1 à 4
+  points, mais l'ordre ne suivrait plus le pourcentage affiché.
+- Vérifié sur 6 000 parties aléatoires : n°1 = carte du haut, famille en tête =
+  famille du n°1 dans 100 % des cas, ni NaN ni erreur JS ; mobile et
+  ordinateur, clair et sombre.
