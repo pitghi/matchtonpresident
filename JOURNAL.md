@@ -710,3 +710,17 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   elle-même sur `main` si toutes les vérifications passent. Un changement
   douteux (position incertaine, statut d'un candidat, algorithme) reste sur
   sa branche et est signalé dans le résumé.
+
+## 19 décembre 2026 – Match : familles ramenées à 100 %
+
+- Retour utilisateur : « Gauche 60 %, Centre 37 %… » (total > 100 %) n'est pas
+  clair. Le comptage ne change pas (une famille marque un point par réponse
+  dès qu'un de ses candidats est parmi les plus proches, `mAttrib`) ; seul
+  l'affichage change : part des points de chaque famille sur le total des
+  points, arrondie pour faire exactement 100 % (plus forts restes). L'ordre
+  des familles est inchangé. La note « profil mixte » garde son seuil sur le
+  score brut (3 familles ≥ 20 % des réponses).
+- Contrepartie, expliquée sous le titre : une famille peut afficher moins que
+  son meilleur candidat (les deux chiffres ne mesurent pas la même chose).
+- Testé sur 4 000 parties aléatoires : total toujours 100 %, aucune erreur JS ;
+  mobile sombre et ordinateur clair.

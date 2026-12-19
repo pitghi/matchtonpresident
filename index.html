@@ -1363,14 +1363,19 @@ function mRenderFam(r,AT){
   if(AT.tot<=0)return;
   const s=el("section");
   s.appendChild(el("h2",null,"Par famille politique"));
-  s.appendChild(el("p",{class:"hint"},"Même règle que pour les candidats : une famille compte une réponse dès qu’un de ses candidats est parmi les plus proches de ton avis. Une famille a donc toujours au moins le score de son meilleur candidat, et le total peut dépasser 100 %."));
+  s.appendChild(el("p",{class:"hint"},"La répartition de ton profil entre les familles, sur 100 %. Même règle que pour les candidats : à chaque réponse, une famille marque un point dès qu’un de ses candidats est parmi les plus proches de ton avis. On ramène ensuite le total des points à 100 %. Ce chiffre n’est donc pas le même que le score des candidats ci-dessus (la part de tes réponses où chacun est le plus proche) : une famille peut afficher moins que son meilleur candidat."));
   const fm={};Object.keys(FAML).forEach(f=>fm[f]=(AT.fam[f]||0)/AT.ans*100);
   const fl=Object.keys(fm).sort((a,b)=>fm[b]-fm[a]);
+  // Répartition sur 100 % : points de chaque famille / total des points ; arrondi qui garde un total de 100
+  const pts=fl.reduce((t,f)=>t+fm[f],0),fp={};
+  fl.forEach(f=>fp[f]=pts>0?fm[f]/pts*100:0);
+  const rd={};let left=pts>0?100:0;fl.forEach(f=>{rd[f]=Math.floor(fp[f]);left-=rd[f]});
+  fl.slice().sort((a,b)=>(fp[b]-rd[b])-(fp[a]-rd[a])).slice(0,left).forEach(f=>rd[f]++);
   fl.forEach(f=>{
     const b=el("div",{class:"bar fb"});
     b.appendChild(el("span",null,FAML[f]));
-    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,fm[f])+"%;background:"+FAMC[f]}));
-    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},Math.round(fm[f])+" %"));
+    const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,fp[f])+"%;background:"+FAMC[f]}));
+    b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},rd[f]+" %"));
     s.appendChild(b);
   });
   if(fl.filter(f=>fm[f]>=20).length>=3)s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Ton profil est mixte : tes avis se répartissent entre plusieurs familles. Ton classement peut donc placer côte à côte des candidats éloignés ; ce n’est pas une erreur, c’est la trace de convictions variées. Regarde le détail thème par thème ci-dessous."));
