@@ -1416,7 +1416,7 @@ function mRenderAnswers(r,AT){
     if(x.ws.length){
       w.appendChild(document.createTextNode("Plus proche : "));
       x.ws.slice(0,4).forEach((c,i)=>{if(i)w.appendChild(document.createTextNode(" · "));w.appendChild(mDot(c));w.appendChild(document.createTextNode(" "+mName(c)))});
-      if(x.ws.length>4)w.appendChild(document.createTextNode(" · +"+(x.ws.length-4)+" autres"));
+      if(x.ws.length>4)w.appendChild(document.createTextNode(" · +"+(x.ws.length-4)+(x.ws.length-4>1?" autres":" autre")));
       w.appendChild(el("span",{class:"pp"},x.dm===0?" (même avis)":" (avis voisin)"));
     }else w.appendChild(document.createTextNode("Aucun candidat proche de ton avis (position peu défendue ou inconnue)."));
     li.appendChild(w);ul.appendChild(li);
