@@ -1130,7 +1130,6 @@ function draw(n){
   return shuffle(out);
 }
 // answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
-const K=10; // départage : plus on connaît peu de positions, plus le taux d’accord est tiré vers 50 %
 const LOW=x=>x.known<Math.max(5,Math.ceil(x.total/3)); // « peu de positions connues » (10 sur 30 questions)
 const SIM=[1,0.7,0.35,0.1,0];
 function mScore(answers){
@@ -1144,12 +1143,12 @@ function mScore(answers){
       s+=a.w*SIM[dist];
       (dist<=1?agree:gap).push({a,p});
     });
-    const adj=(s+0.5*K)/(d+K);
-    // Classable en tête seulement si sa position est connue sur au moins un cinquième des réponses (et au moins 3)
+    // Classé seulement si sa position est connue sur au moins un cinquième des réponses (et au moins 3)
     const elig=known>=Math.max(3,Math.ceil(answers.length/5));
-    return {c,pct:d?Math.round(s/d*100):0,adj,known,total:answers.length,agree,gap,unk,elig};
+    return {c,pct:d?Math.round(s/d*100):0,known,total:answers.length,agree,gap,unk,elig};
   });
-  res.sort((x,y)=>(y.elig-x.elig)||y.adj-x.adj||x.c.localeCompare(y.c));
+  // Classés d’abord, par taux d’accord affiché ; à égalité, celui dont on connaît le plus de positions
+  res.sort((x,y)=>(y.elig-x.elig)||(y.pct-x.pct)||(y.known-x.known)||x.c.localeCompare(y.c));
   return res;
 }
 
@@ -1237,7 +1236,7 @@ function mAnswer(u){
   M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
   M.i++;
   if(M.i>=M.N){M.phase="result";stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
-    const ok=M.A.filter(x=>x&&!x.skip);if(ok.length>=3){const c=mRank(ok).res[0].c;stat("top-"+c,"Meilleur match : "+NAMES[c],1)}}
+    const ok=M.A.filter(x=>x&&!x.skip);if(ok.length>=3){const b=mScore(ok)[0];if(b.elig)stat("top-"+b.c,"Meilleur match : "+NAMES[b.c],1)}}
   render4();window.scrollTo(0,0);
 }
 function mBack(){
@@ -1352,12 +1351,9 @@ function mAttrib(){
   });
   return {hit,fam,tot,ans,rows};
 }
-// Classement : taux d’accord (pct) parmi les candidats classables (elig) ; à égalité, celui dont on connaît le plus de positions passe devant.
-// Les candidats non classables (trop peu de positions connues) viennent après, dans le même ordre.
+// Classement : l’ordre de mScore (classés d’abord, par taux d’accord). AT : candidats les plus proches question par question.
 function mRank(answered){
-  const res=mScore(answered),AT=mAttrib();
-  res.sort((x,y)=>(y.elig-x.elig)||(y.pct-x.pct)||(y.known-x.known)||x.c.localeCompare(y.c));
-  return {res,AT};
+  return {res:mScore(answered),AT:mAttrib()};
 }
 function mRenderFam(r,res){
   // Chaque famille prend le taux d’accord de son candidat le mieux classé : la famille en tête est donc toujours celle du n°1
@@ -1383,29 +1379,33 @@ function mRenderFam(r,res){
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Les familles sont un repère usuel dans la presse, discutable pour certains candidats (repère indicatif)."));
   r.appendChild(s);
 }
-function mRenderThemes(r){
+function mRenderThemes(r,res){
+  const cl=new Set(res.filter(x=>x.elig).map(x=>x.c));
+  if(!cl.size)return;
   const s=el("section");
   s.appendChild(el("h2",null,"Ton profil thème par thème"));
-  s.appendChild(el("p",{class:"hint"},"Pour chaque thème, le candidat le plus proche de tes réponses. Ça montre où tu te situes selon les sujets."));
+  s.appendChild(el("p",{class:"hint"},"Pour chaque thème, le candidat classé avec qui tu es le plus d’accord sur ce thème. Ça montre où tu te situes selon les sujets."));
   let any=false;
   QTH.forEach(t=>{
     const ans=M.A.filter(a=>a&&!a.skip&&QS[a.id].th===t[0]);
     if(!ans.length)return;
-    const sc=MCANDS.map(c=>{let sm=0,w=0,k=0;ans.forEach(a=>{const p=QS[a.id].p[c];if(p===undefined)return;sm+=a.w*SIM[Math.abs(a.u-p)];w+=a.w;k++});return {c,k,v:k?sm/w:-1}}).filter(x=>x.k>0).sort((a,b)=>b.v-a.v);
-    if(!sc.length)return;
+    // Même règle que le classement, à l’échelle du thème : position connue sur au moins la moitié de tes questions du thème
+    const need=Math.ceil(ans.length/2);
+    const sc=[...cl].map(c=>{let sm=0,k=0;ans.forEach(a=>{const p=QS[a.id].p[c];if(p===undefined)return;sm+=a.w*SIM[Math.abs(a.u-p)];k++});return {c,k,v:k?Math.round(sm/k*100):-1}}).filter(x=>x.k>=need).sort((a,b)=>(b.v-a.v)||(b.k-a.k));
     any=true;
-    const best=sc.filter(x=>Math.abs(x.v-sc[0].v)<0.001);
     const row=el("div",{class:"trow"});
     row.appendChild(el("span",{class:"tn"},t[1]));
     const who=el("span",{class:"tw"});
+    if(!sc.length){who.appendChild(el("span",{class:"pp"},"pas assez de positions connues"));row.appendChild(who);row.appendChild(el("span",{class:"tp"},ans.length+" q."));s.appendChild(row);return}
+    const best=sc.filter(x=>x.v===sc[0].v&&x.k===sc[0].k);
     best.slice(0,3).forEach((x,i)=>{if(i)who.appendChild(document.createTextNode(" · "));who.appendChild(mDot(x.c));who.appendChild(document.createTextNode(" "+mName(x.c)))});
     if(best.length>3)who.appendChild(document.createTextNode(" · +"+(best.length-3)));
     row.appendChild(who);
-    row.appendChild(el("span",{class:"tp"},Math.round(sc[0].v*100)+" % · "+ans.length+" q."));
+    row.appendChild(el("span",{class:"tp"},sc[0].v+" % · "+sc[0].k+(sc[0].k<ans.length?" q. sur "+ans.length:" q.")));
     s.appendChild(row);
   });
   if(!any)return;
-  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"« q. » = nombre de questions répondues sur ce thème : avec 1 ou 2 questions, le résultat est indicatif."));
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"« 2 q. sur 3 » : on connaît sa position sur 2 de tes 3 questions de ce thème. Seuls les candidats classés, et connus sur au moins la moitié des questions du thème, sont pris en compte. Avec 1 ou 2 questions, le résultat est indicatif."));
   r.appendChild(s);
 }
 function mRenderAnswers(r,AT){
@@ -1443,6 +1443,12 @@ function mRenderResult(r){
   const {res,AT}=mRank(answered);
   const best=res[0];
   const hero=el("section",{class:"mhero"});
+  if(!best.elig){
+    hero.appendChild(el("div",{class:"th",style:"margin:0"},"Pas de résultat fiable"));
+    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses, on ne connaît la position d’aucun candidat sur assez de questions (au moins un cinquième, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
+    const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};hero.appendChild(b);
+    r.appendChild(hero);
+  }else{
   hero.appendChild(el("div",{class:"th",style:"margin:0"},"Le candidat le plus proche de tes réponses"));
   const P=PH[best.c];
   if(P){const im=el("img",{class:"hph",src:P.f,alt:"Photo de "+mName(best.c),width:120,height:120});im.style.borderColor=COL(best.c);hero.appendChild(im)}
@@ -1453,12 +1459,12 @@ function mRenderResult(r){
   if(TAGM[best.c])hero.appendChild(el("span",{class:"pill"},TAGM[best.c]));
   if(P){const cr=el("p",{class:"hcr"},"Photo : "+P.a+" · ");cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));hero.appendChild(cr)}
   hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur les "+best.known+" questions où on connaît sa position (sur "+answered.length+" réponses données"+(skipped?" ("+skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""):"")+")."));
-  if(!best.elig)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Aucun candidat n’a de position connue sur au moins un cinquième de tes questions : ce résultat est très incertain."));
-  else if(LOW(best))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ On ne connaît sa position que sur "+best.known+" de tes "+answered.length+" questions : prends ce résultat avec prudence."));
+  if(LOW(best))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ On ne connaît sa position que sur "+best.known+" de tes "+answered.length+" questions : prends ce résultat avec prudence."));
   if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
   const c2=res[1],c3=res[2];
   if(c2&&c2.elig&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
   r.appendChild(hero);
+  }
   const pod=el("section");
   pod.appendChild(el("h2",null,"Ton classement"));
   pod.appendChild(el("p",{class:"hint"},"Ton taux d’accord avec chaque candidat, sur les questions où on connaît sa position (nombre indiqué sous le nom). Ce n’est pas une intention de vote."));
@@ -1476,19 +1482,19 @@ function mRenderResult(r){
   if(lo.length)pod.appendChild(el("p",{class:"note",style:"margin:12px 0 0"},"Pas de score pour "+lo.map(x=>mName(x.c)+" ("+(x.known?x.known+" question"+(x.known>1?"s":""):"aucune position connue")+")").join(", ")+" : on connaît leur position sur trop peu de tes questions pour calculer un taux fiable."+(M.N<30?" Avec plus de questions, ils pourront être classés.":"")));
   r.appendChild(pod);
   mRenderFam(r,res);
-  mRenderThemes(r);
+  mRenderThemes(r,res);
   mRenderAnswers(r,AT);
 
   const det=el("section");
   det.appendChild(el("h2",null,"Le détail par candidat"));
   det.appendChild(el("p",{class:"hint"},"Touche un candidat pour voir où tu es d’accord (écart d’un cran ou moins) et où tu diffères."));
-  res.slice(0,5).concat(res.slice(5)).forEach((x,idx)=>{
+  res.forEach((x,idx)=>{
     const d=el("details",{class:"p"});
-    if(idx===0)d.setAttribute("open","");
+    if(idx===0&&x.elig)d.setAttribute("open","");
     const sm=el("summary");
     sm.appendChild(el("span",{class:"dot",style:"background:"+COL(x.c)}));
     sm.appendChild(el("span",{class:"pn"},mName(x.c)));
-    sm.appendChild(el("span",{class:"pp"},x.known?"d’accord "+x.pct+" % sur "+x.known+" q.":"aucune position connue"));
+    sm.appendChild(el("span",{class:"pp"},!x.known?"aucune position connue":x.elig?"d’accord "+x.pct+" % sur "+x.known+" q.":"non classé · "+x.known+" q."));
     if(TAGM[x.c])sm.appendChild(el("span",{class:"pill"},TAGM[x.c]));
     d.appendChild(sm);
     const b=el("div",{class:"pb"});
@@ -1516,14 +1522,15 @@ function mRenderResult(r){
   act.appendChild(again);
   const cp=el("button",{class:"mbtn"},"Copier mon résultat");
   cp.onclick=()=>{
-    const nice=("Match ton président : "+mName(best.c)+" (d’accord à "+best.pct+" %), puis "+mName(res[1].c)+" ("+res[1].pct+" %) et "+mName(res[2].c)+" ("+res[2].pct+" %) · "+M.N+" questions");
+    const cl=res.filter(x=>x.elig).slice(0,3),nm=x=>mName(x.c)+" ("+x.pct+" %)";
+    const nice="Match ton président : "+(!cl.length?"pas de résultat fiable":mName(cl[0].c)+" (d’accord à "+cl[0].pct+" %)"+(cl.length===2?", puis "+nm(cl[1]):cl.length===3?", puis "+nm(cl[1])+" et "+nm(cl[2]):""))+" · "+M.N+" questions";
     try{navigator.clipboard.writeText(nice).then(()=>{cp.textContent="Copié ✓"},()=>{cp.textContent="Copie impossible ici"})}catch(e){cp.textContent="Copie impossible ici"}
   };
   act.appendChild(cp);
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat le plus proche de toi."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » compte comme une position au milieu de l’échelle ; « Je passe » ne compte pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un cinquième de tes réponses (et au moins 3). En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 12 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }

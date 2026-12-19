@@ -761,3 +761,50 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   pourcentage : une phrase « Pas de score pour X (2 questions), … » sous le
   classement. La mention « peu de données » est retirée du classement (elle
   reste dans l'encadré du n°1 via `LOW`).
+
+## 19 décembre 2026 – Match : audit complet de cohérence et de fiabilité
+
+Relecture de tout le calcul et de l'affichage du résultat, puis simulations
+(scripts dans le scratchpad, non versionnés).
+
+Incohérences trouvées et corrigées :
+- Profil thème par thème : le gagnant d'un thème pouvait être un candidat
+  « non classé » (15 à 29 % des lignes) ou connu sur 1 seule des 3 questions
+  du thème (55 % des thèmes en 30 questions) ; « 100 % · 3 q. » laissait
+  croire à 3 questions. Désormais : seuls les candidats classés, connus sur au
+  moins la moitié des questions du thème ; affichage « 68 % · 2 q. sur 3 ».
+- Carte du haut : si aucun candidat n'est classable (presque tout passé), elle
+  affichait quand même un candidat et un pourcentage alors que le classement
+  disait « pas de score ». Remplacée par « Pas de résultat fiable » + Rejouer.
+- Détail par candidat : plus de pourcentage pour un non-classé (« non classé ·
+  N q. »). « Copier mon résultat » ne cite que des candidats classés.
+  Statistique « Meilleur match » : seulement si le n°1 est classé.
+- `mScore` trie maintenant comme le classement (le taux ajusté `adj` et `K`,
+  devenus inutiles, sont supprimés) ; `mRank` ne fait plus que l'appeler.
+- Texte « Calcul » : précise que « Pas d'avis » compte comme le milieu de
+  l'échelle, et la règle des thèmes.
+
+Contrôles (1 424 parties jouées à l'écran, dont 10 sans candidat classable) :
+carte du haut = n°1, pourcentages du classement et des familles toujours
+décroissants, famille en tête = famille du n°1, aucun pourcentage pour un
+non-classé, ni NaN ni erreur JS. Mobile et ordinateur, clair et sombre.
+
+Fiabilité (joueurs calqués sur un candidat, 30 % de réponses décalées d'un
+cran, 10 % « pas d'avis », 5 % passées ; candidats d'au moins 17 positions) :
+- n°1 = bon candidat : 60 % (10 q.), 84 % (20 q.), 94 % (30 q.) ; dans le top 3 :
+  81 / 97 / 99 % ; bonne famille : 71 / 90 / 96 %.
+- Même n°1 en rejouant (autres questions tirées) : 42 / 73 / 89 %.
+- Candidats peu renseignés quasi introuvables : Hollande (11 positions) 40 %,
+  Polony (10) 35 %, Lalanne (7) 1 %, Riner (5) 0 % en 30 q. Limite des données.
+
+Biais de neutralité mesurés (non corrigés, décision à prendre) :
+- Réponses au hasard : n°1 de 2 % (Dupont-Aignan, 40 positions) à 13-14 %
+  (Villepin 22, Arthaud 17). Cause 1 : un taux calculé sur peu de questions
+  varie plus, donc finit plus souvent en tête. Cause 2 : « Pas d'avis » = milieu
+  de l'échelle avantage les candidats aux positions nuancées (±1) : avec « pas
+  d'avis » partout, Villepin 60 %, Attal 54 %, Dupont-Aignan et Mélenchon 41 %.
+- Variante testée « Pas d'avis ne compte pas (comme passer) » : bon candidat
+  85-87 % / 94-96 % (20 / 30 q.) au lieu de 83 / 93 ; avec 40 % de « pas
+  d'avis », 69 / 84 % au lieu de 59 / 72 ; profils mixtes un peu mieux
+  retrouvés. Le lissage vers 50 % (ancien `adj`) réduirait encore le biais
+  mais rend le pourcentage affiché moins lisible (déjà écarté le 18 décembre).
