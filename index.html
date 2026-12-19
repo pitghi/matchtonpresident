@@ -1465,7 +1465,7 @@ function mRenderResult(r){
   const row=x=>{
     const b=el("div",{class:"bar"});
     const nm=el("span",null,mName(x.c));
-    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},x.known?"sur "+x.known+" question"+(x.known>1?"s":"")+(LOW(x)?" · peu de données":""):"aucune position connue"));
+    nm.appendChild(el("small",{style:"display:block;color:var(--muted);font-size:.72rem;line-height:1.2"},"sur "+x.known+" question"+(x.known>1?"s":"")));
     b.appendChild(nm);
     const t=el("div",{class:"track"});t.appendChild(el("div",{class:"fill",style:"width:"+Math.max(2,x.pct)+"%;background:"+COL(x.c)}));
     b.appendChild(t);b.appendChild(el("span",{style:"text-align:right"},x.known?x.pct+" %":"–"));
@@ -1473,7 +1473,7 @@ function mRenderResult(r){
   };
   res.filter(x=>x.elig).forEach(row);
   const lo=res.filter(x=>!x.elig);
-  if(lo.length){pod.appendChild(el("div",{class:"th",style:"margin:14px 0 4px"},"Non classés : positions trop peu connues"));pod.appendChild(el("p",{class:"hint",style:"margin:0 0 6px"},"On connaît leur position sur trop peu de tes questions : leur taux d’accord est donné à titre indicatif."));lo.forEach(row)}
+  if(lo.length)pod.appendChild(el("p",{class:"note",style:"margin:12px 0 0"},"Pas de score pour "+lo.map(x=>mName(x.c)+" ("+(x.known?x.known+" question"+(x.known>1?"s":""):"aucune position connue")+")").join(", ")+" : on connaît leur position sur trop peu de tes questions pour calculer un taux fiable."+(M.N<30?" Avec plus de questions, ils pourront être classés.":"")));
   r.appendChild(pod);
   mRenderFam(r,res);
   mRenderThemes(r);

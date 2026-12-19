@@ -756,3 +756,8 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   que celles du dessus. Elle n'a plus de barre : mention « Pas assez de
   données pour : … ». L'ordre des familles suit toujours le pourcentage
   (vérifié sur 3 000 parties).
+- Suite : « Non classés » avec un pourcentage (Villepin 68 % sur 2 questions)
+  jugé bizarre. Les candidats non classables n'ont plus de barre ni de
+  pourcentage : une phrase « Pas de score pour X (2 questions), … » sous le
+  classement. La mention « peu de données » est retirée du classement (elle
+  reste dans l'encadré du n°1 via `LOW`).
