@@ -938,3 +938,48 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
     aucune en sécurité, Europe, institutions ni écologie).
 - Contrôles d'affichage (1 418 parties jouées à l'écran) : aucune anomalie,
   aucun classé connu sur moins d'un tiers des réponses.
+
+## 19 décembre 2026 – Match : positions d'Arthaud complétées (Lutte ouvrière)
+
+- Pour compenser le nouveau seuil, positions d'Arthaud lues sur le site de
+  Lutte ouvrière (www.lutte-ouvriere.org, autorisé par l'utilisateur) :
+  brochure de campagne « Présidentielle 2027 » (juin 2026) et éditorial
+  signé Nathalie Arthaud « Le Pen : une préférence… patronale » (7 décembre
+  2026). Seulement ce qui est dit explicitement. 19 → 29 positions :
+  - impôts de production en baisse (-2) : dénonce les baisses d'impôts des
+    grands groupes et la promesse de Le Pen de « baisser encore les impôts
+    des entreprises » ;
+  - suspendre le libre-échange et surtaxer les importations (-2) : chapitre
+    « Contre le protectionnisme » (« ne protège ni l'emploi ni les
+    salaires ») ;
+  - limiter l'indemnisation du chômage (-2) : dénonce la volonté de
+    « réduire les indemnités des chômeurs » ;
+  - baisser les cotisations pour augmenter le net (-2) : reproche à Le Pen
+    de financer les hausses de salaire par des baisses de cotisations ;
+  - jours de carence (-2), âge de départ à 65 ans (-2) : dénonce « de
+    nouveaux jours de carence » et le recul de l'âge de départ ;
+  - retraite à 60 ans (1) : reproche à Le Pen d'avoir renoncé à « la
+    retraite à 60 ou 62 ans » (pas de revendication chiffrée, d'où 1) ;
+  - capitalisation (-2), durée de cotisation allongée (-2) : dénonce la
+    capitalisation et les « 40 à 42 annuités » du projet de Le Pen ;
+  - expulsion systématique des étrangers condamnés (-2) : « À bas les
+    barbelés, les traques, les expulsions ! ».
+- Non retenus faute de texte explicite : retraite anticipée (pénibilité),
+  droit du sol, OTAN, sortie de l'UE, institutions, nucléaire, école. La
+  recherche du site renvoie une erreur 403 (non contournée).
+- Fiche Programmes d'Arthaud : économie et retraites complétées, note et
+  sources (brochure, éditorial).
+- Simulations avec le seuil d'un tiers et ces positions :
+  - joueurs calqués sur un candidat (≥ 17 positions) : bon n°1 65 / 88 /
+    95 % (10 / 20 / 30 q.), contre 62 / 87 / 96 % avant le changement de
+    seuil ; Arthaud retrouvée 78 / 94 / 99 % ; Villepin 46 / 68 / 78 %
+    (contre 44 / 81 / 94 %) ; Hollande et Polony quasi jamais classés en
+    30 questions ;
+  - même n°1 en rejouant : 47 / 79 / 91 % (inchangé) ;
+  - réponses au hasard : n°1 connu sur moins d'un tiers des réponses 0 %
+    (28-30 % avant) ;
+  - positions inconnues imaginées d'après les voisins : écart moyen au vrai
+    plus proche 6,1 points en 30 q. avec l'ancien seuil comme avec le
+    nouveau.
+- Contrôles : 1 411 parties jouées à l'écran sans anomalie ; aucune erreur
+  JS ; mobile et ordinateur, clair et sombre.

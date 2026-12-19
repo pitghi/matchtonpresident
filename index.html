@@ -749,13 +749,13 @@ function render2(){
 const TH=[["eco","Économie","Économie et fiscalité"],["ret","Retraites","Retraites"],["imm","Immigration et sécurité","Immigration et sécurité"],["eur","Europe et institutions","Europe et institutions"],["soc","Santé et école","Santé et école"]];
 const PROG={
  arthaud:{p:"Lutte ouvrière",st:"Candidate déclarée",
-  t:{eco:["Smic à 2 200 €, salaires et pensions indexés sur l’inflation","Interdiction des licenciements ; réduction du temps de travail sans baisse de salaire si le travail diminue","Expropriation sans indemnité des actionnaires, en commençant par le pétrole et l’industrie d’armement","Suppression de la TVA : l’impôt reposerait sur les profits et les plus riches","Embauches massives dans les hôpitaux, les Ehpad, l’éducation et les transports"],
-     ret:["Hausse des retraites et indexation sur l’inflation (pas d’autre détail)"],
-     imm:["Régularisation de tous les sans-papiers, liberté de circulation et d’installation","Droit de vote pour les travailleurs immigrés"],
+  t:{eco:["Smic à 2 200 €, salaires et pensions indexés sur l’inflation","Interdiction des licenciements ; réduction du temps de travail sans baisse de salaire si le travail diminue","Expropriation sans indemnité des actionnaires, en commençant par le pétrole et l’industrie d’armement","Suppression de la TVA : l’impôt reposerait sur les profits et les plus riches","Embauches massives dans les hôpitaux, les Ehpad, l’éducation et les transports","Contre les baisses d’impôts et de cotisations des entreprises, la baisse des indemnités chômage et de nouveaux jours de carence","Contre le protectionnisme, qui ne protège selon elle ni l’emploi ni les salaires"],
+     ret:["Hausse des retraites et indexation sur l’inflation","Contre le recul de l’âge de départ, l’allongement de la durée de cotisation et la capitalisation ; elle reproche à Le Pen d’avoir renoncé à la retraite à 60 ou 62 ans"],
+     imm:["Régularisation de tous les sans-papiers, liberté de circulation et d’installation, fin des expulsions","Droit de vote pour les travailleurs immigrés"],
      eur:["Retrait des troupes françaises d’Afrique","Contrôle des travailleurs sur les comptes des entreprises d’armement"],
      soc:["Réouverture des maternités, cliniques et centres de santé de proximité fermés","Levée des brevets sur les vaccins, dépénalisation du cannabis, suicide assisté encadré"]},
-  note:"Mesures relevées par Votons 2027 d’après le dépliant de Lutte ouvrière de novembre 2026 (pas de date de mise à jour sur la page).",
-  src:[["Votons 2027","https://votons-2027.fr/candidats/arthaud/programme"]]},
+  note:"Mesures relevées par Votons 2027 d’après le dépliant de Lutte ouvrière de novembre 2026 (pas de date de mise à jour sur la page), complétées par la brochure de campagne de Lutte ouvrière (juin 2026) et l’éditorial signé par Nathalie Arthaud le 7 décembre 2026.",
+  src:[["Votons 2027","https://votons-2027.fr/candidats/arthaud/programme"],["Brochure de campagne (Lutte ouvrière, juin 2026)","https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"],["Éditorial « Le Pen : une préférence… patronale » (7 décembre 2026)","https://www.lutte-ouvriere.org/portail/editoriaux/pen-preference-patronale-210457.html"]]},
  attal:{p:"Renaissance",st:"Candidat déclaré",
   t:{eco:["Équilibre des finances publiques en 10 ans (déficit sous 3 % avant 2032, 0 % en 2037)","120 à 150 Md€ d’économies sans hausse d’impôts, dont deux tiers sur les dépenses sociales","Année blanche des prestations sociales dès 2028 (petites retraites épargnées)","Plan de départs volontaires visant 100 000 postes de fonctionnaires (hors Éducation, Armées, Justice, Intérieur)"],
      ret:["Réforme des retraites, des arrêts maladie et de l’assurance-chômage à mener rapidement (sans détail chiffré)"],
@@ -1056,7 +1056,7 @@ const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret"
 // p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
 const QS=[
  {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-2,at:-1,ze:-2,vi:2}},
- {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1,at:2,du:1,la:1}},
+ {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1,at:2,du:1,la:1,ar:-2}},
  {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:2,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1,ze:2,du:1}},
  {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-2,to:-1,vi:-1,gl:-1}},
  {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2,vi:1,li:1}},
@@ -1066,18 +1066,18 @@ const QS=[
  {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2,re:-1,po:2,du:-1}},
  {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1,la:2,ar:2}},
  {th:"eco",q:"L’État doit nationaliser les grandes banques.",p:{ro:2,ar:2,li:-1}},
- {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:2,at:1,gl:1,ro:1}},
+ {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:2,at:1,gl:1,ro:1,ar:-2}},
 
- {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2,gl:-2}},
+ {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2,gl:-2,ar:-2}},
  {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1}},
- {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:2,ze:1,vi:1,at:2,po:1,ph:2}},
- {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1,me:-2}},
+ {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:2,ze:1,vi:1,at:2,po:1,ph:2,ar:-2}},
+ {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1,me:-2,ar:-2}},
 
- {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2,at:-1,gl:-1,du:-2}},
- {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1,du:-1}},
- {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2}},
+ {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2,at:-1,gl:-1,du:-2,ar:-2}},
+ {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1,du:-1,ar:1}},
+ {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2,ar:-2}},
  {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1,po:-1,du:2}},
- {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2,re:1}},
+ {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2,re:1,ar:-2}},
  {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1,ph:1,re:1}},
 
  {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2,ze:2,re:2,me:-2,du:2,ph:2,li:2}},
@@ -1092,7 +1092,7 @@ const QS=[
  {th:"sec",q:"Il faut construire des dizaines de milliers de places de prison supplémentaires.",p:{ph:2,lp:2,to:-1,at:1,gl:-1,du:2}},
  {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-2,to:-1}},
  {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:1,at:1}},
- {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2,du:2,ph:1,li:1}},
+ {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2,du:2,ph:1,li:1,ar:-2}},
  {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2,at:1,me:1,du:2,li:2}},
 
  {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2,po:-1,la:2}},
