@@ -666,3 +666,15 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   Hollande 5,5, Polony 4,8, Lalanne 3,7, Riner 2,1 ; Le Pen 14,9, Zemmour
   14,1, Glucksmann 13,6, Attal 13,2. À faire : compléter les positions
   manquantes (`QS[...].p`) depuis les programmes, surtout Arthaud.
+
+## 19 décembre 2026 – Match : Mélenchon et le RIC
+
+- Signalé : à la question RIC, un joueur « très d'accord » ne voyait pas
+  Mélenchon parmi les plus proches. Sa position était codée « d'accord » (1)
+  alors que le RIC (révocatoire, législatif, abrogatoire et constituant) est
+  une mesure phare de son programme (`prog/melenchon.json`, « 6e République »).
+  Passée à « très d'accord » (2). Villepin et Roussel restent à 1 (le RIC
+  n'apparaît pas dans leurs programmes).
+- Rappel du fonctionnement : sous chaque réponse, seuls les candidats au plus
+  petit écart sont affichés ; un candidat à un cran disparaît dès qu'un autre
+  a exactement le même avis.
