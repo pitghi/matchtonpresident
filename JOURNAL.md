@@ -1109,3 +1109,120 @@ Biais de neutralité mesurés (non corrigés, décision à prendre) :
   « Thèmes » ».
 - Contrôles : aucune erreur JS, mobile sombre et ordinateur clair, pas de
   débordement horizontal.
+
+## 20 décembre 2026 – Mise à jour quotidienne (sondages, programmes, quiz)
+
+Sondages (A) :
+- Nouvelle vague Ifop (1er tour, hypothèse principale), terrain du 14 au
+  16 décembre, pour LCI, Le Figaro et Sud Radio, 1 605 inscrits : Le Pen
+  31,5, Mélenchon 19, Lisnard 17, Glucksmann 11,5, Philippe 6, Attal 3,
+  Retailleau 2,5, Zemmour 2,5, Roussel 2, Villepin 1,5, Dupont-Aignan 1,
+  Polony 1, Riner 1, Arthaud 0,5. Sources : fiche sondax.fr et liste
+  Wikipédia (le PDF de l'Ifop et celui de Sud Radio sont bloqués par le
+  réseau de la tâche).
+- Duels ajoutés (part de Le Pen, sauf Philippe – Mélenchon) :
+  - Ifop 16 déc. : Mélenchon 66, Glucksmann 55, Philippe 57, Lisnard 51 ;
+  - OpinionWay pour CNews, 14-15 déc., 1 001 inscrits (notice de la
+    Commission n° 10433 : échantillon de 1 001 inscrits issu de 1 032
+    personnes) : Mélenchon 68, Glucksmann 55, Lisnard 49 ;
+  - YouGov pour Le HuffPost, 9-15 déc., 1 045 inscrits (notice n° 10436) :
+    Mélenchon 67, Glucksmann 56, Philippe 58, Lisnard 53, Attal 60 ;
+    Philippe 62 face à Mélenchon ;
+  - Toluna Harris Interactive pour M6, RTL et L'Express, 15-17 déc.,
+    2 059 personnes : Mélenchon 66, Lisnard 50. Source : liste Wikipédia
+    (sondax.fr n'affiche pas de second tour pour ce sondage ; titre RTL :
+    « les candidats au coude-à-coude pour le second tour »).
+- Fiches META ajoutées pour ces 4 sondages (aucun sondage sans fiche,
+  vérifié). OpinionWay du 9 déc. et Ipsos du 3 déc. : pas de duel, rien à
+  ajouter (R1 ne suit que l'Ifop).
+- Moyenne franceinfo : « au 11 décembre 2026, calculée à partir de 47
+  sondages » (page consultée le 20 décembre) : Le Pen 32,6, Lisnard 19,3,
+  Mélenchon 18,4, Glucksmann 12,5, Philippe 9, Attal, Retailleau et
+  Zemmour 3,4, Villepin 2,3, Dupont-Aignan et Roussel 2, Tondelier 1,7,
+  Polony 1,2, Riner 1, Arthaud 0,8. Hollande (8 %, quelques hypothèses)
+  n'est pas affiché, ce que dit désormais le texte. « Mis à jour le
+  20 décembre 2026 ».
+
+Programmes (B) :
+- Attal : maintient sa candidature après l'abandon de la primaire (LCP,
+  14 décembre, d'après Le Figaro).
+- Glucksmann : soutien de Bernard Cazeneuve (LCP, 18 décembre).
+- Lisnard : fiche complétée d'après le récapitulatif LCP du 14 décembre
+  (mesures « déjà annoncées », programme officiel pas encore présenté) :
+  450 000 postes d'agents en moins, −3 points de CSG pour les actifs,
+  sortie des 35 heures, contrat unique, suppression C3S et CVAE,
+  capitalisation obligatoire, prestations non contributives après dix ans
+  de résidence (cinq ans dans le programme relevé par Votons), 20 000
+  places de prison, majorité pénale à 16 ans.
+- Zemmour, Retailleau, Philippe : prisons et justice d'après les
+  entretiens franceinfo « Nos services publics » du 12 novembre 2026 ;
+  Philippe : aides aux étrangers alignées sur la moyenne européenne (site
+  de campagne). Polony : communiqué du 27 octobre sur les EPR2. Hollande :
+  resserrement du regroupement familial (livre Unir, franceinfo 27 août).
+- « Programmes mis à jour le 20 décembre 2026 ».
+- Non retenus faute de source lisible : Pigasse renonce et soutient
+  Mélenchon (L'Opinion, Nouvel Obs, titres seulement) ; Cour de cassation
+  et QPC de Le Pen (Club des juristes, bloqué) ; parrainages de Polony
+  (chiffre déclaré) ; 74 engagements d'Attal (livret non trouvé).
+
+Réalisme (C) : rien de nouveau lisible. Institut Montaigne : chiffrage
+toujours annoncé pour le 1er trimestre 2027. Avis du HCFP sur le budget
+2027 (Public Sénat, bloqué) et article du HuffPost sur les agences de
+Lisnard non lus : repère de 0,4 point inchangé.
+
+Quiz (D bis et D ter), 15 positions changées :
+- D bis (programmes complets de `prog/`) : aucune correction retenue.
+  Mélenchon, banques : « faire passer certaines banques de détail sous
+  contrôle public » pourrait valoir 1, mais franceinfo (12 nov.) écrit
+  qu'il « évacue toute nationalisation des banques » : dans le doute,
+  position laissée absente.
+- Lisnard (LCP, 14 déc.) : 35 heures 1 → 2 (« sortie du carcan rigide des
+  35 heures »), quotas 1 → 2 (« immigration choisie par quota »),
+  expulsion des étrangers condamnés 1 → 2 (« expulsion systématique des
+  délinquants étrangers »), places de prison absent → 1 (20 000 places).
+- Zemmour (franceinfo, 12 nov.) : fonctionnaires → 2 (« ne pas renouveler
+  800 000 emplois »), peines planchers → 2, places de prison → 2
+  (« 100 000 places de prison en préfabriqué » ; le direct dit 200 000).
+- Retailleau (franceinfo, 12 nov.) : places de prison → 2 (40 000),
+  magistrats → 1 (« un peu moins de 2 milliards » pour en recruter, sans
+  nombre).
+- Philippe : magistrats → 1 (« pas suffisamment de procureurs, pas
+  suffisamment de juges », franceinfo 12 nov.) ; aides réservées → 1
+  (aides des étrangers alignées sur la moyenne européenne : une
+  restriction, pas une réservation).
+- Polony : nouveaux réacteurs → 2 (EPR2 « une infrastructure
+  indispensable », communiqué du 27 octobre). Sortie du nucléaire non
+  retenue (pas dit explicitement).
+- Hollande : regroupement familial → 1 (« resserrement des règles »).
+- Positions : Lisnard 39, Zemmour 31, Philippe 34, Retailleau 33, Polony
+  12, Hollande 12 ; Riner (5) et Lalanne (8) inchangés.
+- Sources lues sans résultat (D ter) : pages thématiques de Votons pour
+  Polony, Lalanne, Hollande (aucune page), Riner (« programme à venir »),
+  Villepin, Philippe, Attal, Retailleau (santé vide), Arthaud, Zemmour ;
+  npolony.fr (projet, mesures, médecin, carburants, communiqués) ;
+  dieudolalanne2027.com (27 mesures déjà exploitées) ; edouardphilippe.fr
+  (santé du 30 novembre : rien sur les 4 questions) ; LCP et franceinfo
+  sur Riner (10, 13, 25 et 29 novembre). Arthaud : discours du 14 février
+  2026, rien de net sur l'Europe. Zemmour, institutions : rien après 2022.
+- Fiche du Match : « résumé des programmes au 20 décembre 2026 ».
+
+Sources et chiffres (E) :
+- Source ajoutée à la question 17 (retraite à 60 ans : 1983, 2010, 2023 ;
+  Wikipédia « Retraite en France »). 37 questions sur 60 ont une source.
+- Chiffres non revérifiés : insee.fr, justice.gouv.fr, senat.fr,
+  vie-publique.fr, service-public.fr, ofpra, legifrance, ccomptes.fr,
+  rte-france.com sont bloqués par le réseau de la tâche. Pistes vues dans
+  des résumés de recherche, à confirmer : prisons au 1er novembre 2026
+  (91 511 détenus, 63 434 places, 144,3 %) ; dette fin septembre 2026
+  (3 631 Md€, 119,6 % du PIB, Insee du 18 décembre) ; nucléaire 68,1 % de
+  la production en 2025 (RTE) ; AME 454 111 bénéficiaires en 2025 (Sénat).
+  Aucun chiffre modifié sans lecture de la source.
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS
+sur les 5 vues, mobile et ordinateur, clair et sombre, sans débordement ;
+360 parties jouées à l'écran (10, 20, 30 questions) sans anomalie ;
+joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1
+94,8 % en 30 questions. CNAME inchangé.
+
+Branche non fusionnée signalée : `claude/funny-bell-nn5buf` (19 décembre,
+analyse seulement dans le journal, basée sur un ancien `main`).
