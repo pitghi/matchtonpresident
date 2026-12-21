@@ -1388,3 +1388,37 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   1280 px, clair et sombre).
 - La tâche quotidienne applique désormais cette méthode (interviews, presse,
   tribunes, blogs et publications des candidats).
+
+## 21 décembre 2026 – Match : deuxième passe de recherche, candidats peu renseignés
+
+- Question de l'utilisateur : rien sur Arthaud, Roussel et les autres ? Les
+  premières recherches groupaient trop de sujets par requête. Refaites sujet
+  par sujet, avec 14 sites de plus autorisés (PCF, Assemblée nationale, sites
+  de Riner et d'Arthaud, Sud Radio, Public Sénat, L'Info durable, etc.).
+- 7 positions nouvelles, 457 → 464 sur 960 : Hollande 12 → 15, Polony
+  12 → 14, Roussel 31 → 32, Attal 31 → 32.
+  - Présomption de légitime défense des policiers, scrutin n° 7987 du
+    7 juillet 2026 : Attal 2 (pour), Hollande −2 (contre). Le Pen, déjà à 2,
+    a voté pour.
+  - Hollande (débat Terra Nova, 22 juin 2026) : nouveaux réacteurs 1 (« pas
+    tous, mais au moins deux ou quatre »), sortie du nucléaire −2.
+  - Polony (Sud Radio, 15 septembre 2026) : expulsion des étrangers
+    condamnés 1, sortie du nucléaire −2.
+  - Roussel (université d'été du PCF, août 2026) : capitalisation −2.
+- `PREUVES` accepte un 3e élément à 1 : la preuve est un vote nominatif, et
+  s'affiche « Vote : … » au lieu de « Extrait : « … » ».
+- Lus sans résultat : programme, brochure de juin 2026 et dépliant de novembre
+  2026 d'Arthaud, discours LO de septembre 2025 et mai 2026 ; toutes les pages
+  de riner2027.fr (grands axes sans mesure) ; 258 propositions et entretien
+  LCP de Villepin ; ÉlyséeScope (fiches génériques, à ne pas utiliser).
+- Non retenus : Roussel, prisons, sursis et Europe fédérale (sujets voisins) ;
+  Roussel, uniforme (2023) ; Arthaud, salaires des enseignants (entretien de
+  2017) et nucléaire (2022, refuse de trancher) ; Polony, budget et défense de
+  l'UE ; Hollande, droit du sol (cosigne un amendement limité à Mayotte).
+- Votes : seuls les titres des textes ont été parcourus (10 506 scrutins), pas
+  le contenu des amendements. Piste pour Hollande, Attal et Le Pen.
+- Simulations : bon n°1 69,6 → 71,7 / 74,5 → 76,6 / 74,9 → 76,1 % en
+  10 / 20 / 30 questions ; avec des réponses au hasard, le n°1 change dans 5 à
+  7 % des parties, aucun candidat ne bouge de plus de 2 points. Test habituel
+  97,3 %. 330 parties sans anomalie, 26 preuves affichées, pas d'erreur JS ni
+  de débordement (320, 393, 1280 px, clair et sombre).

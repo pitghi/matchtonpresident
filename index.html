@@ -1086,7 +1086,7 @@ const QS=[
 
  {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2,at:-1,gl:-2,du:-2,ar:-2,vi:-1,ze:2}},
  {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1,du:-1,ar:1,ze:-2}},
- {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2,ar:-2}},
+ {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2,ar:-2,ro:-2}},
  {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1,po:-1,du:2,lp:1}},
  {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2,re:1,ar:-2,vi:1,ze:1}},
  {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1,ph:1,re:1,at:1}},
@@ -1101,9 +1101,9 @@ const QS=[
 
  {th:"sec",q:"Il faut rétablir les peines planchers.",p:{ph:2,lp:2,to:-1,po:2,du:2,li:2,ze:2}},
  {th:"sec",q:"Il faut construire des dizaines de milliers de places de prison supplémentaires.",p:{ph:2,lp:2,to:-1,at:1,gl:-1,du:2,me:-1,li:1,ze:2,re:2}},
- {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-2,to:-1}},
+ {th:"sec",q:"Les policiers doivent bénéficier d’une présomption de légitime défense.",p:{lp:2,du:2,me:-2,to:-1,at:2,ho:-2}},
  {th:"sec",q:"Il faut instaurer une perpétuité réelle, sans aménagement de peine possible.",p:{du:2,lp:2,at:1}},
- {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2,du:2,ph:2,li:2,ar:-2,vi:1}},
+ {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2,du:2,ph:2,li:2,ar:-2,vi:1,po:1}},
  {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2,at:1,me:1,du:2,li:2,lp:2,gl:1,re:1,ph:1}},
 
  {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2,po:-1,la:2,at:-2,ph:-2}},
@@ -1131,13 +1131,13 @@ const QS=[
  {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2,po:2,li:2,re:2,vi:1,ph:1,at:1}},
  {th:"ecole",q:"Il faut instaurer un service civique obligatoire pour les jeunes.",p:{gl:2,me:2,du:2,ph:2}},
 
- {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1,at:2,gl:2,re:2,li:2,po:2}},
+ {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1,at:2,gl:2,re:2,li:2,po:2,ho:1}},
  {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2,ze:1,vi:-1,gl:-2,re:2,li:1}},
- {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2,at:-2,gl:-2,re:-2,li:-2,lp:-2}},
+ {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2,at:-2,gl:-2,re:-2,li:-2,lp:-2,ho:-2,po:-2}},
  {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1,ze:-1,vi:1,ro:1}}
 ];
 // Positions qui ne viennent pas des fiches Programmes (ou corrigées depuis) : une preuve chacune, affichée dans le résultat.
-// PSRC : source, date, adresse. PREUVES : « numéro de question-candidat » (numéro = rang dans QS, à partir de 0) : [source, citation].
+// PSRC : source, date, adresse. PREUVES : « numéro de question-candidat » (numéro = rang dans QS, à partir de 0) : [source, citation], ou [source, vote, 1] pour un vote nominatif.
 const PSRC={
  parc:["LCP","26 octobre 2026","https://lcp.fr/actualites/parcoursup-suppression-remplacement-reforme-ce-que-proposent-les-candidats-a-la"],
  lci:["Débat LCI, résumé par LCP","16 novembre 2026","https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"],
@@ -1152,7 +1152,11 @@ const PSRC={
  pref:["Conférence de presse, LCP","18 novembre 2026","https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"],
  secu:["LCP","10 décembre 2026","https://lcp.fr/actualites/presidentielle-2027-david-lisnard-veut-il-ou-non-privatiser-la-securite-sociale-446580"],
  vat:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/attal/programme/europe"],
- vmeu:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/melenchon/programme/europe"]
+ vmeu:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/melenchon/programme/europe"],
+ capi:["Discours de l’université d’été du PCF","août 2026","https://www.pcf.fr/ue_26_discours_fr"],
+ vld:["Assemblée nationale, scrutin n° 7987","7 juillet 2026","https://www.assemblee-nationale.fr/dyn/17/scrutins/7987"],
+ sud:["Interview sur Sud Radio","15 septembre 2026","https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique"],
+ terra:["Débat Terra Nova, résumé par L’Info durable","22 juin 2026","https://www.linfodurable.fr/debat-sur-le-nucleaire-et-les-energies-renouvelables-au-sein-de-la-gauche-progressiste-57240"]
 };
 const PREUVES={
  "8-ph":["afp","Je pense au contraire qu’il faut permettre la transmission du patrimoine beaucoup plus vite et beaucoup plus tôt"],
@@ -1173,7 +1177,14 @@ const PREUVES={
  "53-gl":["parc","le supprimer pour le remplacer"],
  "53-lp":["parc","Marine Le Pen réformera Parcoursup"],
  "53-re":["parc","Je pense qu’il faut une nouvelle plateforme"],
- "58-lp":["nuc","elle soutient l’énergie nucléaire de longue date"]
+ "58-lp":["nuc","elle soutient l’énergie nucléaire de longue date"],
+ "18-ro":["capi","C’est laisser la finance gagner de l’argent sur le dos des retraités et de leurs cotisations"],
+ "31-at":["vld","a voté pour la proposition de loi « visant à reconnaître une présomption de légitime défense pour les forces de l’ordre »",1],
+ "31-ho":["vld","a voté contre la proposition de loi « visant à reconnaître une présomption de légitime défense pour les forces de l’ordre »",1],
+ "33-po":["sud","ceux qui enfreignent les règles doivent être punis et on doit les inviter à quitter le territoire quand ils ne sont pas des Français"],
+ "56-ho":["terra","faire en sorte que les prochains EPR, pas tous, mais au moins deux ou quatre d’entre eux puissent être menés à bien"],
+ "58-ho":["terra","Nous avons besoin de faire monter nucléaire et énergies renouvelables en même temps"],
+ "58-po":["sud","on met en place une véritable politique urgente de défense du nucléaire"]
 };
 QS.forEach((x,i)=>{x.id=i;const p={},s={};for(const k in x.p){p[MK[k]]=x.p[k];s[MK[k]]=PREUVES[i+"-"+k]}x.p=p;x.src=s});
 
@@ -1629,7 +1640,7 @@ function mRenderResult(r){
         li.appendChild(el("span",{class:"pp"},"Toi : "+LAB[it.a.u+2].toLowerCase()+" · Sa position : "+LABP[it.p+2]));
         const pr=QS[it.a.id].src[x.c];
         if(pr){
-          const [t,date,url]=PSRC[pr[0]],s=el("div",{class:"prv"},"Extrait : « "+pr[1]+" »");
+          const [t,date,url]=PSRC[pr[0]],s=el("div",{class:"prv"},pr[2]?"Vote : "+pr[1]:"Extrait : « "+pr[1]+" »");
           s.appendChild(el("a",{href:url,target:"_blank",rel:"noopener noreferrer"},t+", "+date));
           li.appendChild(s);
         }
