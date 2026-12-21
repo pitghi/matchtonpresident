@@ -12,6 +12,13 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   avec un encart « Réalisme du programme », et le jeu « Match ton président ».
 - Données arrêtées au 13 décembre 2026 (programmes au 12 décembre).
 
+## 21 décembre 2026 – Export GoatCounter : nouvel essai automatique
+
+- L'API GoatCounter a renvoyé deux fois un 404 passager (18 et 21 déc.),
+  réussi au deuxième essai. `get()` réessaie maintenant jusqu'à 4 fois
+  (pauses de 5, 10, 15 s) sur 404, 429, 5xx et erreurs réseau ; les autres
+  erreurs (401, 403…) s'arrêtent tout de suite.
+
 ## 16 décembre 2026 – Mise en ligne
 
 - Dépôt GitHub `pitghi/matchtonpresident`, branche `main`.

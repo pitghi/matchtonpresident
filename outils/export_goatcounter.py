@@ -5,7 +5,7 @@ et écrit un JSON {rows, meta} : une ligne par jour et par chemin ou événement
 La clé d'API n'est pas dans ce fichier : le proxy de la session l'ajoute.
 Usage : python3 -I outils/export_goatcounter.py <sortie.json> [jours]
 """
-import json, sys, datetime, urllib.request, urllib.parse
+import json, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 
 API = "https://matchtonpresident.goatcounter.com/api/v0/stats/hits"
 out = sys.argv[1]
@@ -14,11 +14,20 @@ today = datetime.datetime.now(datetime.timezone.utc).date()
 start = today - datetime.timedelta(days=days - 1)
 end = today + datetime.timedelta(days=1)  # l'API exclut le jour de fin : on va jusqu'à demain pour inclure aujourd'hui
 
-def get(params):
+def get(params, essais=4):
     url = API + "?" + urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(url, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for i in range(essais):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            # L'API renvoie parfois un 404 passager : on réessaie avant d'abandonner.
+            code = getattr(e, "code", None)
+            if i == essais - 1 or (code is not None and code not in (404, 429) and code < 500):
+                raise
+            print(f"Essai {i + 1} échoué ({e}), nouvel essai dans {5 * (i + 1)} s", file=sys.stderr)
+            time.sleep(5 * (i + 1))
 
 hits, seen = [], []
 while True:
