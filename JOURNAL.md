@@ -1342,10 +1342,21 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   mots du candidat, articles qui le rapportent clairement ; la position du
   parti ne suffit pas ; rien avant 2024 sauf position constante ; la plus
   récente l'emporte ; pas de déduction ; dans le doute, rien.
-- 27 positions nouvelles et 2 corrections : 440 → 467 positions connues sur
-  960. Attal 28 → 31, Glucksmann 32 → 34, Hollande 12 → 13, Le Pen 34 → 40,
-  Lisnard 39 → 40, Mélenchon 41 → 44, Philippe 34 → 40, Retailleau 33 → 37,
-  Zemmour 33 → 34.
+- 17 positions nouvelles et 2 corrections : 440 → 457 positions connues sur
+  960. Attal 28 → 31, Glucksmann 32 → 33, Le Pen 34 → 37, Lisnard 39 → 40,
+  Mélenchon 41 → 42, Philippe 34 → 38, Retailleau 33 → 36, Zemmour 33 → 34.
+- 10 autres positions, d'abord ajoutées, ont été retirées avant la mise en
+  ligne (choix de l'utilisateur) car la source ne répond pas vraiment à la
+  question. À ne pas remettre sans déclaration claire :
+  - déduites : Le Pen, durée de cotisation (« 40 à 42 années ») ; Philippe,
+    ISF (« aucun impôt » nouveau) et assurance maladie (« pas casser la
+    Sécurité sociale ») ; Mélenchon, impôts de production (remplacer la CVAE)
+    et heures supplémentaires (les majorer, cotisations incluses) ;
+  - partielles : Retailleau, RIC (parle du référendum partagé) ; Glucksmann,
+    allocation unique (rien sur le plafond) ; Hollande, proportionnelle
+    (sans dire « intégrale ») ;
+  - programme du RN seulement : Le Pen, regroupement familial et effectifs
+    des classes.
 - Corrections, Glucksmann : supprimer Parcoursup −1 → 2 (« le supprimer pour
   le remplacer », TF1, 26 octobre) ; RIC 1 → 2 (le généraliser, 6 décembre).
 - Chaque ajout a sa preuve dans `index.html` : `PSRC` (source, date, lien) et
@@ -1353,8 +1364,8 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   s'affiche dans le résultat, onglet « Par candidat ». Les positions plus
   anciennes n'ont pas de preuve affichée. Ne pas réordonner `QS` sans
   renuméroter `PREUVES`.
-- Rien de nouveau, malgré la recherche, pour Arthaud, Dupont-Aignan, Lalanne,
-  Polony, Riner, Roussel et Villepin.
+- Rien de nouveau, malgré la recherche, pour Arthaud, Dupont-Aignan, Hollande,
+  Lalanne, Polony, Riner, Roussel et Villepin.
 - Non retenus : OTAN (Philippe : position seulement rapportée par Le Pen),
   capitalisation (Glucksmann : dit sa fierté de la répartition sans rejeter
   la capitalisation), RIC (Attal, Philippe : référendums annuels non
@@ -1367,9 +1378,13 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   Le Monde, Institut Montaigne. La demande d'ajout a été rejetée par le
   service. Aucun vote nominatif n'a donc été utilisé.
 - Simulations (mêmes questions et réponses avant et après) : joueurs calqués
-  sur un candidat, bon n°1 68,4 → 70,4 / 74,1 → 74,6 / 74,8 → 74,9 % en
+  sur un candidat, bon n°1 68,4 → 69,6 / 74,1 → 74,5 / 74,8 → 74,9 % en
   10 / 20 / 30 questions (16 candidats, Riner et Lalanne jamais classés).
-  Avec des réponses au hasard, le n°1 change dans 19 à 24 % des parties ;
-  Le Pen première 6,2 → 3,7 % en 30 questions, Villepin 15,5 → 16,7 %.
-- Contrôles Chromium : 29 preuves affichées, liens de 44 px, pas d'erreur JS
-  ni de débordement (320, 393 et 1280 px, clair et sombre).
+  Avec des réponses au hasard, le n°1 change dans 15 à 21 % des parties ;
+  Le Pen première 6,2 → 5,3 % en 30 questions, Villepin 15,5 → 16,2 %.
+  Test habituel (≥ 17 positions, 30 % décalées, 30 questions) : 97,6 %.
+- Contrôles Chromium : 330 parties simulées sans anomalie, 19 preuves
+  affichées, liens de 44 px, pas d'erreur JS ni de débordement (320, 393 et
+  1280 px, clair et sombre).
+- La tâche quotidienne applique désormais cette méthode (interviews, presse,
+  tribunes, blogs et publications des candidats).
