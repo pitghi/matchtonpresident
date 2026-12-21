@@ -185,6 +185,8 @@ html.pmopen{overflow:hidden}
 .th{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px}
 .pb ul{margin:0;padding-left:18px;font-size:.86rem}
 .pb li{margin:2px 0}
+.prv{font-size:.76rem;color:var(--muted);margin:3px 0 0;overflow-wrap:anywhere}
+.prv a{display:flex;align-items:center;min-height:44px;width:fit-content}
 .src{font-size:.76rem;color:var(--muted);margin:10px 0 0}
 .src a{color:inherit}
 .upd{font-size:.84rem;margin:0 0 4px}
@@ -497,7 +499,7 @@ body.home .foot{margin-top:0}
     <p>2d tour : mesures publiées par Ifop, Harris Interactive, Odoxa, OpinionWay, Elabe, YouGov et Cluster17, à la date de fin de terrain.</p>
     <p>Programmes : ce sont des résumés non exhaustifs. Une rubrique vide signifie « non trouvé dans mes sources », pas « le candidat n’a rien proposé ». Pour les statuts de candidature, la situation peut changer vite.</p>
     <p>Réalisme : les chiffrages viennent des candidats (relayés par l’iFRAP, un cercle de réflexion libéral) ; les analyses viennent de think tanks de différentes sensibilités, d’économistes et d’organismes publics, tels que cités par la presse. L’absence d’analyse sur un candidat ne dit rien sur son programme.</p>
-    <p>Match ton président : jeu fondé sur mon résumé des programmes (positions parfois incomplètes ou déduites), sans valeur de consigne de vote.</p>
+    <p>Match ton président : jeu fondé sur mon résumé des programmes, complété par des interviews et la presse (positions parfois incomplètes ou déduites), sans valeur de consigne de vote.</p>
     <p>Sources : sondax.fr (d’après la <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener noreferrer">liste Wikipédia des sondages</a>, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), notices des instituts et de la Commission des sondages pour les fiches techniques, franceinfo pour la moyenne ; sources de chaque programme listées sous chaque candidat.</p>
   </section>
 </main>
@@ -1064,34 +1066,34 @@ const MCANDS=Object.values(MK).filter(c=>!RETIRES.includes(c));
 const QTH=[["eco","Économie et fiscalité"],["trav","Travail et social"],["ret","Retraites"],["imm","Immigration"],["sec","Sécurité et justice"],["eur","Europe et défense"],["ins","Institutions"],["san","Santé"],["ecole","École"],["eng","Écologie et énergie"]];
 // p : position du candidat sur l’affirmation. +2 = pour, −2 = contre. Absent = position non trouvée dans mes sources.
 const QS=[
- {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-2,at:-1,ze:-2,vi:2}},
- {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1,at:2,du:1,la:1,ar:-2,lp:2}},
+ {th:"eco",q:"Il faut rétablir l’impôt sur la fortune (ISF).",p:{me:2,ro:2,to:2,gl:1,li:-2,at:-1,ze:-2,vi:2,ph:-1}},
+ {th:"eco",q:"Il faut baisser fortement les impôts de production des entreprises.",p:{ph:2,li:2,re:2,ri:1,ze:2,vi:1,at:2,du:1,la:1,ar:-2,lp:2,me:-1}},
  {th:"eco",q:"L’État doit faire plus de 100 milliards d’euros d’économies sur ses dépenses.",p:{li:2,re:2,lp:2,at:2,ph:2,ri:1,me:-2,ro:-2,to:-1,ar:-2,gl:-1,ze:2,du:1}},
  {th:"eco",q:"Il faut supprimer des dizaines de milliers de postes de fonctionnaires.",p:{ph:2,li:2,re:2,at:2,ro:-2,me:-1,ar:-2,to:-1,vi:-1,gl:-1,ze:2}},
  {th:"eco",q:"L’équilibre du budget de l’État doit être inscrit dans la Constitution (règle d’or).",p:{ph:2,at:2,re:2,lp:2,ro:-2,vi:1,li:1}},
  {th:"eco",q:"Le Smic doit passer rapidement à au moins 1 600 € net.",p:{me:2,ar:2,ro:2,to:1,gl:2,du:2}},
  {th:"eco",q:"Il faut revenir sur les 35 heures.",p:{ph:2,ri:1,ro:-2,ar:-2,me:-2,li:2}},
- {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2,ze:2,li:1}},
- {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2,re:-1,po:2,du:-1}},
- {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1,la:2,ar:2}},
+ {th:"eco",q:"Les heures supplémentaires doivent être défiscalisées.",p:{ph:2,re:2,du:2,ze:2,li:1,me:-1}},
+ {th:"eco",q:"Il faut taxer davantage les très gros patrimoines et les héritages.",p:{me:2,gl:2,to:2,ro:2,ar:2,ho:1,li:-2,at:-1,ze:-2,vi:2,re:-1,po:2,du:-1,ph:-1}},
+ {th:"eco",q:"Il faut fortement baisser la TVA sur l’énergie et les carburants.",p:{lp:2,ho:2,du:2,ro:1,ze:1,vi:-1,la:2,ar:2,gl:-1}},
  {th:"eco",q:"L’État doit nationaliser les grandes banques.",p:{ro:2,ar:2,li:-1}},
  {th:"eco",q:"La France doit suspendre les accords de libre-échange et surtaxer certains produits importés.",p:{ze:2,me:2,du:2,at:1,gl:1,ro:1,ar:-2,lp:1}},
 
  {th:"trav",q:"L’indemnisation du chômage doit être limitée dans le temps (12 mois par exemple).",p:{ph:2,re:1,at:1,me:-2,gl:-2,ar:-2,ro:-1}},
- {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1}},
+ {th:"trav",q:"Les aides sociales doivent être regroupées en une allocation unique et plafonnées.",p:{li:2,re:2,at:1,ph:1,me:-2,ro:-1,ar:-1,to:-1,gl:1}},
  {th:"trav",q:"Il faut baisser les cotisations sociales pour augmenter le salaire net, même si cela oblige à réduire les dépenses publiques.",p:{li:2,ho:2,ri:2,gl:1,re:2,ze:1,vi:1,at:2,po:1,ph:2,ar:-2,lp:1,du:1}},
  {th:"trav",q:"Il faut instaurer des jours de carence pour les arrêts maladie.",p:{ph:2,re:1,ze:1,me:-2,ar:-2}},
 
  {th:"ret",q:"L’âge légal de départ à la retraite doit passer à 65 ans.",p:{li:2,ph:2,re:1,ho:-1,lp:-2,me:-2,ro:-2,at:-1,gl:-2,du:-2,ar:-2,vi:-1,ze:2}},
- {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1,du:-1,ar:1}},
+ {th:"ret",q:"Il faut revenir à la retraite à 60 ans à taux plein.",p:{me:2,ro:2,lp:1,ho:-2,gl:-2,li:-2,ph:-2,re:-1,du:-1,ar:1,ze:-2}},
  {th:"ret",q:"Une partie des cotisations retraite doit être investie en capitalisation.",p:{li:2,ph:2,re:1,ho:1,lp:1,ri:1,du:1,me:-2,vi:2,at:2,ar:-2}},
  {th:"ret",q:"Les pensions doivent toujours être indexées sur l’inflation.",p:{ar:2,ho:-2,at:-1,po:-1,du:2,lp:1}},
- {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2,re:1,ar:-2,vi:1,ze:1}},
- {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1,ph:1,re:1}},
+ {th:"ret",q:"La durée de cotisation doit s’allonger avec l’espérance de vie.",p:{ho:2,ph:2,gl:1,me:-2,ro:-2,re:1,ar:-2,vi:1,ze:1,lp:-1}},
+ {th:"ret",q:"Il faut un départ plus tôt pour les métiers pénibles et les carrières longues.",p:{gl:2,lp:2,me:1,ro:1,ze:1,vi:1,ph:1,re:1,at:1}},
 
  {th:"imm",q:"Il faut supprimer le droit du sol.",p:{lp:2,to:-2,ze:2,re:2,me:-2,du:2,ph:2,li:2}},
  {th:"imm",q:"Il faut fixer des quotas annuels d’immigration.",p:{ph:2,ar:-2,to:-1,ro:-1,vi:1,at:2,re:2,li:2,du:1}},
- {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2,ze:2,at:1,po:2,li:2,ho:1}},
+ {th:"imm",q:"Il faut fortement restreindre le regroupement familial.",p:{ph:2,re:2,du:2,ar:-2,ze:2,at:1,po:2,li:2,ho:1,lp:2}},
  {th:"imm",q:"Les demandes d’asile doivent être déposées à l’étranger ou à la frontière, pas sur le territoire.",p:{lp:2,du:2,ar:-2,to:-2,ze:2,gl:-2,po:2,li:2,re:1,me:-1}},
  {th:"imm",q:"L’aide médicale d’État (AME) doit être supprimée ou fortement restreinte.",p:{du:2,ze:2,li:2,to:-2,ar:-2,re:2,me:-2}},
  {th:"imm",q:"Il faut réduire fortement le nombre d’immigrés, pas seulement mieux les contrôler.",p:{ze:2,ph:2,lp:2,du:2,li:2,re:1,ar:-2,to:-1,ro:-1,me:-2,gl:-1}},
@@ -1104,37 +1106,92 @@ const QS=[
  {th:"sec",q:"Il faut expulser systématiquement les étrangers condamnés.",p:{lp:2,ze:2,re:2,du:2,ph:2,li:2,ar:-2,vi:1}},
  {th:"sec",q:"Il faut recruter des milliers de magistrats supplémentaires.",p:{to:2,ro:1,vi:2,at:1,me:1,du:2,li:2,lp:2,gl:1,re:1,ph:1}},
 
- {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2,po:-1,la:2}},
- {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2,vi:-1,la:2}},
+ {th:"eur",q:"La France devrait quitter l’Union européenne.",p:{du:2,lp:-1,me:-1,gl:-2,to:-2,ho:-2,ze:-1,vi:-2,po:-1,la:2,at:-2,ph:-2}},
+ {th:"eur",q:"La France doit quitter le commandement intégré de l’OTAN.",p:{du:2,me:2,ro:2,vi:-1,la:2,lp:1}},
  {th:"eur",q:"Le budget de l’Union européenne doit augmenter.",p:{to:2,gl:1,lp:-2,ze:-2,du:-2,at:1}},
  {th:"eur",q:"La France doit renforcer l’intégration européenne (défense, budget, politiques communes).",p:{gl:2,ho:2,to:2,at:1,du:-2,ze:-2,lp:-1,me:-1,vi:1,la:-2,ph:1}},
- {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:2,gl:-1,to:-1,ho:-1,la:2,li:1,re:1}},
+ {th:"eur",q:"Le droit national doit primer sur le droit européen.",p:{ze:2,du:2,gl:-1,to:-1,ho:-1,la:2,li:1,re:1,me:1}},
 
- {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:2,ro:1,po:2,la:2,gl:1}},
- {th:"ins",q:"Il faut élire les députés à la proportionnelle intégrale.",p:{me:2,to:2,lp:2,gl:2}},
- {th:"ins",q:"La Constitution doit être profondément réformée (nouvelle République).",p:{me:2,re:1,li:1,la:2,ro:1,gl:2}},
+ {th:"ins",q:"Il faut instaurer un référendum d’initiative citoyenne (RIC).",p:{du:2,lp:2,vi:1,me:2,ro:1,po:2,la:2,gl:2,li:2,re:1}},
+ {th:"ins",q:"Il faut élire les députés à la proportionnelle intégrale.",p:{me:2,to:2,lp:2,gl:2,ho:1,ph:-1,re:-2}},
+ {th:"ins",q:"La Constitution doit être profondément réformée (nouvelle République).",p:{me:2,re:1,li:1,la:2,ro:1,gl:2,ph:-1}},
  {th:"ins",q:"Un gouvernement qui ne tient pas ses engagements de budget ou de réformes doit démissionner.",p:{li:2,at:2}},
  {th:"ins",q:"Les maires doivent avoir beaucoup plus de pouvoirs (hôpitaux, collectivités uniques).",p:{at:2,li:2,vi:1,ph:1,du:1}},
  {th:"ins",q:"Il faut supprimer une grande partie des agences de l’État.",p:{du:2,li:2,lp:1,ph:1,re:2,me:-1}},
 
  {th:"san",q:"Il faut supprimer les Agences régionales de santé (ARS).",p:{lp:2,li:2,du:2}},
- {th:"san",q:"L’assurance maladie obligatoire doit être ouverte à des assureurs privés en concurrence.",p:{li:2,to:-2,ro:-1,ar:-1,me:-2}},
+ {th:"san",q:"L’assurance maladie obligatoire doit être ouverte à des assureurs privés en concurrence.",p:{li:2,to:-2,ro:-1,ar:-1,me:-2,ph:-1,re:-1}},
  {th:"san",q:"Il faut créer des centres de santé et recruter des médecins salariés pour lutter contre les déserts médicaux.",p:{to:2,ze:2,ar:1,ro:1,me:2,gl:1}},
  {th:"san",q:"Il faut garantir un hôpital avec urgences à moins de 45 minutes et stopper les fermetures de maternités.",p:{du:2,lp:2,ar:2,ze:1,me:2}},
 
  {th:"ecole",q:"L’uniforme doit être obligatoire à l’école.",p:{lp:2,du:2,ph:1,ze:2,me:-2}},
  {th:"ecole",q:"Les salaires des enseignants doivent augmenter d’au moins 15 %.",p:{ph:2,li:2,du:2,to:2,gl:1,lp:1,at:1,re:1,ro:1,po:2,me:1}},
- {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2,vi:1,at:2,po:1,ar:1,ro:2,me:2}},
- {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2,vi:-1,gl:-1,me:2,du:-1,ro:2}},
+ {th:"ecole",q:"Il faut réduire le nombre d’élèves par classe.",p:{ph:2,gl:2,to:2,vi:1,at:2,po:1,ar:1,ro:2,me:2,lp:2}},
+ {th:"ecole",q:"Il faut supprimer Parcoursup.",p:{li:2,to:2,vi:-1,gl:2,me:2,du:-1,ro:2,at:-1,lp:-1,re:1}},
  {th:"ecole",q:"Il faut renforcer le français, les mathématiques et l’histoire dans les programmes.",p:{du:2,lp:2,po:2,li:2,re:2,vi:1,ph:1,at:1}},
  {th:"ecole",q:"Il faut instaurer un service civique obligatoire pour les jeunes.",p:{gl:2,me:2,du:2,ph:2}},
 
  {th:"eng",q:"Il faut construire de nouveaux réacteurs nucléaires.",p:{ph:2,ro:2,du:1,lp:1,me:-2,ze:2,vi:1,at:2,gl:2,re:2,li:2,po:2}},
  {th:"eng",q:"Il faut arrêter les subventions publiques au solaire et à l’éolien.",p:{lp:2,du:2,to:-1,me:-2,ze:1,vi:-1,gl:-2,re:2,li:1}},
- {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2,at:-2,gl:-2,re:-2,li:-2}},
+ {th:"eng",q:"La France doit sortir progressivement du nucléaire.",p:{me:2,ph:-2,ro:-2,du:-2,ze:-2,vi:-2,at:-2,gl:-2,re:-2,li:-2,lp:-2}},
  {th:"eng",q:"Il faut un grand plan d’investissement public (200 Md€) pour sortir des énergies fossiles.",p:{gl:2,to:1,me:1,li:-1,at:-1,ze:-1,vi:1,ro:1}}
 ];
-QS.forEach((x,i)=>{x.id=i;const p={};for(const k in x.p)p[MK[k]]=x.p[k];x.p=p});
+// Positions qui ne viennent pas des fiches Programmes (ou corrigées depuis) : une preuve chacune, affichée dans le résultat.
+// PSRC : source, date, adresse. PREUVES : « numéro de question-candidat » (numéro = rang dans QS, à partir de 0) : [source, citation].
+const PSRC={
+ parc:["LCP","26 octobre 2026","https://lcp.fr/actualites/parcoursup-suppression-remplacement-reforme-ce-que-proposent-les-candidats-a-la"],
+ lci:["Débat LCI, résumé par LCP","16 novembre 2026","https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"],
+ deb:["Débat de la primaire, résumé par LCP","1er octobre 2026","https://lcp.fr/actualites/mobilisation-lyceenne-budget-situation-internationale-ce-qu-il-faut-retenir-du-deuxieme"],
+ gprop:["Meeting à Paris, LCP","6 décembre 2026","https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l"],
+ prop:["LCP","30 avril 2025","https://lcp.fr/actualites/proportionnelle-aux-legislatives-francois-bayrou-consulte-les-avis-divergent-sur-le"],
+ ret:["Discours d’Hénin-Beaumont, LCP","13 septembre 2026","https://lcp.fr/actualites/presidentielle-que-proposent-les-candidats-a-l-elysee-sur-les-retraites-441751"],
+ reta:["LCP","20 décembre 2026","https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les"],
+ euro:["Salon Euronaval, LCP","5 novembre 2026","https://lcp.fr/actualites/a-euronaval-marine-le-pen-plaide-pour-davantage-de-fregates-dans-la-flotte-francaise"],
+ nuc:["franceinfo","8 décembre 2026","https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html"],
+ vot:["LCP","11 décembre 2026","https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les"],
+ fort:["LCP","21 décembre 2026","https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"],
+ afp:["Entretien à l’AFP, LCP","27 août 2026","https://lcp.fr/actualites/chomage-edouard-philippe-veut-abaisser-la-duree-d-indemnisation-a-douze-mois-maximum"],
+ pref:["Conférence de presse, LCP","18 novembre 2026","https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"],
+ secu:["LCP","10 décembre 2026","https://lcp.fr/actualites/presidentielle-2027-david-lisnard-veut-il-ou-non-privatiser-la-securite-sociale-446580"],
+ vat:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/attal/programme/europe"],
+ vgl:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/glucksmann/programme/sante"],
+ vlpi:["Programme du RN, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/le-pen/programme/immigration"],
+ vlpe:["Programme du RN, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/le-pen/programme/education"],
+ vmee:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/melenchon/programme/economie"],
+ vmeu:["Programme, relevé par Votons 2027","consulté en décembre 2026","https://votons-2027.fr/candidats/melenchon/programme/europe"]
+};
+const PREUVES={
+ "0-ph":["fort","Il s’engage également à ne créer aucun impôt pendant le quinquennat"],
+ "1-me":["vmee","en remplaçant la cotisation sur la valeur ajoutée des entreprises (CVAE) par un nouvel impôt sur les entreprises"],
+ "7-me":["vmee","en majorant les heures supplémentaires, cotisations incluses"],
+ "8-ph":["afp","Je pense au contraire qu’il faut permettre la transmission du patrimoine beaucoup plus vite et beaucoup plus tôt"],
+ "9-gl":["deb","on n’a pas besoin d’aider ceux qui partent en week-end avec leur grosse cylindrée"],
+ "13-gl":["vgl","aller vers un minimum social unique, accessible à toutes et tous"],
+ "17-ze":["reta","relever l’âge de départ à 64 ans, puis à 65 ans"],
+ "20-lp":["ret","avec selon les cas 40 à 42 années de cotisation"],
+ "21-at":["lci","Je suis pour qu’on conserve la durée de cotisation en prenant en compte la pénibilité"],
+ "24-lp":["vlpi","Mettre fin à l’immigration de peuplement et au regroupement familial"],
+ "35-at":["vat","Je propose de créer ces Etats-Unis d’Europe"],
+ "35-ph":["pref","Je ne veux sortir ni de l’économie de marché, ni de la construction européenne"],
+ "36-lp":["euro","elle était favorable à quitter le commandement intégré de l’Otan, à terme"],
+ "39-me":["vmeu","La France transcrira dans son droit national les règles européennes seulement si elles améliorent l’existant"],
+ "40-gl":["gprop","référendum d’initiative citoyenne et délibératif"],
+ "40-li":["vot","Il faut permettre le référendum d’initiative populaire"],
+ "40-re":["vot","abaisser le seuil du référendum d’initiative partagée (RIP)"],
+ "41-ho":["prop","est favorable à la proportionnelle"],
+ "41-ph":["prop","défend le statu quo, c’est-à-dire le scrutin majoritaire actuel"],
+ "41-re":["prop","C’est le plus sûr moyen de ne pas donner à la France une majorité"],
+ "42-ph":["pref","Je ne veux sortir (…) ni de la Ve République"],
+ "47-ph":["secu","Je n’ai pas envie de casser la Sécurité sociale"],
+ "47-re":["secu","Je ne propose pas, dans mon projet, de privatiser la Sécurité sociale"],
+ "52-lp":["vlpe","réduire les effectifs des classes"],
+ "53-at":["parc","un outil qui accompagne davantage"],
+ "53-gl":["parc","le supprimer pour le remplacer"],
+ "53-lp":["parc","Marine Le Pen réformera Parcoursup"],
+ "53-re":["parc","Je pense qu’il faut une nouvelle plateforme"],
+ "58-lp":["nuc","elle soutient l’énergie nucléaire de longue date"]
+};
+QS.forEach((x,i)=>{x.id=i;const p={},s={};for(const k in x.p){p[MK[k]]=x.p[k];s[MK[k]]=PREUVES[i+"-"+k]}x.p=p;x.src=s});
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // Tire n questions (multiple de 10) en répartissant à égalité entre les 10 thèmes
@@ -1281,7 +1338,7 @@ function mRenderStart(r){
   s.appendChild(el("p",{class:"expl",style:"margin:10px 0 0"},"🔒 Tes réponses sont anonymes et ne sont pas enregistrées : elles restent sur ton appareil, personne ne les voit, pas même moi, et tout disparaît quand tu fermes la page."));
   r.appendChild(s);
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"C’est un jeu, pas une consigne de vote. Le résultat repose sur mon résumé des programmes au 21 décembre 2026 : certaines positions sont manquantes ou déduites, et un programme peut évoluer."));
+  n.appendChild(el("p",null,"C’est un jeu, pas une consigne de vote. Le résultat repose sur mon résumé des programmes au 21 décembre 2026, complété par des interviews et la presse : certaines positions sont manquantes ou déduites, et un programme peut évoluer."));
   r.appendChild(n);
 }
 
@@ -1586,6 +1643,12 @@ function mRenderResult(r){
         const li=el("li",null,QS[it.a.id].q);
         li.appendChild(el("br"));
         li.appendChild(el("span",{class:"pp"},"Toi : "+LAB[it.a.u+2].toLowerCase()+" · Sa position : "+LABP[it.p+2]));
+        const pr=QS[it.a.id].src[x.c];
+        if(pr){
+          const [t,date,url]=PSRC[pr[0]],s=el("div",{class:"prv"},"Extrait : « "+pr[1]+" »");
+          s.appendChild(el("a",{href:url,target:"_blank",rel:"noopener noreferrer"},t+", "+date));
+          li.appendChild(s);
+        }
         u.appendChild(li);
       });
       b.appendChild(u);
@@ -1612,7 +1675,7 @@ function mRenderResult(r){
 
   const n=el("section",{class:"note"});
   n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » et « Je passe » ne comptent pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un tiers de tes réponses (et au moins 3) : en dessous, on ne lui donne pas de score. En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
-  n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 21 décembre 2026 (certaines manquent, d’autres sont déduites) ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
+  n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 21 décembre 2026, complété par des interviews, débats et articles de presse : dans ce cas, la citation et le lien figurent dans l’onglet « Par candidat ». Certaines positions manquent, d’autres sont déduites ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }
 

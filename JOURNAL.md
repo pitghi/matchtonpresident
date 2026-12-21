@@ -1334,3 +1334,42 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   survole ou y arrive au clavier. Pas de défilement automatique si
   l'appareil demande à réduire les animations.
 - L'onglet choisi se recentre dans la barre.
+
+## 21 décembre 2026 – Match : positions tirées d'interviews et de la presse
+
+- Demande de l'utilisateur : compléter les positions absentes des
+  programmes. Règles validées avec lui : votes et textes déposés, propres
+  mots du candidat, articles qui le rapportent clairement ; la position du
+  parti ne suffit pas ; rien avant 2024 sauf position constante ; la plus
+  récente l'emporte ; pas de déduction ; dans le doute, rien.
+- 27 positions nouvelles et 2 corrections : 440 → 467 positions connues sur
+  960. Attal 28 → 31, Glucksmann 32 → 34, Hollande 12 → 13, Le Pen 34 → 40,
+  Lisnard 39 → 40, Mélenchon 41 → 44, Philippe 34 → 40, Retailleau 33 → 37,
+  Zemmour 33 → 34.
+- Corrections, Glucksmann : supprimer Parcoursup −1 → 2 (« le supprimer pour
+  le remplacer », TF1, 26 octobre) ; RIC 1 → 2 (le généraliser, 6 décembre).
+- Chaque ajout a sa preuve dans `index.html` : `PSRC` (source, date, lien) et
+  `PREUVES` (« numéro de question-candidat » : source, extrait). Elle
+  s'affiche dans le résultat, onglet « Par candidat ». Les positions plus
+  anciennes n'ont pas de preuve affichée. Ne pas réordonner `QS` sans
+  renuméroter `PREUVES`.
+- Rien de nouveau, malgré la recherche, pour Arthaud, Dupont-Aignan, Lalanne,
+  Polony, Riner, Roussel et Villepin.
+- Non retenus : OTAN (Philippe : position seulement rapportée par Le Pen),
+  capitalisation (Glucksmann : dit sa fierté de la répartition sans rejeter
+  la capitalisation), RIC (Attal, Philippe : référendums annuels non
+  citoyens), Parcoursup (Philippe, Polony : critiques sans mesure), maires
+  (Glucksmann), nombre d'immigrés (Attal : immigration familiale seulement).
+  Le « cahier » de npolony.fr contient les avis des visiteurs, pas les siens.
+- Sites bloqués par le réseau de l'environnement, à lire si l'accès est
+  ouvert : nathalie-arthaud.info, www.riner2027.fr, Assemblée nationale et
+  Sénat (votes nominatifs), Public Sénat, Europe 1, Sud Radio, BFMTV,
+  Le Monde, Institut Montaigne. La demande d'ajout a été rejetée par le
+  service. Aucun vote nominatif n'a donc été utilisé.
+- Simulations (mêmes questions et réponses avant et après) : joueurs calqués
+  sur un candidat, bon n°1 68,4 → 70,4 / 74,1 → 74,6 / 74,8 → 74,9 % en
+  10 / 20 / 30 questions (16 candidats, Riner et Lalanne jamais classés).
+  Avec des réponses au hasard, le n°1 change dans 19 à 24 % des parties ;
+  Le Pen première 6,2 → 3,7 % en 30 questions, Villepin 15,5 → 16,7 %.
+- Contrôles Chromium : 29 preuves affichées, liens de 44 px, pas d'erreur JS
+  ni de débordement (320, 393 et 1280 px, clair et sombre).
