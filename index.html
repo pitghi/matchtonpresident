@@ -130,8 +130,10 @@ details.p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;
 details.p>summary::-webkit-details-marker{display:none}
 .pn{font-weight:600}
 .pp{color:var(--muted);font-size:.8rem}
-.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;scroll-margin-top:96px}
-.rtabs .tab{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:999px;font-size:.86rem;font-weight:600}
+.rtabs{display:flex;gap:6px;margin:-4px -4px 8px;padding:4px;scroll-margin-top:92px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  --fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.rtabs::-webkit-scrollbar{display:none}
+.rtabs .tab{flex:1 0 auto;min-height:44px;padding:0 12px;border-radius:999px;font-size:.86rem;font-weight:600}
 .rpan>section:last-child{margin-bottom:14px}
 .pill{font-size:.72rem;border:1px solid var(--line);background:var(--chipbg);border-radius:999px;padding:1px 8px}
 /* Programme complet : fenêtre plein écran */
@@ -1459,7 +1461,8 @@ function mTabs(r,list){
   function pick(i,focus){
     M.tab=list[i][0];
     tabs.forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1;list[j][1].hidden=j!==i});
-    if(focus)tabs[i].focus();
+    if(focus)tabs[i].focus({preventScroll:true});
+    const b=tabs[i];bar.scrollTo({left:b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:RM.matches?"auto":"smooth"});
     // Si le haut des onglets est sorti de l’écran, on y remonte pour lire l’onglet depuis le début
     if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});
   }
@@ -1469,7 +1472,39 @@ function mTabs(r,list){
     if(k===undefined)return;e.preventDefault();pick((k+tabs.length)%tabs.length,true);
   };
   r.appendChild(bar);
+  mTabsScroll(bar);
   list.forEach(x=>r.appendChild(x[1]));
+}
+// Onglets sur une ligne : fondu du côté où il en reste, et défilement lent en
+// aller-retour s’ils débordent. Il s’arrête pour de bon dès qu’on touche la barre.
+function mTabsScroll(bar){
+  const fade=()=>{
+    const x=bar.scrollLeft,m=bar.scrollWidth-bar.clientWidth;
+    bar.style.setProperty("--fl",x>2?"28px":"0px");bar.style.setProperty("--fr",m-x>2?"28px":"0px");
+  };
+  bar.addEventListener("scroll",fade,{passive:true});
+  new ResizeObserver(fade).observe(bar);
+  if(RM.matches)return;
+  const SPEED=22,PAUSE=1500; // px par seconde, arrêt en ms à chaque bout
+  let raf=0,last=0,wait=0,pos=0,dir=1;
+  const step=t=>{
+    raf=requestAnimationFrame(step);
+    const dt=Math.min(t-last,50);last=t;
+    const m=bar.scrollWidth-bar.clientWidth;
+    if(m<=2)return;
+    if(wait>0){wait-=dt;return}
+    pos+=dir*SPEED*dt/1000;
+    if(pos>=m||pos<=0){pos=Math.max(0,Math.min(m,pos));dir=-dir;wait=PAUSE}
+    bar.scrollLeft=pos;
+  };
+  const io=new IntersectionObserver(es=>{
+    cancelAnimationFrame(raf);
+    if(es[es.length-1].isIntersecting){last=performance.now();wait=PAUSE;raf=requestAnimationFrame(step)}
+  });
+  const EV=["pointerenter","pointerdown","touchstart","wheel","focusin","keydown"];
+  const stop=()=>{cancelAnimationFrame(raf);io.disconnect();EV.forEach(e=>bar.removeEventListener(e,stop))};
+  EV.forEach(e=>bar.addEventListener(e,stop,{passive:true}));
+  io.observe(bar);
 }
 function mRenderResult(r){
   const answered=M.A.filter(AVIS);

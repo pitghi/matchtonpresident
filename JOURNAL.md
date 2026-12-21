@@ -1323,3 +1323,14 @@ calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1 93,7 % e
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
 100 questions, en attente de l'utilisateur) et `claude/funny-bell-nn5buf`
 (analyse seulement).
+
+## 21 décembre 2026 – Match : onglets du résultat sur une seule ligne
+
+- Les 5 onglets ne passent plus à la ligne (« Par candidat » prenait toute
+  la largeur sur mobile) : ils défilent horizontalement, avec un fondu du
+  côté où il en reste. Sur ordinateur, ils tiennent tous et rien ne bouge.
+- S'ils débordent, la barre défile seule, lentement, en aller-retour
+  (`mTabsScroll()`). Elle s'arrête pour de bon dès qu'on la touche, la
+  survole ou y arrive au clavier. Pas de défilement automatique si
+  l'appareil demande à réduire les animations.
+- L'onglet choisi se recentre dans la barre.
