@@ -1233,3 +1233,63 @@ joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1
 
 Branche non fusionnée signalée : `claude/funny-bell-nn5buf` (19 décembre,
 analyse seulement dans le journal, basée sur un ancien `main`).
+
+## 21 décembre 2026 – Match : partie de 100 questions (122 questions au total)
+
+- Demande de l'utilisateur : une version 100 questions. `draw(n)` prend n/10
+  questions par thème : il en fallait au moins 10 par thème. 62 questions
+  ajoutées (122 au total, 12 par thème, 14 en économie), avec leur
+  explication (`EXPL3`). Pas encore de source publique (`SRC`) pour elles.
+- Nouveau bouton « 100 questions » (≈ 20 minutes). Événement GoatCounter
+  `match-100` (automatique). Mentions légales : « 10, 20, 30 ou 100 ».
+- **Les parties de 10, 20 et 30 questions ne tirent que parmi les 60
+  premières** (`NCORE`) : les nouvelles ont moins de positions connues et
+  auraient fait passer Le Pen, Attal, Zemmour, Roussel et Arthaud sous le
+  seuil d'un tiers dans les parties courtes. Leurs résultats ne changent pas.
+  Les nouvelles questions sont ajoutées à la fin de `QS` (les `id`, `EXPL3`
+  et `SRC` dépendent de l'ordre).
+- Sujets ajoutés : commande publique, autoroutes ; 32 heures, licenciements,
+  indexation des salaires, loyers, logement social, CSG, point d'indice,
+  allocations dès le 1er enfant ; pension au Smic, décote, gestion par les
+  partenaires sociaux, âge choisi, désindexation des grosses pensions,
+  épargne retraite à la naissance ; régularisation, Schengen, accord de 1968,
+  vote des étrangers, titres de séjour ; majorité pénale, cannabis, caméras
+  avec IA, police de proximité, courtes peines, aménagements de peine ;
+  Ukraine, budget militaire, BCE, armes européennes, taxe carbone aux
+  frontières, Mercosur, fédération européenne ; vote à 16 ans, vote blanc,
+  vote obligatoire, référendums, nombre de parlementaires, échelon de
+  collectivités ; aide à mourir, installation des médecins, gardes, 100 %
+  Sécu, pôle public du médicament, brevets, T2A, salaires des soignants ;
+  carte scolaire, groupes de niveau, réseaux sociaux avant 15 ans, écoles
+  normales, revenu étudiant, redoublement ; éolien en mer, méga-bassines,
+  marché européen de l'électricité, prix des carburants, principe de
+  précaution, glyphosate, climat dans la Constitution, leasing social.
+- Positions (même règle : seulement si la source le dit, ±1 si elle ne
+  répond qu'en partie) : programmes complets de `prog/` (Mélenchon,
+  Dupont-Aignan, Philippe, Villepin), fiches `PROG`, et pages thématiques
+  de votons-2027.fr consultées le 21 décembre (mesures citées d'après les
+  sites des candidats) pour Le Pen, Lisnard, Retailleau, Attal, Glucksmann,
+  Roussel, Arthaud et Polony. Votons n'a aucune mesure de Zemmour ni de
+  Riner. Quelques positions à ±1 sont des réponses partielles (ex. Le Pen
+  « augmenter les petites retraites » → 1 sur la pension au Smic ; Le Pen
+  « expulser systématiquement les clandestins » → −1 sur la régularisation).
+- Couverture sur 122 questions : Mélenchon 67 %, Dupont-Aignan 57 %,
+  Lisnard 44 %, Glucksmann 41 %, Philippe 41 %, Le Pen 39 %, Retailleau 38 %,
+  Villepin 37 %, Attal 36 %, Roussel 34 %, Arthaud 33 %, Zemmour 26 %,
+  Polony 19 %, Hollande 11 %, Lalanne 7 %, Riner 5 %.
+- Simulation (joueurs calqués sur un candidat, 30 % de réponses décalées,
+  300 à 400 parties par candidat), partie de 100 questions avec le seuil
+  actuel (un tiers des réponses, soit 34 positions connues) : bon n°1 100 %
+  pour Le Pen, Lisnard, Mélenchon, Glucksmann, Philippe, Dupont-Aignan,
+  Retailleau ; Villepin 94 %, Attal 83 %, Roussel 45 %, Arthaud 25 %,
+  **Zemmour 0 %** (jamais classé). Avec un seuil d'un quart (25) : tous
+  100 % sauf Zemmour 78 %. Avec 20 : Zemmour 100 %, Polony 36 %. Seuil laissé
+  à un tiers en attendant la décision de l'utilisateur.
+- Contrôles : script vérifié (`node --check`) ; Chromium, mobile sombre et
+  ordinateur clair : parties de 100 questions jouées à l'écran jusqu'au
+  résultat, 100 questions distinctes, 10 par thème, aucune erreur JS, pas de
+  débordement horizontal ; 900 tirages courts : aucune question au-delà de
+  la 60e.
+- À faire : sources publiques (`SRC`) des 62 nouvelles questions ; positions
+  de Zemmour (aucun programme 2027 détaillé trouvé), Riner, Polony, Hollande
+  sur les nouvelles questions ; revue des positions à ±1.
