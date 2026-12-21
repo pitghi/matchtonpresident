@@ -1293,3 +1293,9 @@ analyse seulement dans le journal, basée sur un ancien `main`).
 - À faire : sources publiques (`SRC`) des 62 nouvelles questions ; positions
   de Zemmour (aucun programme 2027 détaillé trouvé), Riner, Polony, Hollande
   sur les nouvelles questions ; revue des positions à ±1.
+- Décision de l'utilisateur (21 décembre) : attendre que les programmes
+  soient plus complets avant de mettre en ligne. Le travail reste sur la
+  branche `claude/cool-tesla-f002ov`, **non fusionnée dans `main`**. À
+  reprendre quand Zemmour (au moins), Roussel et Arthaud seront mieux
+  renseignés sur les 62 nouvelles questions ; relancer alors la simulation
+  avant de choisir le seuil.
