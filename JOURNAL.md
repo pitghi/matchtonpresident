@@ -1233,3 +1233,93 @@ joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1
 
 Branche non fusionnée signalée : `claude/funny-bell-nn5buf` (19 décembre,
 analyse seulement dans le journal, basée sur un ancien `main`).
+
+## 21 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernières enquêtes de la liste Wikipédia et
+de sondax.fr : Toluna Harris Interactive du 15-17 décembre, Ifop du 14-16,
+déjà intégrées. Moyenne franceinfo toujours « au 11 décembre 2026, 47
+sondages » (page relue le 21 décembre). Date « mis à jour le 20 décembre »
+des sondages inchangée.
+
+Programmes (B) : « Programmes mis à jour le 21 décembre 2026 ». Aucun
+nouveau retrait ni ralliement trouvé depuis le 18 décembre ; statuts
+inchangés (Hollande : toujours pas de décision trouvée).
+- LCP, 20 décembre (« Faut-il faire payer davantage les retraités les plus
+  aisés ? ») : Zemmour (âge relevé à 64 puis 65 ans, puis indexé sur
+  l'espérance de vie ; répartition intégrale pour les personnes nées avant
+  1980, épargne encouragée ensuite), Glucksmann (retour de l'âge légal à
+  62 ans ; les retraités aisés « devront contribuer », sans seuil), Le Pen
+  (son groupe a obtenu l'abandon de la désindexation partielle des pensions
+  et s'est opposé au plafonnement de l'avantage fiscal des retraités).
+- LCP, 7 décembre (« grand oral » sur la presse) : médias de Zemmour
+  (privatisation totale de l'audiovisuel public), Le Pen (privatisation,
+  deux conférences de presse par an, secret de l'enquête), Mélenchon (loi
+  anti-concentration dès l'été 2027), Philippe (opposé à la privatisation),
+  Villepin (fin de « l'hyperprésidence », conférences de presse régulières),
+  Retailleau (gouvernement de quinze membres, dissolution et législatives
+  les 6 et 13 juin 2027). Attal et Glucksmann : pas de mesure précise, rien
+  ajouté.
+- LCP, 11 décembre : Philippe, votations annuelles sur le modèle suisse
+  (article 11 bis, livre « Le Pari de la vérité »).
+- LCP, 16 décembre : Lisnard, déchéance de nationalité étendue aux
+  délinquants récemment binationaux, période probatoire après la
+  naturalisation.
+
+Réalisme (C) : rien de nouveau. Institut Montaigne : chiffrage toujours
+annoncé pour le 1er trimestre 2027 ; pas de nouvelle analyse de l'OFCE, de
+la Cour des comptes ni du HCFP trouvée. Repère de 0,4 point inchangé.
+
+Quiz (D bis et D ter), 4 positions changées (LCP, 20 décembre) :
+- « Âge légal à 65 ans » : Zemmour absent → 2 (64 puis 65 ans) ;
+  Glucksmann −1 → −2 (favorable au retour à 62 ans).
+- « Durée de cotisation avec l'espérance de vie » : Zemmour absent → 1
+  (c'est l'âge qui serait indexé, comme Retailleau, d'où 1).
+- « Pensions toujours indexées » : Le Pen absent → 1 (abandon de la
+  désindexation partielle obtenu par son groupe ; pas d'engagement
+  « toujours », d'où 1).
+- Non retenus : Zemmour et la capitalisation (« incitées à épargner », pas
+  une part des cotisations) ; Philippe et le RIC (les votations ne sont pas
+  d'initiative citoyenne).
+- D bis : revue par mots-clés des 60 questions face aux 4 programmes
+  complets de `prog/` : aucune correction (mêmes cas limites que les 19 et
+  20 décembre : banques de Mélenchon, renouvelables de Philippe, RIC de
+  Villepin laissé à 1 car hors révision constitutionnelle).
+- D ter, sources lues : Votons 2027 pour Polony (94 mesures désormais,
+  « 15 mesures » et pages thématiques : rien de plus sur les 60 questions ;
+  service territorial obligatoire des médecins ≠ médecins salariés),
+  Zemmour (76 mesures désormais, toutes tirées du programme des européennes
+  2024, déjà exploité le 16 décembre : rien de neuf, toujours rien sur les
+  institutions), Riner (pas de page programme), Hollande (pas de page),
+  Lalanne (27 mesures, inchangé), santé de Retailleau, Attal, Philippe
+  (vides), santé et immigration de Villepin, institutions et Europe
+  d'Arthaud (rien de net). Lettre de Riner du 15 décembre, article de Sud
+  Radio sur Hollande (Smic, TVA) et article d'Acteurs publics sur Hollande
+  (décentralisation) : sites bloqués par le réseau de la tâche, non lus.
+- Positions : Zemmour 33, Le Pen 34, Glucksmann 32 ; Riner 5, Lalanne 8,
+  Hollande 12, Polony 12 inchangés.
+- Pas de nouvelle question : la branche `claude/cool-tesla-f002ov` (partie
+  de 100 questions, en attente de la décision de l'utilisateur) ajoute 62
+  questions à partir de l'indice 60 ; en ajouter sur `main` aujourd'hui
+  créerait un conflit d'indices (`EXPL3`, `SRC`). Sujet relevé pour plus
+  tard : privatisation de l'audiovisuel public (Zemmour et Le Pen pour,
+  Philippe contre, LCP du 7 décembre).
+
+Sources et chiffres (E) :
+- Sources ajoutées aux questions 41 (proportionnelle : scrutin majoritaire
+  sous la Ve République sauf 1986), 46 (ARS créées le 1er avril 2010, loi
+  HPST) et 53 (Parcoursup : bilan 2026 et annonce du 26 octobre 2026 d'une
+  réforme en 2027 puis d'un remplacement en 2028 ; la question reste
+  d'actualité, rien n'est voté). 40 questions sur 60 ont une source.
+- Chiffres non revérifiés : insee.fr, senat.fr, ccomptes.fr, legifrance,
+  vie-publique.fr toujours bloqués par le réseau de la tâche.
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS
+sur les 5 vues, mobile et ordinateur, clair et sombre, sans débordement ;
+330 parties jouées à l'écran (10, 20, 30 questions) sans anomalie ; joueurs
+calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1 93,7 % en
+30 questions (93,9 % avec la version d'avant, même script). CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
+100 questions, en attente de l'utilisateur) et `claude/funny-bell-nn5buf`
+(analyse seulement).
