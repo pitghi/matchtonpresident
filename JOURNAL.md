@@ -1422,3 +1422,109 @@ Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de
   7 % des parties, aucun candidat ne bouge de plus de 2 points. Test habituel
   97,3 %. 330 parties sans anomalie, 26 preuves affichées, pas d'erreur JS ni
   de débordement (320, 393, 1280 px, clair et sombre).
+
+## 22 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernière enquête toujours Toluna Harris
+Interactive du 15-17 décembre (sondax.fr et liste Wikipédia, relus le
+22 décembre ; notice n° 10442 parue depuis). Page des sondages de franceinfo :
+pas de nouvelle moyenne trouvée. Aucun chiffre ni date de sondage modifié.
+Dates du scrutin : toujours 18 avril et 2 mai 2027, mais le décret n'est pas
+publié et le gouvernement dit que la décision (avancer d'une semaine ou non)
+viendra « dans les prochains jours » (LCP, 22 décembre). Si elles changent :
+corriger `psub`, la règle du silence électoral et la tâche quotidienne.
+
+Programmes (B) : « Programmes mis à jour le 22 décembre 2026 ».
+- LCP, 21 décembre (grandes fortunes et héritages) : une ligne ajoutée à
+  chaque candidat cité avec une mesure nouvelle (Attal, Glucksmann, Le Pen,
+  Lisnard, Philippe, Retailleau, Villepin, Zemmour). Mélenchon : déjà à jour.
+- Soutiens : Amine Kessaci à Glucksmann (22 décembre), L'Après à Mélenchon
+  (17 décembre). Bruno Le Maire renonce (21 décembre) : il n'était pas sur
+  le site.
+- Polony : discours de son premier meeting (12 décembre, npolony.fr).
+- Roussel : entretien à franceinfo du 12 novembre. Mélenchon : entretien au
+  Grand Continent sur la police, résumé par LCP (22 décembre). Retailleau :
+  35 heures. Hollande : patrimoines de plus de 10 M€.
+- Autres candidats : Philippe Petit ajouté (liste franceinfo au 18 décembre).
+- Non repris : climatisation (LCP, 22 décembre), eau en Guadeloupe (LFI).
+
+Réalisme (C) : avis de l'économiste Bruno Coquet sur le contrat de travail
+unique de Lisnard (Public Sénat, 15 décembre). Avis du HCFP du 18 décembre :
+cible de déficit de 5 % en 2027 « pourrait être atteinte » ; effort du budget
+2027 de 0,4 point en dépenses et 0,8 en impôts. Ce n'est pas un nouveau
+seuil de difficulté : repère de 0,4 point inchangé. Institut Montaigne :
+rien de nouveau trouvé.
+
+Quiz (D bis et D ter) : 7 positions nouvelles et 1 correction, 464 → 471
+sur 960, chacune avec sa preuve.
+- Polony 14 → 16 (discours du 12 décembre) : centres de santé et médecins
+  salariés 2 ; libre-échange 1 (taxe carbone sur les importations, mais pas
+  de suspension des accords).
+- Retailleau 36 → 38 : 35 heures 2 (« Sortir des 35 heures », 7 janvier 2026,
+  confirmé par les 1 623 heures de son projet) ; Smic à 1 600 € −1 (« rien ne
+  sert d'augmenter le smic », franceinfo, 5 novembre).
+- Glucksmann 33 → 34 et Le Pen 37 → 38 : 35 heures −2 (souhaitent les
+  maintenir, franceinfo, 20 décembre).
+- Lisnard 40 → 41 : quitter l'UE −1 (maîtriser l'immigration « en restant
+  dans l'Union européenne », franceinfo, 10 décembre ; dit en passant, d'où
+  −1).
+- Hollande : gros patrimoines et héritages 1 → 2 (patrimoines de plus de
+  10 M€ et grosses successions, livre « Unir »). Total inchangé (15).
+- Mélenchon : preuve ajoutée à sa position sur l'usage des armes (−2,
+  inchangée).
+- Question 31 reformulée : la loi sur la présomption d'usage légitime des
+  armes a été votée, puis validée par le Conseil constitutionnel le
+  17 décembre (LCP). « Les policiers doivent bénéficier d'une présomption de
+  légitime défense » devient « Quand un policier ou un gendarme utilise son
+  arme, il doit être présumé avoir respecté la loi ». Même indice, même thème,
+  positions relues et inchangées. `EXPL3` et `SRC` mis en cohérence.
+- D bis : 60 questions passées par mots-clés face aux 4 programmes de
+  `prog/` : aucune correction.
+- Non retenus : Roussel, enseignants +15 % laissé à 1 (+10 % puis +20 à 30 %
+  pour tous les agents publics, rien de propre aux enseignants) ; Le Pen, ISF
+  et gros patrimoines (impôt sur la fortune financière, mais résidence
+  principale exonérée) ; Attal, héritages laissé à −1 (s'engage à ne pas
+  augmenter l'impôt) ; Retailleau, Lisnard et Le Pen, service civique
+  obligatoire (service national ou militaire : sujet voisin) ; Zemmour,
+  perpétuité réelle (fin des aménagements de peine) ; Philippe, asile (liste
+  de pays sûrs) et Parcoursup (critique sans mesure) ; Le Pen, AME (textes de
+  son groupe seulement) ; Villepin, Smic (répond à côté).
+- Lus sans résultat : Riner (Sud Radio, 16 décembre : « grandes lignes » sans
+  mesure), Arthaud (aucun entretien trouvé sur les thèmes manquants),
+  Lalanne et Dupont-Aignan (rien de neuf), débat sur l'IA du 4 décembre et
+  journée « services publics » du 12 novembre (LCP, Public Sénat).
+- Riner 5 et Lalanne 8 : inchangés, toujours presque jamais classés.
+- Sites bloqués et utiles : **legrandcontinent.eu** (longs entretiens de
+  Philippe le 11 décembre, Retailleau le 14, Glucksmann le 18, Mélenchon),
+  lanouvelletribune.info (lettre de Riner), france3-regions et la1ere
+  (franceinfo), insee.fr, senat.fr, justice.gouv.fr, vie-publique.fr,
+  ccomptes.fr, institutmontaigne.org.
+- Pas de nouvelle question, même raison que le 21 décembre : la branche
+  `claude/cool-tesla-f002ov` attend la décision de l'utilisateur et occupe
+  les indices à partir de 60.
+
+Sources et chiffres (E) :
+- Dette : 3 631,2 Md€ et 119,6 % du PIB fin septembre 2026 (Insee, d'après
+  franceinfo, 18 décembre), au lieu de 3 460,5 Md€ fin 2025.
+- Sources ajoutées aux questions 19 (pensions indexées), 28 (aides sociales),
+  47 (assureurs privés), 49 (maternités) et 56 (nouveaux réacteurs) : 45
+  questions sur 60 ont une source.
+- Non revérifiés, sites officiels bloqués : détenus (le chiffre du 1er octobre
+  reste le dernier trouvé), AME, asile, budget de l'UE, assurance chômage.
+
+Effet sur le classement (mêmes parties avant et après, 20 000 par longueur,
+réponses au hasard) : le n°1 change dans 4,3 / 5,4 / 6,6 % des parties en 10 /
+20 / 30 questions ; plus gros écart, Polony 1,0 → 2,4 % en 30 questions.
+Joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées) : bon n°1
+75,3 / 94,1 / 98,8 % (75,3 / 94,7 / 98,8 % avant).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur
+les 5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360
+parties jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC`,
+`EXPL3` et `META` cohérentes ; extraits retrouvés mot pour mot dans les
+pages. CNAME inchangé. Corrigé au passage : à 320 px, les cartes inclinées
+derrière une question dépliée élargissaient la page de 1 à 8 px (`#v4` les
+coupe maintenant au bord de l'écran).
+
+Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
+questions) et `claude/funny-bell-nn5buf` (analyse seulement).
