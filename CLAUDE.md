@@ -37,7 +37,8 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
   fiche dans `META` (commanditaire, dates du terrain, échantillon ; la marge
   d'erreur est calculée). Sources : notice de la Commission des sondages ou de
   l'institut. **Silence électoral** : ne rien ajouter, modifier ni commenter
-  sur les sondages la veille et le jour de chaque tour. Pas de gel avant.
+  sur les sondages la veille et le jour de chaque tour (10-11 avril et 24-25
+  avril 2027, dates avancées par l'Élysée le 23 décembre 2026). Pas de gel avant.
 - **Crédits photo obligatoires** (auteur et licence) pour toute photo ajoutée.
 - Garder l'accessibilité : pause de l'animation au survol et au focus, respect
   de la préférence « réduire les animations », cibles tactiles d'au moins 44 px.

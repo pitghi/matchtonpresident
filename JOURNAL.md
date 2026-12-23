@@ -1528,3 +1528,92 @@ coupe maintenant au bord de l'écran).
 
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
 questions) et `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 23 décembre 2026 – Mise à jour quotidienne (dates du scrutin, programmes, quiz, sources)
+
+**Dates de l'élection avancées** : 1er tour le **11 avril 2027**, 2d tour le
+**25 avril** (communiqué de l'Élysée du 23 décembre ; LCP et franceinfo).
+Décret de convocation attendu avant le 31 janvier ; parrainages à déposer
+avant le 5 mars au lieu du 12 (franceinfo). `psub` et la règle du silence
+électoral de `CLAUDE.md` corrigés (10-11 et 24-25 avril). **À faire par
+l'utilisateur : la consigne de la tâche quotidienne cite encore le 18 avril.**
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia et notices de la Commission,
+relus le 23). Moyenne franceinfo toujours au 11 décembre, 47 sondages. Aucun
+chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 23 décembre 2026 ». Aucun
+nouveau retrait ni ralliement ; Hollande toujours pas déclaré.
+- Attal : fiche complétée (240 mesures de son site relevées par Votons 2027) :
+  CSG, âge légal supprimé, capitalisation, quotas, prisons, Europe, école,
+  service civique, santé.
+- Roussel : Votons relève désormais fabienroussel2027.fr (220 mesures) : Smic,
+  énergie, pensions, Sécurité sociale. Note de la fiche corrigée.
+- Philippe : droit du sol conservé sauf suspension à Mayotte (site de
+  campagne). Polony : remplacer le bac (franceinfo, 18 décembre).
+- LCP, 23 décembre (aide à l'Ukraine) : une ligne pour chacun des neuf
+  candidats cités.
+
+Réalisme (C) : aucune nouvelle analyse indépendante trouvée. Institut
+Montaigne toujours annoncé pour le 1er trimestre 2027. Le gel de crédits
+porté à 6,5 % (LCP, 23 décembre) n'est pas un repère de faisabilité :
+0,4 point inchangé.
+
+Quiz (D bis et D ter) : 3 positions nouvelles et 4 corrections, 471 → 474
+sur 960, chacune avec sa preuve.
+- **Philippe, supprimer le droit du sol : 2 → −1.** Erreur du 19 décembre :
+  « nationalité plus jamais automatique » avait été compté comme une
+  suppression. Son site écrit « Sans revenir sur le droit du sol » ; −1 et
+  non −2 car il veut le suspendre à Mayotte.
+- Attal 32 → 34 : service civique obligatoire absent → 2 (un mois avant 25
+  ans) ; Constitution profondément réformée absent → 1 (réforme « la plus
+  importante depuis 1958 », par référendum ; pas une nouvelle République) ;
+  intégration européenne 1 → 2 (budget commun, Trésor européen) ; ISF
+  −1 → −2 (défend sa suppression).
+- Roussel 32 → 33 : pensions indexées absent → 2 ; assureurs privés −1 → −2
+  (Sécurité sociale à 100 % des soins prescrits, même règle que pour
+  Mélenchon).
+- D bis : les pages thématiques de Votons de 14 candidats passées par
+  mots-clés face aux questions sans position. Rien d'autre d'explicite.
+- Non retenus : Lisnard, droit du sol laissé à 2 (« fin de
+  l'automaticité » : à revoir s'il précise, comme Philippe) ; Attal,
+  enseignants +15 % laissé à 1 (+500 € en milieu de carrière seulement),
+  magistrats laissé à 1 (3 000 avec les greffiers), subventions aux
+  renouvelables (rien d'explicite) ; Philippe, renouvelables (« les
+  développer », rien sur les subventions) et OTAN (adhésion de l'Ukraine :
+  sujet voisin) ; Roussel, baisse de cotisations (déduction).
+- **Piste importante, site bloqué** : wearesinga.org publie les réponses
+  écrites de Villepin, Attal, Philippe et Glucksmann sur l'immigration.
+  D'après les extraits de recherche, Villepin y défend le droit du sol et le
+  maintien de l'AME : à ajouter si la page devient lisible.
+- Lus sans résultat : Riner (Votons : aucun programme ; Sud Radio, 16
+  décembre : pas de mesure concrète ; franceinfo), Polony (franceinfo, 12
+  décembre, communiqués), Zemmour (76 mesures, inchangé), Lalanne,
+  Arthaud, Hollande (aucune déclaration nouvelle trouvée), Public Sénat sur
+  l'école (31 août), LCP sur les successions.
+- Autres sites bloqués : attalpresident.fr, fabienroussel2027.fr,
+  legrandcontinent.eu, politiquematin.fr, insee.fr, senat.fr,
+  justice.gouv.fr, vie-publique.fr, ccomptes.fr, education.gouv.fr.
+- Pas de nouvelle question, même raison que les 21 et 22 décembre
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : sources ajoutées aux questions 45 (agences), 50
+(uniforme), 51 (salaires des enseignants), 52 (élèves par classe) et 57
+(soutien aux renouvelables) : 50 questions sur 60 ont une source. Détenus : le
+chiffre du 1er octobre reste le dernier trouvé. Autres chiffres non
+revérifiés, sites officiels bloqués.
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur,
+réponses au hasard) : le n°1 change dans 6,2 / 8,6 / 10,3 % des parties en
+10 / 20 / 30 questions ; plus gros écart, Attal 9,9 → 8,3 % en 30 questions.
+Joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées, 30
+questions) : bon n°1 99,2 % (99,0 % avant).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur
+les 5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360
+parties jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et
+`EXPL3` cohérentes ; les 7 extraits retrouvés mot pour mot. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
+questions) et `claude/funny-bell-nn5buf` (analyse seulement).
