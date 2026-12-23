@@ -1637,3 +1637,41 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   20, 30 et 60 questions jouées jusqu'au résultat, onglets compris, 60 questions
   distinctes, aucune erreur JS, pas de débordement.
 - La partie de 100 questions reste en attente sur `claude/cool-tesla-f002ov`.
+
+## 23 décembre 2026 – Match : 44 positions ajoutées
+
+- Demande de l'utilisateur : compléter les candidats qui ont peu de positions.
+  Mêmes règles que le 21 décembre. Chaque extrait a été retrouvé mot pour mot
+  dans la page citée ; tous sont dans `PREUVES`, avec 34 nouvelles sources.
+- Positions connues (avant → après, sur 60) : Villepin 26 → 33, Glucksmann
+  34 → 39, Le Pen 38 → 43, Philippe 38 → 43, Attal 34 → 37, Polony 16 → 19,
+  Retailleau 38 → 41, Lisnard 41 → 44, Arthaud 29 → 31, Mélenchon 42 → 44,
+  Riner 5 → 7, Hollande 15 → 16, Dupont-Aignan 43 → 44, Roussel 33 → 34,
+  Zemmour 34 → 35. Lalanne reste à 8 : rien de sûr.
+- Cas refusés auparavant, ajoutés grâce à une source plus nette : Mélenchon,
+  impôts de production (−1, il veut rétablir la CVAE des plus grandes
+  entreprises) ; Le Pen, regroupement familial (sa proposition de loi
+  constitutionnelle de janvier 2024).
+- Choix à relire : Arthaud 22 (éditorial de décembre 2023, position constante),
+  Glucksmann et Villepin 24 (« stabiliser » → −1), Polony 44 (page outre-mer).
+- Trouvés mais non retenus, page d'origine illisible d'ici : Zemmour, chômage à
+  12 mois (Yahoo Finance) et règle d'or (JDD) ; Mélenchon, règle d'or, peines
+  planchers, préférence nationale et TVA carburants (melenchon.fr) ; Retailleau,
+  budget européen (Politico) et uniforme (avecretailleau.fr) ; Attal, uniforme
+  (vie-publique.fr) ; Villepin, Smic (Yahoo Finance) ; Roussel, droit du sol
+  (L'Humanité) et AME (page supprimée) ; Dupont-Aignan, grandes fortunes
+  (phrase introuvable sur la page) ; Hollande, 19 élèves par classe.
+- Non retenus car trop indirects : Polony, taxe flottante (9) ; Villepin,
+  chômage versé deux ans (12) ; programmes de parti seuls.
+- Les comparateurs se contredisent : ils ont servi à chercher, jamais de preuve.
+- Hollande, Polony, Lalanne et Riner ne peuvent toujours pas être classés en 60
+  questions si on répond à tout (20 positions nécessaires ; Polony en a 19).
+- Effet (mêmes parties avant et après, réponses au hasard ; 4 000 par longueur,
+  2 000 en 60) : le n°1 change dans 26 / 32 / 31 / 31 % des parties en
+  10 / 20 / 30 / 60 questions. Plus gros écarts : Villepin 22,3 → 18,7 % en 60,
+  Polony 2,1 → 5,1 % en 30. Joueurs calqués sur un candidat : bon n°1 100 % en
+  60 questions et 99 à 100 % en 30 pour les 12 (Villepin était à 86 %) ;
+  Polony 42 % en 30.
+- Contrôles : Chromium à 320, 393 et 1280 px, clair et sombre, parties de 10,
+  20, 30 et 60 questions jouées, onglets ouverts : aucune erreur JS, pas de
+  débordement.
