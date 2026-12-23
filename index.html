@@ -1222,8 +1222,9 @@ const PREUVES={
 QS.forEach((x,i)=>{x.id=i;const p={},s={};for(const k in x.p){p[MK[k]]=x.p[k];s[MK[k]]=PREUVES[i+"-"+k]}x.p=p;x.src=s});
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-// Tire n questions (multiple de 10) en répartissant à égalité entre les 10 thèmes
+// Tire n questions (multiple de 10) en répartissant à égalité entre les 10 thèmes ; la partie complète prend toutes les questions (4 à 12 par thème)
 function draw(n){
+  if(n>=QS.length)return shuffle(QS);
   const per=n/10,out=[];
   QTH.forEach(t=>{out.push(...shuffle(QS.filter(x=>x.th===t[0])).slice(0,per))});
   return shuffle(out);
@@ -1357,12 +1358,12 @@ function mRenderStart(r){
   s.appendChild(el("h2",null,"Match ton président"));
   s.appendChild(el("p",{class:"hint"},"Réponds à des affirmations sur les grandes idées en débat. À la fin, on te dit quel candidat est le plus proche de tes réponses."));
   s.appendChild(el("div",{class:"th",style:"margin-top:4px"},"Combien de questions ?"));
-  [[10,"10 questions","≈ 2 minutes · résultat approximatif"],[20,"20 questions","≈ 4 minutes · plus fiable"],[30,"30 questions","≈ 6 minutes · le plus précis"]].forEach(x=>{
+  [[10,"10 questions","≈ 2 minutes · résultat approximatif"],[20,"20 questions","≈ 4 minutes · plus fiable"],[30,"30 questions","≈ 6 minutes · encore plus fiable"],[60,"60 questions","≈ 12 minutes · toutes les questions, le plus précis"]].forEach(x=>{
     const b=el("button",{class:"mbtn"});
     b.appendChild(el("b",null,x[1]));b.appendChild(el("small",{class:"mhint"},x[2]));
     b.onclick=()=>mStart(x[0]);s.appendChild(b);
   });
-  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. Les questions sont tirées au hasard parmi 60, réparties entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). Tu peux passer n’importe quelle question : « Pas d’avis » et « Je passe » ne comptent pas dans le résultat."));
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. En 10, 20 ou 30 questions, elles sont tirées au hasard parmi 60, à égalité entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). En 60, tu réponds à toutes : certains thèmes en ont plus que d’autres (12 en économie, 4 à 7 ailleurs) et pèsent donc plus. Tu peux passer n’importe quelle question : « Pas d’avis » et « Je passe » ne comptent pas dans le résultat."));
   s.appendChild(el("p",{class:"expl",style:"margin:10px 0 0"},"🔒 Tes réponses sont anonymes et ne sont pas enregistrées : elles restent sur ton appareil, personne ne les voit, pas même moi, et tout disparaît quand tu fermes la page."));
   r.appendChild(s);
   const n=el("section",{class:"note"});
@@ -1623,7 +1624,7 @@ function mRenderResult(r){
   if(P){const cr=el("p",{class:"hcr"},"Photo : "+P.a+" · ");cr.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l+", Wikimedia Commons"));hero.appendChild(cr)}
   hero.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Calculé sur les "+best.known+" questions où on connaît sa position (sur "+answered.length+" réponses avec un avis"+notCounted+")."));
   if(LOW(best))hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ On ne connaît sa position que sur "+best.known+" de tes "+answered.length+" questions : prends ce résultat avec prudence."));
-  if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 ou 30 questions pour l’affiner."));
+  if(M.N===10||answered.length<10)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"⚠ Peu de réponses : le résultat est approximatif. Rejoue avec 20 questions ou plus pour l’affiner."));
   const c2=res[1],c3=res[2];
   if(c2&&c2.elig&&c2.pct>=best.pct-3)hero.appendChild(el("p",{class:"note",style:"margin:6px 0 0"},"Très proche aussi : "+mName(c2.c)+" ("+c2.pct+" %). L’écart est trop faible pour les départager sûrement."));
   r.appendChild(hero);

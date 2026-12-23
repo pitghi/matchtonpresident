@@ -1617,3 +1617,23 @@ parties jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et
 
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
 questions) et `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 23 décembre 2026 – Match : partie de 60 questions
+
+- Demande de l'utilisateur. Nouveau bouton « 60 questions » (≈ 12 minutes) :
+  on répond à toutes les questions existantes, aucune n'est ajoutée. `draw()`
+  les prend toutes, car les thèmes sont inégaux (12 en économie, 4 à 7
+  ailleurs) : un tirage à 6 par thème n'en donnerait pas 60. L'économie pèse
+  donc plus lourd dans cette partie ; c'est dit sur l'écran de départ.
+- Même règle de classement (un tiers des réponses, soit 20 positions connues) :
+  12 candidats classés si on répond à tout. Hollande, Polony, Lalanne et Riner
+  ne peuvent pas l'être sans passer de questions.
+- Événements GoatCounter `match-60` et `match-60-resultat` (automatiques).
+  Mentions légales complétées (« 10, 20, 30 ou 60 questions »).
+- Simulation (joueurs calqués sur un candidat, ≥ 17 positions, 30 %
+  décalées, 300 parties par candidat) : bon n°1 100 % pour les 12 en 60
+  questions ; en 30 questions, 99 à 100 %, sauf Villepin (86 %).
+- Contrôles : Chromium à 320, 393 et 1280 px, clair et sombre : parties de 10,
+  20, 30 et 60 questions jouées jusqu'au résultat, onglets compris, 60 questions
+  distinctes, aucune erreur JS, pas de débordement.
+- La partie de 100 questions reste en attente sur `claude/cool-tesla-f002ov`.
