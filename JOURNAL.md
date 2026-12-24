@@ -1788,3 +1788,14 @@ cohérentes. CNAME inchangé.
 
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
 questions) et `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 24 décembre 2026 – Photo de Hollande : préparation (photo pas encore ajoutée)
+
+- La liste « Crédits photos » suit maintenant `PH` et non plus le tirage de
+  l'accueil : le crédit de Hollande y figurera, alors qu'il reste exclu du
+  tirage (pas candidat déclaré).
+- **À faire** : télécharger la photo (Commons répond 429), vérifier le cadrage,
+  la déposer en 480 px dans `img/hollande.jpg`, puis ajouter à `PH` :
+  `"hollande":{"f":"img/hollande.jpg","a":"Protogonos69","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_hollande_173638.jpg"}`
+  (dédicace à Reims, 5 mars 2025).
+- Restent aussi sans photo : Philippe et Lalanne.

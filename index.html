@@ -1878,7 +1878,8 @@ document.getElementById("fcx").onclick=()=>{swipe("out-l");startAuto()};
 document.getElementById("fch").onclick=()=>{swipe("out-r");startAuto()};
 startAuto();
 showCand(nextCand());
-POOL.forEach(c=>{const P=PH[c],li=el("li",null,NAMES[c]+" : "+P.a+" · ");li.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l));document.getElementById("credits").appendChild(li)});
+// tous les candidats qui ont une photo, y compris Hollande (hors tirage, mais visible dans le résultat du Match)
+MCANDS.filter(c=>PH[c]).forEach(c=>{const P=PH[c],li=el("li",null,NAMES[c]+" : "+P.a+" · ");li.appendChild(el("a",{href:P.u,target:"_blank",rel:"noopener noreferrer"},P.l));document.getElementById("credits").appendChild(li)});
 document.getElementById("fcredb").onclick=e=>{const b=e.currentTarget,o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById("fcred").classList.toggle("hide",!o)};
 
 // ---------- menu mobile ----------
