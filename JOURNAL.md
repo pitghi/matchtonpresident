@@ -1708,3 +1708,83 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
 - À faire par l'utilisateur après mise en ligne : dans Search Console, renvoyer
   `sitemap.xml` et demander l'indexation de l'accueil et de la nouvelle page.
 - Piste suivante : une vraie page par candidat et pour les sondages.
+
+## 24 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia, notices de la Commission,
+relus le 24). Moyenne franceinfo toujours au 11 décembre, 47 sondages. Aucun
+chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 24 décembre 2026 ». Aucun retrait,
+ralliement ni nouveau candidat ; Hollande toujours pas déclaré (rien trouvé).
+- LCP, 24 décembre (déficit) : une ligne pour Glucksmann, Lisnard, Mélenchon,
+  Philippe, Retailleau, Villepin et Zemmour ; Attal et Le Pen déjà à jour.
+- Réponses écrites au questionnaire SINGA (8 décembre) : une ligne
+  immigration pour les six candidats qui ont répondu (Attal, Glucksmann,
+  Mélenchon, Philippe, Retailleau, Villepin).
+- Le Grand Continent (entretiens du 9 au 21 décembre) : institutions de
+  Glucksmann, Le Pen, Mélenchon et Retailleau.
+- Riner : « pacte jeunesse industrie » (AFP, CNEWS, 16-17 décembre), aide à
+  l'Ukraine, premier meeting annoncé le 26 décembre au Gosier.
+
+Réalisme (C) : aucune nouvelle analyse indépendante lisible. L'article de LCP
+reprend les chiffres des candidats. Repère de 0,4 point inchangé.
+
+Quiz (D bis et D ter) : 4 positions nouvelles et 4 corrections, 518 → 522 sur
+960, chacune avec sa preuve (extraits retrouvés mot pour mot).
+- Regroupement familial (24) : Mélenchon absent → −2 (SINGA : « améliorer »).
+- Réduire le nombre d'immigrés (27) : Retailleau 1 → 2 (« Réduire fortement
+  l'immigration durable ») ; Villepin absent → −1 (« solde migratoire positif
+  et maîtrisé »).
+- Expulser les étrangers condamnés (33) : Attal absent → 1 (site de
+  campagne ; seulement les étrangers en situation irrégulière, d'où 1).
+- Intégration européenne (38) : Retailleau absent → −1 (contre le
+  fédéralisme, mais veut conforter la construction européenne).
+- Primauté du droit national (39) : Glucksmann −1 → −2 (défend la primauté du
+  droit européen).
+- Proportionnelle intégrale (41) : Le Pen 2 → 1 (prime à la liste arrivée en
+  tête ; l'intégrale est pour elle un « idéal »).
+- Élèves par classe (52) : Polony 1 → 2 (mesure explicite de son projet).
+- Totaux : Mélenchon 44 → 45, Villepin 33 → 34, Attal 37 → 38, Retailleau
+  41 → 42. Riner 7, Lalanne 8, Hollande 16, Polony 19 inchangés.
+- D bis : les 60 questions passées par mots-clés face aux 4 programmes de
+  `prog/` et aux pages Votons de 13 candidats (Polony passe à 111 mesures,
+  Retailleau à 150) : rien d'autre d'explicite.
+- Non retenus : Attal, nombre d'immigrés (« accueillir moins pour accueillir
+  mieux », titre d'un chapitre de son site, mais il répond « améliorer »
+  l'immigration de travail à SINGA) ; Attal, regroupement familial laissé à 1
+  (« améliorer » pour SINGA, « durcir » sur son site) ; Villepin, asile depuis
+  l'étranger (une possibilité, pas une obligation) ; Philippe et Attal, RIC
+  (votations et journée référendaire non citoyennes) ; Le Pen, pensions
+  indexées laissé à 1 et effectifs des classes (programme du parti) ;
+  Mélenchon, expulsions (parle des OQTF).
+- Lus sans résultat : riner2027.fr, Votons (Riner : aucun programme ; Lalanne,
+  Arthaud, Zemmour), npolony.fr (projet, discours du 12 décembre),
+  accueil de Lutte ouvrière, communiqués de Polony. Hollande : aucune
+  déclaration nouvelle trouvée.
+- Désormais lisibles : wearesinga.org, legrandcontinent.eu, attalpresident.fr,
+  www.riner2027.fr. Toujours bloqués et utiles : fabienroussel2027.fr,
+  ifrap.org, lessentieldeleco.fr, politis.fr, euronews.com,
+  lagazettefrance.fr, insee.fr, ccomptes.fr, justice.gouv.fr.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : sources ajoutées aux questions 10 (banques), 42
+(Constitution), 54 (PISA 2025), 55 (service civique) et 58 (nucléaire, 68,1 %
+en 2025), d'après Wikipédia : 55 questions sur 60 ont une source ; restent 14,
+38, 44, 48 et 59. Chiffres datés non revérifiés, sites officiels bloqués.
+
+Effet sur le classement (mêmes parties avant et après, 6 000 par longueur,
+réponses au hasard) : le n°1 change dans 6,0 / 8,3 / 9,2 % des parties en 10 /
+20 / 30 questions ; plus gros écart, Glucksmann 6,3 → 5,7 %. Joueurs calqués
+sur un candidat (≥ 17 positions, 30 % décalées, 30 questions) : bon n°1 95,2 %
+avant et après (99 à 100 % pour 12 candidats, Polony 41 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360 parties
+jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et `EXPL3`
+cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
+questions) et `claude/funny-bell-nn5buf` (analyse seulement).
