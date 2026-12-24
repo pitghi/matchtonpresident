@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz présidentielle 2027 façon Tinder : trouve ton candidat</title>
+<meta name="description" content="Le jeu ludique de la présidentielle 2027 : des cartes façon Tinder, 10 à 60 questions, et le candidat avec qui tu matches. Gratuit, neutre, sans inscription.">
+<link rel="canonical" href="https://matchtonpresident2027.fr/quiz-presidentielle-2027.html">
+<meta name="theme-color" content="#1d3fbf">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Match ton président">
+<meta property="og:title" content="Quiz présidentielle 2027 façon Tinder : trouve ton candidat">
+<meta property="og:description" content="Des cartes façon Tinder, 10 à 60 questions, et le candidat avec qui tu matches. Gratuit, neutre, sans inscription.">
+<meta property="og:url" content="https://matchtonpresident2027.fr/quiz-presidentielle-2027.html">
+<meta property="og:image" content="https://matchtonpresident2027.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Match ton président, présidentielle 2027 : sondages, programmes et quiz, sans consigne de vote">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Match ton président","alternateName":"Quiz présidentielle 2027","url":"https://matchtonpresident2027.fr/quiz-presidentielle-2027.html","applicationCategory":"GameApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Quiz gratuit sur la présidentielle 2027 : réponds à 10, 20, 30 ou 60 affirmations et découvre le candidat le plus proche de tes réponses.","publisher":{"@type":"Organization","name":"Gabin","url":"https://gabin-studio.fr/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.5}
+.hide{display:none}
+/* ===== Design 2026-12 : accueil, en-tête flouté, palette tricolore ===== */
+:root{--bg:#f6f7fb;--card:#fff;--fg:#0f172a;--muted:#566074;--line:#e3e7ef;--chipbg:#eef2ff;--cl:40%;
+  --blue:#1d3fbf;--red:#c8102e;--blueT:#1d3fbf;--redT:#c8102e;--glass:rgba(255,255,255,.66);--glassb:rgba(255,255,255,.9);--line2:#cbd5e1}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1117;--card:#1b1e27;--fg:#eceef3;--muted:#a1a8b7;--line:#2c313d;--chipbg:#252b3d;
+  --blue:#2f55e4;--blueT:#9fb3ff;--redT:#ff8593;--glass:rgba(27,30,39,.66);--glassb:rgba(255,255,255,.08);--line2:#3a4150}
+}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#1b1e27;--fg:#eceef3;--muted:#a1a8b7;--line:#2c313d;--chipbg:#252b3d;
+  --blue:#2f55e4;--blueT:#9fb3ff;--redT:#ff8593;--glass:rgba(27,30,39,.66);--glassb:rgba(255,255,255,.08);--line2:#3a4150}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s;
+  background:radial-gradient(60% 40% at 0% 0%,rgba(37,84,235,.16),transparent 70%),radial-gradient(50% 35% at 100% 8%,rgba(225,29,52,.11),transparent 70%)}
+body.home::before{opacity:0}
+/* Dégradé de l'accueil : porté par #v0 (qui défile) et non par le calque fixe, car Safari iOS 26 coupe les éléments fixes au-dessus de sa barre flottante. Il remonte sous l'en-tête (--hh). */
+#v0{position:relative}
+#v0::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--hh));bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 0% 20%,rgba(37,84,235,.42),transparent 70%),radial-gradient(70% 45% at 100% 22%,rgba(225,29,52,.36),transparent 70%),radial-gradient(80% 40% at 50% 100%,rgba(37,84,235,.16),transparent 70%)}
+main{padding-top:18px}
+section{border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+h1{font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
+.hdr{position:sticky;top:0;z-index:30;padding:12px 16px 0;padding-top:max(12px,env(safe-area-inset-top))}
+.hdr .bar{position:relative;z-index:2;max-width:1120px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 18px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glassb);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.logo{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--fg);text-decoration:none;white-space:nowrap}
+.logo .b{color:var(--blueT)}.logo .r{color:var(--redT)}
+.nav{display:none;gap:4px}
+.nav a,.mpanel a{color:var(--fg);text-decoration:none;font-weight:600;border-radius:999px}
+.nav a{padding:10px 16px;font-size:15px}
+.nav a[aria-current="page"],.mpanel a[aria-current="page"]{background:var(--chipbg);color:var(--blueT);font-weight:700}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:inherit;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;border:0}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(29,63,191,.35)}
+.btn.s{background:var(--glass);border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:16px;height:52px}
+.btn.sm{height:44px;padding:0 20px;font-size:15px;box-shadow:none}
+.cta-d{display:none}
+.mpanel{position:relative;z-index:2;max-width:1120px;margin:8px auto 0;padding:8px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--glassb);box-shadow:0 20px 50px rgba(15,23,42,.18)}
+.mpanel nav{display:flex;flex-direction:column;gap:4px}
+.mpanel a{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 14px;border-radius:16px;font-size:18px}
+.mpanel .btn{display:flex;width:auto;margin:10px 6px 6px;color:#fff;font-size:16px;height:54px}
+.scrim{position:fixed;inset:0;z-index:1;background:rgba(15,23,42,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (min-width:860px){.nav{display:flex}.cta-d{display:inline-flex}.burger,.mpanel,.scrim{display:none!important}}
+#v0{overflow-x:clip}
+/* Accueil plein écran : le pied de page n'apparaît qu'après défilement. --hh = hauteur de l'en-tête (barre 60 px + marge haute).
+   Le bloc prend la hauteur visible avec les barres du navigateur affichées (svh) : le pied de page commence juste au-dessus de la barre du bas.
+   Safari iOS 26 dessine la page sous sa barre flottante : --scr (bas de l'écran, posé par setScr() pour Safari iPhone seulement) sert alors de minimum.
+   Sur mobile, fitHero() réduit la carte (--st) pour que tout le contenu tienne dans la hauteur visible. */
+body{--hh:calc(60px + max(12px,env(safe-area-inset-top)))}
+#v0:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));min-height:max(calc(100svh - var(--hh)),calc(var(--scr,0px) - var(--hh)))}
+#v0 .hero{box-sizing:border-box;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));justify-content:center}
+body.home .foot{margin-top:0}
+.hero{max-width:1120px;margin:0 auto;padding:26px 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hart{display:flex;flex-direction:column;align-items:center}
+.stage{position:relative;width:300px;height:300px}
+.bk{position:absolute;top:18px;width:200px;height:250px;border-radius:24px}
+.bk.l{left:14px;background:var(--blue);transform:rotate(-10deg);box-shadow:0 12px 30px rgba(29,63,191,.3)}
+.bk.r{right:14px;background:var(--red);transform:rotate(10deg);box-shadow:0 12px 30px rgba(200,16,46,.3)}
+.fc{position:absolute;left:45px;top:0;width:210px;padding:9px 9px 34px;border-radius:24px;background:var(--card);box-shadow:0 20px 44px rgba(15,23,42,.24);text-align:left;transition:transform .38s cubic-bezier(.3,.7,.4,1),opacity .38s cubic-bezier(.8,0,1,.6)}
+.fc.out-l{transform:translateX(-150px) rotate(-18deg);opacity:0}.fc.out-r{transform:translateX(150px) rotate(18deg);opacity:0}
+.fc.in{transform:scale(.9) translateY(14px);opacity:0;transition:none}
+.fc img{display:block;width:192px;height:176px;border-radius:16px;object-fit:cover;object-position:50% 22%;background:#eef2f7}
+.fcm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:0 2px}
+.fcm .nm{font-size:15px;font-weight:700;line-height:1.2}.fcm .pt{font-size:12px;color:var(--muted);line-height:1.3}
+.pct{flex:none;padding:4px 9px;border-radius:999px;background:var(--chipbg);color:var(--blueT);font-size:12px;font-weight:800}
+.acts{position:absolute;left:0;right:0;top:244px;display:flex;justify-content:center;gap:18px}
+.rb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border:1px solid var(--line);background:var(--card);box-shadow:0 8px 20px rgba(15,23,42,.14);color:var(--muted)}
+.rb.h{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px rgba(200,16,46,.35)}
+.credit{font-size:11px;line-height:1.5;color:var(--muted);margin:14px 0 0;max-width:300px;min-height:3em}
+.credit a{color:inherit}
+.hero h1{margin:18px 0 0;font-size:42px;line-height:1.02;letter-spacing:-.04em}
+.lead{margin:12px 0 0;font-size:16px;line-height:1.45;color:var(--muted);max-width:330px}
+.ctas{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.small{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.foot{margin-top:28px;border-top:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.86rem;padding:28px 16px max(20px,env(safe-area-inset-bottom))}
+.foot .fin{max-width:1120px;margin:0 auto}
+.foot .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.foot .fbrand{grid-column:1/-1}
+.foot .fbrand .logo{display:inline-flex;align-items:center;min-height:44px}
+.foot .fbrand p{margin:2px 0 0;max-width:340px;line-height:1.45}
+.foot h2{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg);margin:0 0 4px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot nav li a,.foot nav li button{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.foot nav li a:hover,.foot nav li button:hover{color:var(--fg);text-decoration:underline}
+.foot .fcta{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;font-weight:600;color:var(--blueT);text-decoration:none}
+.foot .fcta:hover{text-decoration:underline}
+.foot svg{width:auto;height:auto;display:block;flex:none}
+.foot .fbot{display:flex;flex-direction:column;gap:4px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem}
+.foot .fbot p{margin:0}
+@media (min-width:720px){
+  .foot{padding-top:40px}
+  .foot .fgrid{grid-template-columns:2fr 1fr 1fr;gap:24px 40px}
+  .foot .fbrand{grid-column:auto}
+  .foot .fbot{flex-direction:row;justify-content:space-between;gap:16px}
+}
+@media (min-width:860px){
+  .hero{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left;padding:84px 40px 80px;gap:40px}
+  .stage{transform:scale(1.4);transform-origin:top center;margin-bottom:120px}
+  .credit{margin-top:26px}
+  .hero h1{font-size:76px;margin-top:0}
+  .lead{font-size:20px;max-width:500px;margin-top:20px}
+  .ctas{flex-direction:row;max-width:none;margin-top:32px}
+  .htxt{max-width:580px}
+}
+/* Accueil serré (posé par fitHero() quand le contenu dépasse) : espacements et textes réduits avant de réduire la carte. Boutons ≥ 44 px. */
+#v0 .hero.tight{padding-top:8px;padding-bottom:16px}
+#v0 .tight .credit{margin-top:8px}
+#v0 .tight h1{font-size:34px;margin-top:8px}
+#v0 .tight .lead{font-size:15px;margin-top:8px}
+#v0 .tight .ctas{margin-top:14px;gap:8px}
+#v0 .tight .btn.p{height:50px}#v0 .tight .btn.s{height:46px}
+#v0 .tight .small{margin-top:8px}
+@media (max-width:859px){.stage{transform:scale(var(--st,1));transform-origin:top center;margin-bottom:calc(300px * (var(--st,1) - 1))}}
+@media (min-width:860px) and (max-height:760px){#v0 .hero{padding-top:24px;padding-bottom:24px}.stage{margin-bottom:96px}}
+@media (max-width:859px) and (max-height:760px){.hero{padding-top:14px}.stage{--st:.86}.hero h1{font-size:38px;margin-top:12px}}
+.hdr .bar svg,.mpanel svg,.hero svg{width:auto;height:auto;display:block;flex:none}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+/* ===== Propre à cette page ===== */
+main{max-width:760px;margin:0 auto;padding:18px 16px 12px}
+main section{background:var(--card);border:1px solid var(--line);padding:20px;margin:0 0 14px}
+main h2{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
+main h3{font-size:1rem;margin:16px 0 4px}
+main p{margin:0 0 10px}
+main ul,main ol{margin:0 0 10px;padding-left:22px}
+main li{margin:4px 0}
+main section>:last-child{margin-bottom:0}
+main section a{color:var(--blueT)}
+main .links{list-style:none;padding:0}
+main .links a{display:inline-flex;align-items:center;min-height:44px}
+main .end{text-align:center;margin:28px 0 0}
+.hero h1{font-size:36px;line-height:1.06}
+@media (min-width:860px){.hero h1{font-size:60px}}
+</style>
+</head>
+<body class="home">
+<header class="hdr">
+  <div class="bar">
+    <a class="logo" href="./#accueil"><span class="b">match</span>ton<span class="r">président</span>2027</a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="./#accueil" data-r="0">Accueil</a>
+      <a href="./#sondages" data-r="1">Sondages</a>
+      <a href="./#programmes" data-r="3">Programmes</a>
+    </nav>
+    <a class="btn p sm cta-d" href="./#match">Fais ton match</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+  <div class="mpanel hide" id="mpanel">
+    <nav aria-label="Menu principal">
+      <a href="./#accueil" data-r="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+      <a href="./#sondages" data-r="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Sondages</a>
+      <a href="./#programmes" data-r="3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg>Programmes</a>
+    </nav>
+    <a class="btn p" href="./#match">Fais ton match <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div class="scrim hide" id="scrim"></div>
+</header>
+
+<div id="v0">
+  <div class="hero">
+    <div class="hart">
+      <div class="stage">
+        <div class="bk l"></div><div class="bk r"></div>
+        <div class="fc" id="fc">
+          <img id="fcimg" alt="" width="192" height="176">
+          <div class="fcm">
+            <div><div class="nm" id="fcnm"></div><div class="pt" id="fcpt"></div></div>
+            <span class="pct" title="Ton score : à découvrir en faisant ton match">? %</span>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="rb" id="fcx" aria-label="Voir un autre candidat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          <button class="rb h" id="fch" aria-label="Voir un autre candidat"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 6 3.9 4.4 7.4C19.5 16.4 12 21 12 21z"></path></svg></button>
+        </div>
+      </div>
+      <p class="credit" id="fccr"></p>
+    </div>
+    <div class="htxt">
+      <h1>Le quiz de la présidentielle 2027</h1>
+      <p class="lead">Façon Tinder : des cartes, ton avis, et le candidat avec qui tu matches à la fin.</p>
+      <div class="ctas">
+        <a class="btn p" href="./#match">Fais ton match <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn s" href="./#programmes">Voir les programmes</a>
+      </div>
+      <p class="small">Gratuit · sans inscription · sans consigne de vote</p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section>
+<h2>Comment marche le jeu ?</h2>
+<ol>
+<li><b>Choisis ta partie :</b> 10, 20, 30 ou 60 questions, soit de 2 à 12 minutes environ.</li>
+<li><b>Réponds carte par carte,</b> de « Pas du tout d’accord » à « Très d’accord ». Tu peux aussi passer. Chaque carte peut s’ouvrir pour lire une explication et des arguments pour et contre.</li>
+<li><b>Découvre ton match :</b> le candidat le plus proche, ton classement complet et le détail thème par thème.</li>
+</ol>
+</section>
+
+<section>
+<h2>Une appli de rencontre, mais pour la politique</h2>
+<p>Sur Tinder, Hinge ou Bumble, tu matches avec une personne. Ici, tu matches avec des idées : les cartes se suivent, tu dis oui ou non, et les noms des candidats n’apparaissent qu’à la fin. C’est une façon plus ludique d’entrer dans les programmes.</p>
+<p>Rien à installer : le jeu s’ouvre dans le navigateur, sur téléphone comme sur ordinateur.</p>
+</section>
+
+<section>
+<h2>Les thèmes du quiz</h2>
+<p>Les 60 questions couvrent dix thèmes de la campagne :</p>
+<ul>
+<li>économie et fiscalité</li><li>travail et social</li><li>retraites</li><li>immigration</li><li>sécurité et justice</li><li>Europe et défense</li><li>institutions</li><li>santé</li><li>école</li><li>écologie et énergie</li>
+</ul>
+</section>
+
+<section>
+<h2>Avec quels candidats peux-tu matcher ?</h2>
+<p>Seize personnalités, par ordre alphabétique : Nathalie Arthaud, Gabriel Attal, Nicolas Dupont-Aignan, Raphaël Glucksmann, François Hollande (non déclaré), Francis Lalanne, Marine Le Pen, David Lisnard, Jean-Luc Mélenchon, Édouard Philippe, Natacha Polony, Bruno Retailleau, Teddy Riner, Fabien Roussel, Dominique de Villepin et Éric Zemmour.</p>
+<p>Certaines ont encore peu de positions connues : elles ne sont classées que si leur avis est connu sur au moins un tiers de tes réponses.</p>
+</section>
+
+<section>
+<h2>Questions fréquentes</h2>
+<h3>Le quiz me dit-il pour qui voter ?</h3>
+<p>Non. C’est un jeu : il compare tes réponses à un résumé des positions des candidats, parfois incomplet ou déduit. Il aide à se repérer, pas à décider à ta place.</p>
+<h3>Comment le résultat est-il calculé ?</h3>
+<p>Plus ta réponse est proche de la position d’un candidat, plus il marque de points. Le pourcentage final est ton taux d’accord moyen sur les questions où sa position est connue. « Pas d’avis » et les questions passées ne comptent pas.</p>
+<h3>Mes réponses sont-elles enregistrées ?</h3>
+<p>Non. Elles restent sur ton appareil et disparaissent quand tu fermes la page.</p>
+<h3>Quand a lieu l’élection présidentielle de 2027 ?</h3>
+<p>Le premier tour est prévu le 11 avril 2027 et le second le 25 avril 2027.</p>
+<h3>Le site est-il lié à Tinder ou à un parti ?</h3>
+<p>Non. Match ton président est un site indépendant, sans lien avec un candidat ou un parti, ni avec Tinder, Hinge ou Bumble. Ces noms sont des marques de leurs propriétaires, citées ici pour comparaison.</p>
+</section>
+
+<section>
+<h2>Pour aller plus loin</h2>
+<ul class="links">
+<li><a href="./#programmes">Programmes des candidats à la présidentielle 2027</a></li>
+<li><a href="./#sondages">Sondages du 1er tour</a></li>
+<li><a href="./#sondages-2">Sondages du 2d tour</a></li>
+</ul>
+</section>
+
+<p class="end"><a class="btn p" href="./#match">Lancer le quiz</a></p>
+</main>
+<footer class="foot">
+  <div class="fin">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="./#accueil"><span class="b">match</span>ton<span class="r">président</span>2027</a>
+        <p>Sondages, programmes et un jeu pour voir de quels candidats tu es proche à la présidentielle 2027. Gratuit, sans inscription.</p>
+        <a class="fcta" href="./#match">Fais ton match <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <nav aria-labelledby="fh1">
+        <h2 id="fh1">Explorer</h2>
+        <ul>
+          <li><a href="./#accueil">Accueil</a></li>
+          <li><a href="./#sondages">Sondages 1er tour</a></li>
+          <li><a href="./#sondages-2">Sondages 2d tour</a></li>
+          <li><a href="./#programmes">Programmes</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fh2">
+        <h2 id="fh2">À propos</h2>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Données personnelles</a></li>
+          <li><a href="mailto:contact@gabin-studio.fr?subject=Match%20ton%20pr%C3%A9sident">Signaler une erreur</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fbot">
+      <p>Aucune consigne de vote. Site indépendant, sans lien avec un candidat ou un parti.</p>
+      <p>© 2026 Gabin</p>
+    </div>
+  </div>
+</footer>
+<script>
+// Carte du haut : même tirage au hasard que l'accueil. [nom, parti, photo, auteur, licence, lien], à garder
+// identique à PH, NAMES et PROG dans index.html (sans Hollande, Ruffin ni Tondelier).
+const POOL=[["Arthaud", "Lutte ouvrière", "img/arthaud.jpg", "Kokluts", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg"],
+["Attal", "Renaissance", "img/attal.jpg", "Ismail Aissoub", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"],
+["Dupont-Aignan", "Debout la France", "img/dupont.jpg", "Debout la France", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg"],
+["Glucksmann", "PS – Place publique", "img/glucksmann.jpg", "European Union 2024 - Source : EP", "licence Parlement européen", "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"],
+["Le Pen", "Rassemblement national", "img/lepen.jpg", "Vox España", "CC0", "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"],
+["Lisnard", "Nouvelle Énergie", "img/lisnard.jpg", "Grégor Sauvagère", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg"],
+["Mélenchon", "La France insoumise", "img/melenchon.jpg", "jlm2017.fr", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"],
+["Polony", "Essayiste, ancienne directrice de Marianne", "img/polony.jpg", "Georges Biard", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg"],
+["Retailleau", "Les Républicains", "img/retailleau.jpg", "Anthonymontardyfr", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"],
+["Riner", "Judoka", "img/riner.jpg", "Georges Biard", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg"],
+["Roussel", "Parti communiste français", "img/roussel.jpg", "Zouhair NAKARA", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg"],
+["de Villepin", "La France humaniste", "img/villepin.jpg", "Georges Seguin (Okki)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg"],
+["Zemmour", "Reconquête", "img/zemmour.jpg", "Anh De France", "CC0", "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg"]];
+let deck=[],cur=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextCand(){if(!deck.length)deck=shuffle(POOL.filter(c=>c!==cur));cur=deck.pop();return cur}
+function showCand(c){
+  const img=document.getElementById("fcimg");img.src=c[2];img.alt="Photo de "+c[0];
+  document.getElementById("fcnm").textContent=c[0];document.getElementById("fcpt").textContent=c[1];
+  const cr=document.getElementById("fccr"),a=document.createElement("a");cr.textContent="Photo : "+c[3]+" · ";
+  a.href=c[5];a.target="_blank";a.rel="noopener noreferrer";a.textContent=c[4]+", Wikimedia Commons";cr.appendChild(a);
+}
+showCand(nextCand());
+function setScr(){
+  const ua=navigator.userAgent,v=ua.match(/Version\/(\d+)/);
+  const ok=/iPhone/.test(ua)&&v&&+v[1]>=26&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|Ddg\//.test(ua)&&!navigator.brave&&innerHeight>innerWidth;
+  if(!ok){document.documentElement.style.removeProperty("--scr");return}
+  const H=Math.max(screen.width,screen.height);
+  const sb=[852,874,932,956].includes(H)?59:H>=812?44:20; // Dynamic Island, encoche, bouton
+  document.documentElement.style.setProperty("--scr",(H-sb)+"px");
+}
+let visH=0,visW=0;
+function fitHero(){
+  const v0=document.getElementById("v0"),st=v0.querySelector(".stage");
+  if(innerWidth!==visW||!visH){visW=innerWidth;visH=innerHeight}
+  if(innerWidth>=860){st.style.removeProperty("--st");return}
+  if(v0.classList.contains("hide"))return;
+  const hero=v0.querySelector(".hero");
+  const need=()=>{const cs=getComputedStyle(hero);return v0.querySelector(".htxt").getBoundingClientRect().bottom-v0.querySelector(".hart").getBoundingClientRect().top+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)};
+  const avail=visH-(v0.getBoundingClientRect().top+scrollY);
+  st.style.setProperty("--st","1");hero.classList.remove("tight");
+  if(need()-avail>40)hero.classList.add("tight"); // d'abord resserrer, ensuite réduire la carte
+  const over=need()-avail,s=over>0?Math.max(.55,1-over/300):1;
+  st.style.setProperty("--st",s.toFixed(3));
+}
+function fitAll(){setScr();fitHero()}
+fitAll();addEventListener("resize",fitAll);addEventListener("orientationchange",()=>{visH=0;setTimeout(fitAll,300)});
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let busy=false,auto=null,paused=false;
+POOL.forEach(c=>{const i=new Image();i.src=c[2]});
+function swipe(dir){
+  if(busy)return;
+  const fc=document.getElementById("fc");
+  if(RM.matches){showCand(nextCand());return}
+  busy=true;fc.classList.add(dir);
+  setTimeout(()=>{
+    showCand(nextCand());fc.classList.remove(dir);fc.classList.add("in");
+    void fc.offsetWidth;fc.classList.remove("in");
+    setTimeout(()=>{busy=false},380);
+  },380);
+}
+function tick(){
+  if(paused||document.hidden||RM.matches||document.getElementById("v0").classList.contains("hide"))return;
+  swipe(Math.random()<.5?"out-l":"out-r");
+}
+function startAuto(){clearTimeout(auto);auto=setTimeout(()=>{tick();startAuto()},3000+Math.random()*1000)}
+const stg=document.querySelector(".stage");
+stg.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")paused=true});
+stg.addEventListener("pointerleave",()=>{paused=false});
+stg.addEventListener("focusin",()=>{paused=true});
+stg.addEventListener("focusout",()=>{paused=false});
+document.getElementById("fcx").onclick=()=>{swipe("out-l");startAuto()};
+document.getElementById("fch").onclick=()=>{swipe("out-r");startAuto()};
+startAuto();
+const burger=document.getElementById("burger"),mpanel=document.getElementById("mpanel"),scrim=document.getElementById("scrim");
+function menu(open){mpanel.classList.toggle("hide",!open);scrim.classList.toggle("hide",!open);burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
+  burger.innerHTML=open?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>'}
+burger.onclick=()=>menu(mpanel.classList.contains("hide"));
+scrim.onclick=()=>menu(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mpanel.classList.contains("hide")){menu(false);burger.focus()}});
+
+</script>
+<script data-goatcounter="https://matchtonpresident.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

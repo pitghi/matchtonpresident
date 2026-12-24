@@ -1675,3 +1675,36 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
 - Contrôles : Chromium à 320, 393 et 1280 px, clair et sombre, parties de 10,
   20, 30 et 60 questions jouées, onglets ouverts : aucune erreur JS, pas de
   débordement.
+
+## 24 décembre 2026 – Référencement : quiz, jeu et applis de rencontre
+
+- Demande de l'utilisateur : sortir sur « Tinder », « quiz », « jeu »,
+  « ludique », « match », « Hinge », « présidentielle 2027 ».
+- Constat : les vues passent par `#…`, donc Google ne voit qu'une seule page,
+  avec peu de texte à l'accueil. Dans trois recherches d'essai (outil de
+  recherche, pas Google), le site ne sort pas, même sur son nom ; Swipe Your
+  President, Swipe 2027 et Votons occupent ces requêtes.
+- Nouvelle page `quiz-presidentielle-2027.html`, avec le look de l'accueil à la
+  demande de l'utilisateur (carte d'un candidat tiré au hasard, mêmes exclusions,
+  en-tête, pied de page), puis le texte pour Google. Styles, script et données de
+  la carte (`POOL`) sont copiés d'`index.html` : à reporter ici en cas de
+  changement de photo, de parti ou de candidat. Contenu : règles, thèmes, candidats, questions fréquentes, liens vers
+  le jeu. Fiche structurée `WebApplication`. Ajoutée à `sitemap.xml`.
+  À tenir à jour si le nombre de questions, les candidats du Match ou les
+  dates du scrutin changent.
+- Accueil : **rien de visible ne change**, à la demande de l'utilisateur (un
+  bloc de texte, une nouvelle accroche et un lien en pied de page ont été
+  essayés puis retirés). Seuls le titre de l'onglet et la description pour
+  Google changent (titre identique dans `<title>` et `show()`).
+- La nouvelle page n'est donc liée depuis aucune page du site : Google la
+  trouve par `sitemap.xml` seulement.
+- Tinder, Hinge et Bumble sont des marques : citées en comparaison seulement,
+  avec une mention d'absence de lien. Pas de liste de mots-clés cachée ni
+  répétée (pénalisée par Google).
+- Le jeu se joue avec des boutons, pas en glissant la carte : le mot « swipe »
+  est retiré de la description.
+- Contrôles : Chromium à 320, 393 et 1280 px, clair et sombre : aucune erreur
+  JS, pas de débordement, le bouton de la nouvelle page ouvre bien le jeu.
+- À faire par l'utilisateur après mise en ligne : dans Search Console, renvoyer
+  `sitemap.xml` et demander l'indexation de l'accueil et de la nouvelle page.
+- Piste suivante : une vraie page par candidat et pour les sondages.

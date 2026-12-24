@@ -22,6 +22,9 @@ reste à faire. Ajoute-y une entrée datée à chaque changement notable.
   « Voir tout le programme » (`FULL` et `openProg()` dans `index.html`).
 - `CNAME` : domaine du site (`matchtonpresident2027.fr`, acheté chez OVH).
   Ne pas le supprimer, sinon le site perd son adresse.
+- `quiz-presidentielle-2027.html` : page de référencement qui présente le jeu
+  avec le look de l'accueil. Questions, candidats, carte (`POOL`) et dates du
+  scrutin : à tenir à jour avec `index.html`.
 - `mentions-legales.html` : mentions légales, conditions d'utilisation et
   données personnelles. À mettre à jour si le site collecte quoi que ce soit.
 - `img/<id>.jpg` : photos des candidats (Wikimedia Commons, 480 px de large).

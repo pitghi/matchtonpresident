@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Présidentielle 2027 : quiz, sondages et programmes – Match ton président</title>
-<meta name="description" content="Swipe les grands sujets de la présidentielle 2027 et découvre avec quel candidat tu matches. Sondages et programmes inclus. Gratuit, neutre, sans inscription.">
+<title>Quiz présidentielle 2027 : match ton candidat – Match ton président</title>
+<meta name="description" content="Quiz de la présidentielle 2027 façon Tinder : donne ton avis et découvre avec quel candidat tu matches. Sondages et programmes. Gratuit, sans inscription.">
 <meta name="google-site-verification" content="eoH_UT0KjP2YpzukNkx9QAcjIGXr5ZLrx3tac4xc9e0" />
 <meta name="google-site-verification" content="nDozdN96CtbXoMvY_rx8MAJNzGdPEIKuaytTzPeM080" />
 <link rel="canonical" href="https://matchtonpresident2027.fr/">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Match ton président">
 <meta property="og:title" content="Match ton président – présidentielle 2027">
-<meta property="og:description" content="Swipe les grands sujets de la présidentielle 2027 et découvre avec quel candidat tu matches. Sondages et programmes inclus. Gratuit, neutre, sans inscription.">
+<meta property="og:description" content="Quiz de la présidentielle 2027 façon Tinder : donne ton avis et découvre avec quel candidat tu matches. Sondages et programmes. Gratuit, sans inscription.">
 <meta property="og:url" content="https://matchtonpresident2027.fr/">
 <meta property="og:image" content="https://matchtonpresident2027.fr/img/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="Match ton président, présidentielle 2027 : sondages, programmes et quiz, sans consigne de vote">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Match ton président – présidentielle 2027">
-<meta name="twitter:description" content="Swipe les grands sujets de la présidentielle 2027 et découvre avec quel candidat tu matches. Sondages et programmes inclus. Gratuit, neutre, sans inscription.">
+<meta name="twitter:description" content="Quiz de la présidentielle 2027 façon Tinder : donne ton avis et découvre avec quel candidat tu matches. Sondages et programmes. Gratuit, sans inscription.">
 <meta name="twitter:image" content="https://matchtonpresident2027.fr/img/partage.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Match ton président","url":"https://matchtonpresident2027.fr/","inLanguage":"fr","description":"Swipe les grands sujets de la présidentielle 2027 et découvre avec quel candidat tu matches. Sondages et programmes inclus. Gratuit, neutre, sans inscription.","publisher":{"@type":"Organization","name":"Gabin","url":"https://gabin-studio.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Match ton président","url":"https://matchtonpresident2027.fr/","inLanguage":"fr","description":"Quiz de la présidentielle 2027 façon Tinder : donne ton avis et découvre avec quel candidat tu matches. Sondages et programmes. Gratuit, sans inscription.","publisher":{"@type":"Organization","name":"Gabin","url":"https://gabin-studio.fr/"}}</script>
 <meta name="claude:search" content="Tableau de bord neutre des sondages de la présidentielle française de 2027. Compare tous les candidats testés, avec l’historique des intentions de vote au premier tour, les duels de second tour, un filtre par candidat et un tableau détaillé par sondage.">
 <style>
 :root{
@@ -1888,7 +1888,7 @@ function show(n){
   [1,2].forEach(i=>document.getElementById("s"+i).setAttribute("aria-selected",n===i));
   const top=n===2?1:n;
   document.querySelectorAll("[data-r]").forEach(a=>{if(+a.dataset.r===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.title=n===0?"Présidentielle 2027 : quiz, sondages et programmes – Match ton président":TITLES[n]+" – Match ton président";
+  document.title=n===0?"Quiz présidentielle 2027 : match ton candidat – Match ton président":TITLES[n]+" – Match ton président";
   if(n===1)render1();else if(n===2)render2();else if(n===3)render3();else if(n===4)render4();
 }
 function tab(n){const h="#"+H[n];if(location.hash!==h)location.hash=h;else show(n)}
