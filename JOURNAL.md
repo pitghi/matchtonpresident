@@ -1816,3 +1816,10 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   Remplaçantes possibles, bloquées au téléchargement (429) :
   `File:Francis_Lalanne_2017.jpg` (Nicolas Richoffer, CC BY-SA 4.0) et celle du
   8 août 2025 à Sens-de-Bretagne (Tilly antoine, CC BY-SA 4.0).
+
+## 25 décembre 2026 – Match : « +8 autres » se déplie
+
+- Onglet « Réponses » : au-delà de 4 candidats du même avis, « +8 autres » est
+  un bouton qui affiche tous les noms ; « Réduire » replie la liste.
+- Les noms suivent l'ordre du classement du joueur, et non plus l'alphabet, qui
+  montrait presque toujours les mêmes candidats. Calcul inchangé.

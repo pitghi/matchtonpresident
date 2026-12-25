@@ -118,6 +118,9 @@ td.n,th.n{text-align:right}
 .al .aq{font-weight:600;margin-bottom:2px}
 .al .ar{color:var(--muted)}
 .al .aw{margin-top:2px}
+.al .aw .cn{white-space:nowrap}
+.al .more{font:inherit;font-weight:600;color:var(--blueT);background:none;border:0;padding:12px 8px;margin:-12px -8px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.al .more:focus-visible{outline:2px solid;outline-offset:-10px;border-radius:14px}
 .mhero{text-align:center;padding:18px 14px}
 .hname{font-size:1.7rem;font-weight:700;margin:6px 0 2px}
 .hname .dot{width:14px;height:14px}
@@ -1604,10 +1607,11 @@ function mRenderThemes(r,res){
   s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"« 2 q. sur 3 » : on connaît sa position sur 2 de tes 3 questions de ce thème. Seuls les candidats classés, et connus sur au moins la moitié des questions du thème, sont pris en compte. Avec 1 ou 2 questions, le résultat est indicatif."));
   r.appendChild(s);
 }
-function mRenderAnswers(r,AT){
+function mRenderAnswers(r,AT,res){
+  const rk={};res.forEach((x,i)=>rk[x.c]=i);
   const s=el("section");
   s.appendChild(el("h2",null,"Tes réponses, une par une"));
-  s.appendChild(el("p",{class:"hint"},"Pour chaque question : ce que tu as répondu et le(s) candidat(s) dont la position est la plus proche."));
+  s.appendChild(el("p",{class:"hint"},"Pour chaque question : ce que tu as répondu et le(s) candidat(s) dont la position est la plus proche, dans l’ordre de ton classement."));
   const ul=el("ul",{class:"al"});
   AT.rows.forEach(x=>{
     const li=el("li");
@@ -1616,10 +1620,18 @@ function mRenderAnswers(r,AT){
     li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()));
     const w=el("div",{class:"aw"});
     if(x.ws.length){
-      w.appendChild(document.createTextNode("Plus proche : "));
-      x.ws.slice(0,4).forEach((c,i)=>{if(i)w.appendChild(document.createTextNode(" · "));w.appendChild(mDot(c));w.appendChild(document.createTextNode(" "+mName(c)))});
-      if(x.ws.length>4)w.appendChild(document.createTextNode(" · +"+(x.ws.length-4)+(x.ws.length-4>1?" autres":" autre")));
-      w.appendChild(el("span",{class:"pp"},x.dm===0?" (même avis)":" (avis voisin)"));
+      // Dans l’ordre du classement, pas alphabétique ; au-delà de 4 noms, un bouton déplie le reste
+      const ws=[...x.ws].sort((a,b)=>rk[a]-rk[b]),n=ws.length-4,txt=t=>w.appendChild(document.createTextNode(t));
+      const draw=open=>{
+        w.textContent="";txt("Plus proche : ");
+        ws.slice(0,open?ws.length:4).forEach((c,i)=>{if(i)txt(" · ");const k=el("span",{class:"cn"});k.appendChild(mDot(c));k.appendChild(document.createTextNode(" "+mName(c)));w.appendChild(k)});
+        const pp=el("span",{class:"pp"},x.dm===0?" (même avis)":" (avis voisin)");
+        if(n<=0){w.appendChild(pp);return}
+        const b=el("button",{type:"button",class:"more","aria-expanded":String(open),"aria-label":open?"Réduire la liste":"Voir "+(n>1?"les "+n+" autres candidats":"l’autre candidat")},open?"Réduire":"+"+n+(n>1?" autres":" autre"));
+        b.onclick=()=>{draw(!open);w.querySelector(".more").focus({preventScroll:true})};
+        if(open){w.appendChild(pp);txt(" · ");w.appendChild(b)}else{txt(" · ");w.appendChild(b);w.appendChild(pp)}
+      };
+      draw(false);
     }else w.appendChild(document.createTextNode("Aucun candidat proche de ton avis (position peu défendue ou inconnue)."));
     li.appendChild(w);ul.appendChild(li);
   });
@@ -1743,7 +1755,7 @@ function mRenderResult(r){
   P1.appendChild(pod);
   mRenderFam(P2,res);
   mRenderThemes(P3,res);
-  mRenderAnswers(P4,AT);
+  mRenderAnswers(P4,AT,res);
 
   const det=el("section");
   det.appendChild(el("h2",null,"Le détail par candidat"));
