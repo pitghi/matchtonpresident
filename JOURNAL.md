@@ -354,9 +354,8 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
 - Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Hollande (hors
-  tirage), Le Pen, Lisnard, Mélenchon, Philippe, Polony, Retailleau, Riner, Roussel, de Villepin,
-  Zemmour.
-- **À ajouter** : Lalanne.
+  tirage), Lalanne, Le Pen, Lisnard, Mélenchon, Philippe, Polony, Retailleau,
+  Riner, Roussel, de Villepin, Zemmour. Il n'en manque plus aucune.
 - Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
   ses originaux renvoient souvent l'erreur 429 (trop de requêtes).
   Ce qui marche le mieux :
@@ -1795,7 +1794,6 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   l'accueil : le crédit de Hollande y figurera, alors qu'il reste exclu du
   tirage (pas candidat déclaré).
 - Photo ajoutée le 25 décembre (voir plus bas).
-- Reste aussi sans photo : Lalanne.
 
 ## 25 décembre 2026 – Photos de Philippe et de Hollande
 
@@ -1807,3 +1805,14 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   à Reims, 5 mars 2025, Protogonos69, CC BY-SA 4.0. Fichier envoyé par
   l'utilisateur, recadré sur le visage (mention « recadrée » dans le crédit).
   Affichée dans le résultat du Match ; toujours exclu du tirage de l'accueil.
+
+## 25 décembre 2026 – Photo de Lalanne
+
+- `img/lalanne.jpg` : `File:Lalanne_2021_(cropped).jpg` (Commons), Thomas
+  Bresson, CC BY 4.0, manifestation du 17 juillet 2021 à Paris.
+- Déclaré, il entre dans le tirage de l'accueil et de la page quiz (15
+  candidats), avec « Sans étiquette » sous son nom (pas de fiche programme).
+- Il y parle au micro, main levée : moins neutre que les autres portraits.
+  Remplaçantes possibles, bloquées au téléchargement (429) :
+  `File:Francis_Lalanne_2017.jpg` (Nicolas Richoffer, CC BY-SA 4.0) et celle du
+  8 août 2025 à Sens-de-Bretagne (Tilly antoine, CC BY-SA 4.0).
