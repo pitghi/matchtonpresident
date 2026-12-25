@@ -86,7 +86,6 @@ td.n,th.n{text-align:right}
 .mbtn{display:block;width:100%;text-align:left;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 14px;font:inherit;margin:0 0 8px;cursor:pointer}
 .mbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .mbtn .mhint{display:block;color:var(--muted);font-size:.8rem}
-.mskip{text-align:center;color:var(--muted);border-style:dashed}
 .mstar{font-size:.88rem;min-height:40px}
 .mtop{display:flex;justify-content:space-between;align-items:center}
 .qq{font-size:1.15rem;font-weight:600;line-height:1.35;margin:4px 0 10px}
@@ -332,7 +331,7 @@ body.home .foot{margin-top:0}
 .qstack .nx{position:absolute;inset:0;background:var(--card);border-radius:26px;transform:translateY(12px) scale(.95);box-shadow:0 10px 24px rgba(15,23,42,.14)}
 .qc{position:relative;background:var(--card);border-radius:26px;padding:20px 18px 14px;min-height:270px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(15,23,42,.2);transition:transform .3s cubic-bezier(.3,.7,.4,1),opacity .3s cubic-bezier(.8,0,1,.6)}
 .qc.out-r{transform:translateX(130%) rotate(16deg);opacity:0}.qc.out-l{transform:translateX(-130%) rotate(-16deg);opacity:0}
-.qc.out-d{transform:translateY(60px) scale(.92);opacity:0}.qc.out-u{transform:translateY(-80px) scale(.95);opacity:0}
+.qc.out-d{transform:translateY(60px) scale(.92);opacity:0}
 .qc.in{transform:scale(.92) translateY(16px);opacity:0;transition:none}
 .qth{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blueT);background:var(--chipbg);border-radius:999px;padding:4px 10px}
 .qc .qq{flex:1;display:flex;align-items:center;font-size:1.45rem;line-height:1.28;font-weight:750;letter-spacing:-.015em;margin:14px 0 12px}
@@ -360,8 +359,6 @@ body.home .foot{margin-top:0}
 .vb[aria-pressed="true"] .ic{outline:3px solid var(--fg);outline-offset:3px}
 .vb[aria-pressed="true"]{color:var(--fg)}
 .vote svg{width:auto;height:auto;display:block}
-.qskip{display:block;margin:14px auto 0;min-height:44px;color:var(--muted)}
-.qskip[aria-pressed="true"]{color:var(--fg);font-weight:600}
 @media (prefers-reduced-motion:reduce){.qc{transition:none}}
 
 </style>
@@ -505,13 +502,13 @@ body.home .foot{margin-top:0}
   <div id="v4" class="hide"><div id="mroot"></div></div>
 
   <section class="note" id="notes">
-    <p>Un sondage mesure un rapport de force à un moment donné ; ce n’est pas une prévision.</p>
-    <p>1er tour : l’évolution suit un seul institut (Ifop) pour rester comparable, mais les candidats testés changent d’une vague à l’autre. La liste officielle des candidats ne sera connue qu’après la clôture des parrainages, le 12 mars 2027.</p>
-    <p>2d tour : mesures publiées par Ifop, Harris Interactive, Odoxa, OpinionWay, Elabe, YouGov et Cluster17, à la date de fin de terrain.</p>
-    <p>Programmes : ce sont des résumés non exhaustifs. Une rubrique vide signifie « non trouvé dans mes sources », pas « le candidat n’a rien proposé ». Pour les statuts de candidature, la situation peut changer vite.</p>
-    <p>Réalisme : les chiffrages viennent des candidats (relayés par l’iFRAP, un cercle de réflexion libéral) ; les analyses viennent de think tanks de différentes sensibilités, d’économistes et d’organismes publics, tels que cités par la presse. L’absence d’analyse sur un candidat ne dit rien sur son programme.</p>
-    <p>Match ton président : jeu fondé sur mon résumé des programmes, complété par des interviews et la presse (positions parfois incomplètes ou déduites), sans valeur de consigne de vote.</p>
-    <p>Sources : sondax.fr (d’après la <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener noreferrer">liste Wikipédia des sondages</a>, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), notices des instituts et de la Commission des sondages pour les fiches techniques, franceinfo pour la moyenne ; sources de chaque programme listées sous chaque candidat.</p>
+    <p data-v="1 2">Un sondage mesure un rapport de force à un moment donné ; ce n’est pas une prévision.</p>
+    <p data-v="1">1er tour : l’évolution suit un seul institut (Ifop) pour rester comparable, mais les candidats testés changent d’une vague à l’autre. La liste officielle des candidats ne sera connue qu’après la clôture des parrainages, le 12 mars 2027.</p>
+    <p data-v="2">2d tour : mesures publiées par Ifop, Harris Interactive, Odoxa, OpinionWay, Elabe, YouGov et Cluster17, à la date de fin de terrain.</p>
+    <p data-v="3">Programmes : ce sont des résumés non exhaustifs. Une rubrique vide signifie « non trouvé dans mes sources », pas « le candidat n’a rien proposé ». Pour les statuts de candidature, la situation peut changer vite.</p>
+    <p data-v="3">Réalisme : les chiffrages viennent des candidats (relayés par l’iFRAP, un cercle de réflexion libéral) ; les analyses viennent de think tanks de différentes sensibilités, d’économistes et d’organismes publics, tels que cités par la presse. L’absence d’analyse sur un candidat ne dit rien sur son programme.</p>
+    <p data-v="1 2">Sources : sondax.fr (d’après la <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener noreferrer">liste Wikipédia des sondages</a>, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), notices des instituts et de la Commission des sondages pour les fiches techniques, franceinfo pour la moyenne.</p>
+    <p data-v="3">Sources : celles de chaque programme sont listées sous chaque candidat.</p>
   </section>
 </main>
 <footer class="foot">
@@ -1336,11 +1333,11 @@ function draw(n){
   QTH.forEach(t=>{out.push(...shuffle(QS.filter(x=>x.th===t[0])).slice(0,per))});
   return shuffle(out);
 }
-// answers : [{id, u (−2..2), w (1 ou 2)}] ; les questions passées sont exclues avant l’appel
+// answers : [{id, u (−2..2), w (1 ou 2)}] ; les « pas d’avis » sont exclus avant l’appel
 const LOW=x=>x.known<5; // « peu de positions connues » : seulement dans les petites parties (le classement exige déjà un tiers des réponses)
 const SIM=[1,0.7,0.35,0.1,0];
-// Réponse qui compte dans le calcul : ni « Je passe » ni « Pas d’avis » (décision du 19 décembre 2026)
-const AVIS=a=>!!a&&!a.skip&&a.u!==0;
+// Réponse qui compte dans le calcul : pas « Pas d’avis » (décision du 19 décembre 2026)
+const AVIS=a=>!!a&&a.u!==0;
 function mScore(answers){
   const res=MCANDS.map(c=>{
     let s=0,d=0,known=0,agree=[],gap=[],unk=[];
@@ -1442,7 +1439,7 @@ const M={phase:"start",N:0,qs:[],i:0,A:[]};
 function mStart(n){stat("match-"+n,"Match lancé ("+n+" questions)",1);M.phase="quiz";M.N=n;M.qs=draw(n);M.i=0;M.A=[];render4();window.scrollTo(0,0)}
 function mAnswer(u){
   const q=M.qs[M.i];
-  M.A[M.i]=u===null?{id:q.id,skip:true}:{id:q.id,u:u,w:1};
+  M.A[M.i]={id:q.id,u:u,w:1};
   M.i++;
   if(M.i>=M.N){M.phase="result";M.tab=null;stat("match-"+M.N+"-resultat","Match terminé ("+M.N+" questions)",1);
     const ok=M.A.filter(AVIS);if(ok.length>=3){const b=mScore(ok)[0];if(b.elig)stat("top-"+b.c,"Meilleur match : "+NAMES[b.c],1)}}
@@ -1470,7 +1467,7 @@ function mRenderStart(r){
     b.appendChild(el("b",null,x[1]));b.appendChild(el("small",{class:"mhint"},x[2]));
     b.onclick=()=>mStart(x[0]);s.appendChild(b);
   });
-  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. En 10, 20 ou 30 questions, elles sont tirées au hasard parmi 60, à égalité entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). En 60, tu réponds à toutes : certains thèmes en ont plus que d’autres (12 en économie, 4 à 7 ailleurs) et pèsent donc plus. Tu peux passer n’importe quelle question : « Pas d’avis » et « Je passe » ne comptent pas dans le résultat."));
+  s.appendChild(el("p",{class:"note",style:"margin:8px 0 0"},"Chaque question vient avec une explication et les arguments souvent avancés pour et contre (synthèse rédigée par Claude, une IA, non sourcée individuellement). Quand une source publique existe (Insee, Sénat, Cour des comptes, ministères…), elle est citée avec un lien : c’est le cas de "+Object.keys(SRC).length+" questions sur 60 pour l’instant. En 10, 20 ou 30 questions, elles sont tirées au hasard parmi 60, à égalité entre 10 thèmes (économie, retraites, immigration, sécurité, Europe, santé, école, écologie…). En 60, tu réponds à toutes : certains thèmes en ont plus que d’autres (12 en économie, 4 à 7 ailleurs) et pèsent donc plus. Tu peux répondre « Pas d’avis » à n’importe quelle question : ça ne compte pas dans le résultat."));
   s.appendChild(el("p",{class:"expl",style:"margin:10px 0 0"},"🔒 Tes réponses sont anonymes et ne sont pas enregistrées : elles restent sur ton appareil, personne ne les voit, pas même moi, et tout disparaît quand tu fermes la page."));
   r.appendChild(s);
   const n=el("section",{class:"note"});
@@ -1493,7 +1490,7 @@ function mGo(u){
   const c=document.querySelector(".qc");
   if(qBusy)return;
   if(!c||RMq.matches){mAnswer(u);return}
-  qBusy=true;c.classList.add(u===null?"out-u":u>0?"out-r":u<0?"out-l":"out-d");
+  qBusy=true;c.classList.add(u>0?"out-r":u<0?"out-l":"out-d");
   setTimeout(()=>{qBusy=false;qIn=true;mAnswer(u)},300);
 }
 function mRenderQuiz(r){
@@ -1533,8 +1530,6 @@ function mRenderQuiz(r){
     b.onclick=()=>mGo(x[0]);v.appendChild(b);
   });
   s.appendChild(v);
-  const sk=el("button",{class:"link qskip","aria-pressed":!!(cur&&cur.skip)},"Je passe cette question");
-  sk.onclick=()=>mGo(null);s.appendChild(sk);
   r.appendChild(s);
   if(qIn){qIn=false;void c.offsetWidth;c.classList.remove("in")}
 }
@@ -1628,7 +1623,7 @@ function mRenderAnswers(r,AT,res){
   AT.rows.forEach(x=>{
     const li=el("li");
     li.appendChild(el("div",{class:"aq"},(x.i+1)+". "+QS[x.a.id].q));
-    if(x.skip){li.appendChild(el("div",{class:"ar"},x.a.u===0?"Toi : pas d’avis (ne compte pas dans le calcul).":"Question passée."));ul.appendChild(li);return}
+    if(x.skip){li.appendChild(el("div",{class:"ar"},"Toi : pas d’avis (ne compte pas dans le calcul)."));ul.appendChild(li);return}
     li.appendChild(el("div",{class:"ar"},"Toi : "+LAB[x.a.u+2].toLowerCase()));
     const w=el("div",{class:"aw"});
     if(x.ws.length){
@@ -1712,13 +1707,12 @@ function mTabsScroll(bar){
 }
 function mRenderResult(r){
   const answered=M.A.filter(AVIS);
-  const skipped=M.A.filter(a=>a&&a.skip).length,noOp=M.A.filter(a=>a&&!a.skip&&a.u===0).length;
-  const parts=[];if(noOp)parts.push(noOp+" « pas d’avis »");if(skipped)parts.push(skipped+" question"+(skipped>1?"s":"")+" passée"+(skipped>1?"s":""));
-  const notCounted=parts.length?" ; "+parts.join(" et ")+(noOp+skipped>1?" ne comptent pas":" ne compte pas"):"";
+  const noOp=M.A.filter(a=>a&&a.u===0).length;
+  const notCounted=noOp?" ; "+noOp+" « pas d’avis » ne compte"+(noOp>1?"nt":"")+" pas":"";
   if(answered.length<3){
     const s=el("section");
     s.appendChild(el("h2",null,"Pas assez de réponses"));
-    s.appendChild(el("p",{class:"hint"},"Tu as passé ou répondu « pas d’avis » à presque toutes les questions : il faut au moins 3 réponses avec un avis pour calculer un résultat."));
+    s.appendChild(el("p",{class:"hint"},"Tu as répondu « pas d’avis » à presque toutes les questions : il faut au moins 3 réponses avec un avis pour calculer un résultat."));
     const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4()};s.appendChild(b);
     return r.appendChild(s);
   }
@@ -1727,7 +1721,7 @@ function mRenderResult(r){
   const hero=el("section",{class:"mhero"});
   if(!best.elig){
     hero.appendChild(el("div",{class:"th",style:"margin:0"},"Pas de résultat fiable"));
-    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses avec un avis, on ne connaît la position d’aucun candidat sur assez de questions (au moins un tiers, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou en en passant moins."));
+    hero.appendChild(el("p",{class:"hint",style:"margin:8px 0 0"},"Sur tes "+answered.length+" réponses avec un avis, on ne connaît la position d’aucun candidat sur assez de questions (au moins un tiers, et au moins 3) pour calculer un taux d’accord fiable. Rejoue avec plus de questions, ou avec moins de « pas d’avis »."));
     const b=el("button",{class:"mbtn"},"Rejouer");b.onclick=()=>{M.phase="start";render4();window.scrollTo(0,0)};hero.appendChild(b);
     r.appendChild(hero);
   }else{
@@ -1821,7 +1815,7 @@ function mRenderResult(r){
   r.appendChild(act);
 
   const n=el("section",{class:"note"});
-  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » et « Je passe » ne comptent pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un tiers de tes réponses (et au moins 3) : en dessous, on ne lui donne pas de score. En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
+  n.appendChild(el("p",null,"Calcul : pour chaque question où on connaît la position d’un candidat, on mesure ton accord avec lui (même avis : 100 %, un cran d’écart : 70 %, deux : 35 %, trois : 10 %, avis opposés : 0 %), puis on fait la moyenne. « Pas d’avis » ne compte pas. Les questions où sa position est inconnue ne comptent ni pour lui ni contre lui. Pour être classé, un candidat doit avoir une position connue sur au moins un tiers de tes réponses (et au moins 3) : en dessous, on ne lui donne pas de score. En cas d’égalité, celui dont on connaît le plus de positions passe devant. Chaque famille prend le taux de son candidat classé le plus proche de toi ; par thème, on ne retient que les candidats classés dont on connaît la position sur au moins la moitié de tes questions du thème."));
   n.appendChild(el("p",null,"Limites : positions tirées de mon résumé des programmes au 25 décembre 2026, complété par des interviews, débats et articles de presse : dans ce cas, la citation et le lien figurent dans l’onglet « Par candidat ». Certaines positions manquent, d’autres sont déduites ; Ruffin et Tondelier, qui se sont retirés, ne sont pas inclus ; Hollande n’est pas candidat déclaré."));
   r.appendChild(n);
 }
@@ -1925,7 +1919,9 @@ function show(n){
   document.getElementById("ptitle").textContent=TITLES[n];
   document.getElementById("psub").classList.toggle("hide",n>2);
   document.getElementById("subtabs").classList.toggle("hide",!(n===1||n===2));
-  document.getElementById("notes").classList.toggle("hide",n===0);
+  // notes de bas de page : seulement celles de la page affichée (rien sur l'accueil ni le Match)
+  document.getElementById("notes").classList.toggle("hide",n===0||n===4);
+  document.querySelectorAll("#notes p").forEach(p=>p.classList.toggle("hide",!p.dataset.v.split(" ").includes(String(n))));
   [1,2].forEach(i=>document.getElementById("s"+i).setAttribute("aria-selected",n===i));
   const top=n===2?1:n;
   document.querySelectorAll("[data-r]").forEach(a=>{if(+a.dataset.r===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});

@@ -1912,3 +1912,12 @@ jouées à l'écran sans anomalie, plus 90 pour la famille en tête ; clés de
 
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
 questions) et `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 25 décembre 2026 – Match : « Je passe » supprimé, notes rangées par page
+
+- « Je passe cette question » faisait la même chose que « Pas d'avis » (aucun
+  des deux ne compte) : lien supprimé, textes d'aide et code mis à jour.
+- Le bloc de notes du bas (`#notes`) était identique partout. Chaque paragraphe
+  porte maintenant `data-v` (numéros des vues) : 1er tour, 2d tour et
+  Programmes ont leurs notes ; rien sous le Match (l'écran de départ et le
+  résultat donnent déjà les avertissements).
