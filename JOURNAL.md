@@ -1831,3 +1831,5 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   de l'utilisateur). Il ne revient plus sur la question une fois
   l'explication ouverte. Désactivé si « réduire les animations » est demandé.
 - Explication ouverte : le bouton s'appelle « Réduire ».
+- Ensuite, à la demande de l'utilisateur : le reflet part dès l'affichage de la
+  question et tourne sans fin (toutes les 5 s) jusqu'à l'ouverture.

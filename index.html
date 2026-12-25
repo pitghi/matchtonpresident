@@ -338,11 +338,11 @@ body.home .foot{margin-top:0}
 .qc .qq{flex:1;display:flex;align-items:center;font-size:1.45rem;line-height:1.28;font-weight:750;letter-spacing:-.015em;margin:14px 0 12px}
 .qmore{border-top:1px solid var(--line);margin:0 -4px}
 .qmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 4px;font-size:.88rem;font-weight:600;color:var(--blueT)}
-/* après 5 s sur la question sans l'avoir ouvert : un reflet traverse les lettres de gauche à droite, 3 fois */
+/* tant que l'explication n'a pas été ouverte : un reflet traverse les lettres de gauche à droite, toutes les 5 s */
 .qmore{--halo:#7fb8ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qmore{--halo:#fff}}
 :root[data-theme="dark"] .qmore{--halo:#fff}
-@media (prefers-reduced-motion:no-preference){.qmore:not(.vu) summary span{color:transparent;background:linear-gradient(100deg,var(--blueT) 42%,var(--halo) 50%,var(--blueT) 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:halo 5s ease-in-out 5s 3}}
+@media (prefers-reduced-motion:no-preference){.qmore:not(.vu) summary span{color:transparent;background:linear-gradient(100deg,var(--blueT) 42%,var(--halo) 50%,var(--blueT) 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:halo 5s ease-in-out infinite}}
 @keyframes halo{0%{background-position:100% 0}30%,100%{background-position:0 0}}
 .qmore .expl{margin:2px 0 6px}
 .vote{display:flex;justify-content:center;align-items:flex-start;gap:3px;margin:28px 0 4px}
