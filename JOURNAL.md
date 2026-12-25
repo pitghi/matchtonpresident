@@ -354,9 +354,9 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
 - Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
-  Mélenchon, Polony, Retailleau, Riner, Roussel, de Villepin, Zemmour.
-- **À ajouter** : Philippe (`File:Édouard_Philippe_2019_(cropped).jpg` sur
-  Commons ; le téléchargement a échoué sur une erreur 429).
+  Mélenchon, Philippe, Polony, Retailleau, Riner, Roussel, de Villepin,
+  Zemmour.
+- **À ajouter** : Hollande (voir l'entrée du 24 décembre) et Lalanne.
 - Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
   ses originaux renvoient souvent l'erreur 429 (trop de requêtes).
   Ce qui marche le mieux :
@@ -1798,4 +1798,13 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   la déposer en 480 px dans `img/hollande.jpg`, puis ajouter à `PH` :
   `"hollande":{"f":"img/hollande.jpg","a":"Protogonos69","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_hollande_173638.jpg"}`
   (dédicace à Reims, 5 mars 2025).
-- Restent aussi sans photo : Philippe et Lalanne.
+- Reste aussi sans photo : Lalanne.
+
+## 25 décembre 2026 – Photo de Philippe
+
+- `img/philippe.jpg` : `File:Édouard_Philippe_2019_(cropped).jpg` (Commons),
+  Jacques Paquier, CC BY 2.0. Fichier envoyé par l'utilisateur, réduit à 480 px.
+- Philippe entre dans le tirage de l'accueil et de la page quiz (14 candidats) ;
+  sa photo s'affiche aussi quand il arrive premier du Match.
+- Hollande : la capture d'écran reçue n'est ni la photo de Reims (Commons) ni
+  celle de Paris-Est Créteil (Flickr). Auteur et licence inconnus : non ajoutée.
