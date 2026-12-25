@@ -1826,7 +1826,8 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
 
 ## 25 décembre 2026 – Match : halo sur « Comprendre le sujet »
 
-- Après 5 secondes sur une question, un halo bleu balaie le bouton de gauche à
-  droite, 3 fois (toutes les 5 s). Il ne revient plus sur la question une fois
+- Après 5 secondes sur une question, un reflet traverse les lettres du bouton de
+  gauche à droite, 3 fois (toutes les 5 s) : dans le texte, pas derrière (choix
+  de l'utilisateur). Il ne revient plus sur la question une fois
   l'explication ouverte. Désactivé si « réduire les animations » est demandé.
 - Explication ouverte : le bouton s'appelle « Réduire ».
