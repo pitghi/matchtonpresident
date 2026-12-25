@@ -337,7 +337,11 @@ body.home .foot{margin-top:0}
 .qth{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blueT);background:var(--chipbg);border-radius:999px;padding:4px 10px}
 .qc .qq{flex:1;display:flex;align-items:center;font-size:1.45rem;line-height:1.28;font-weight:750;letter-spacing:-.015em;margin:14px 0 12px}
 .qmore{border-top:1px solid var(--line);margin:0 -4px}
-.qmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 4px;font-size:.88rem;font-weight:600;color:var(--blueT)}
+.qmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 4px;font-size:.88rem;font-weight:600;color:var(--blueT);position:relative;overflow:hidden;border-radius:12px}
+/* après 5 s sur la question sans l'avoir ouvert : un halo balaie le bouton de gauche à droite, 3 fois */
+.qmore:not(.vu) summary::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--blueT) 42%,transparent),transparent) no-repeat 0 50%/min(45%,200px) 100%;transform:translateX(-46%);animation:halo 5s ease-in-out 5s 3}
+@keyframes halo{0%{transform:translateX(-46%)}32%,100%{transform:translateX(101%)}}
+@media (prefers-reduced-motion:reduce){.qmore summary::after{display:none}}
 .qmore .expl{margin:2px 0 6px}
 .vote{display:flex;justify-content:center;align-items:flex-start;gap:3px;margin:28px 0 4px}
 .vb{display:flex;flex-direction:column;align-items:center;gap:7px;width:69px;white-space:nowrap;background:none;border:0;padding:0;font:inherit;font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer;--ib:var(--card)}
@@ -1501,7 +1505,9 @@ function mRenderQuiz(r){
   const c=el("div",{class:"qc"+(qIn?" in":"")});
   c.appendChild(el("span",{class:"qth"},QTH.find(t=>t[0]===q.th)[1]));
   c.appendChild(el("p",{class:"qq"},q.q));
-  const d=el("details",{class:"qmore"});d.appendChild(el("summary",null,"Comprendre le sujet"));
+  const d=el("details",{class:"qmore"}),sm=el("summary",null,"Comprendre le sujet");d.appendChild(sm);
+  // une fois ouvert, plus de halo sur cette question
+  d.ontoggle=()=>{if(d.open)d.classList.add("vu");sm.textContent=d.open?"Réduire":"Comprendre le sujet"};
   const e=el("div",{class:"expl"});
   const X=EXPL3[q.id];
   e.appendChild(el("b",null,"C’est quoi ? "));e.appendChild(document.createTextNode(X[0]));

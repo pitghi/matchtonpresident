@@ -1823,3 +1823,10 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
   un bouton qui affiche tous les noms ; « Réduire » replie la liste.
 - Les noms suivent l'ordre du classement du joueur, et non plus l'alphabet, qui
   montrait presque toujours les mêmes candidats. Calcul inchangé.
+
+## 25 décembre 2026 – Match : halo sur « Comprendre le sujet »
+
+- Après 5 secondes sur une question, un halo bleu balaie le bouton de gauche à
+  droite, 3 fois (toutes les 5 s). Il ne revient plus sur la question une fois
+  l'explication ouverte. Désactivé si « réduire les animations » est demandé.
+- Explication ouverte : le bouton s'appelle « Réduire ».
