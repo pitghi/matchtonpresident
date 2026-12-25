@@ -353,10 +353,10 @@ https://pitghi.github.io/matchtonpresident/ y redirigent)
   personnalité. Redimensionnées à 480 px de large dans `img/<id>.jpg`.
 - Les crédits (auteur et licence) sont **obligatoires**. Ils sont dans l'objet
   `PH` de `index.html` et s'affichent sous la carte et dans « Crédits photos ».
-- Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Le Pen, Lisnard,
-  Mélenchon, Philippe, Polony, Retailleau, Riner, Roussel, de Villepin,
+- Présentes : Arthaud, Attal, Dupont-Aignan, Glucksmann, Hollande (hors
+  tirage), Le Pen, Lisnard, Mélenchon, Philippe, Polony, Retailleau, Riner, Roussel, de Villepin,
   Zemmour.
-- **À ajouter** : Hollande (voir l'entrée du 24 décembre) et Lalanne.
+- **À ajouter** : Lalanne.
 - Difficulté rencontrée : depuis l'environnement cloud, l'API de Commons et
   ses originaux renvoient souvent l'erreur 429 (trop de requêtes).
   Ce qui marche le mieux :
@@ -1794,17 +1794,16 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
 - La liste « Crédits photos » suit maintenant `PH` et non plus le tirage de
   l'accueil : le crédit de Hollande y figurera, alors qu'il reste exclu du
   tirage (pas candidat déclaré).
-- **À faire** : télécharger la photo (Commons répond 429), vérifier le cadrage,
-  la déposer en 480 px dans `img/hollande.jpg`, puis ajouter à `PH` :
-  `"hollande":{"f":"img/hollande.jpg","a":"Protogonos69","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_hollande_173638.jpg"}`
-  (dédicace à Reims, 5 mars 2025).
+- Photo ajoutée le 25 décembre (voir plus bas).
 - Reste aussi sans photo : Lalanne.
 
-## 25 décembre 2026 – Photo de Philippe
+## 25 décembre 2026 – Photos de Philippe et de Hollande
 
 - `img/philippe.jpg` : `File:Édouard_Philippe_2019_(cropped).jpg` (Commons),
   Jacques Paquier, CC BY 2.0. Fichier envoyé par l'utilisateur, réduit à 480 px.
 - Philippe entre dans le tirage de l'accueil et de la page quiz (14 candidats) ;
   sa photo s'affiche aussi quand il arrive premier du Match.
-- Hollande : la capture d'écran reçue n'est ni la photo de Reims (Commons) ni
-  celle de Paris-Est Créteil (Flickr). Auteur et licence inconnus : non ajoutée.
+- `img/hollande.jpg` : `File:François_hollande_173638.jpg` (Commons), dédicace
+  à Reims, 5 mars 2025, Protogonos69, CC BY-SA 4.0. Fichier envoyé par
+  l'utilisateur, recadré sur le visage (mention « recadrée » dans le crédit).
+  Affichée dans le résultat du Match ; toujours exclu du tirage de l'accueil.
