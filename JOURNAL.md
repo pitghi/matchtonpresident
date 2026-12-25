@@ -1833,3 +1833,82 @@ questions) et `claude/funny-bell-nn5buf` (analyse seulement).
 - Explication ouverte : le bouton s'appelle « Réduire ».
 - Ensuite, à la demande de l'utilisateur : le reflet part dès l'affichage de la
   question et tourne sans fin (toutes les 5 s) jusqu'à l'ouverture.
+
+## 25 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia, notices de la Commission
+jusqu'au n° 10443, relus le 25). Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 25 décembre 2026 ». Aucun retrait,
+ralliement ni nouveau candidat trouvé.
+- Hollande : toujours pas déclaré. Vidéo de vœux du 25 décembre ; « A la fin
+  de janvier, il y aura des décisions à prendre » (franceinfo).
+- Mélenchon (ni sortie de l'euro ni de l'UE) et Le Pen (compétences rendues
+  aux communes) : leurs entretiens au Grand Continent, relus.
+- Riner : premier meeting le 26 décembre au Gosier, pas encore de mesures. À
+  relire demain.
+
+Réalisme (C) : avis de Brigitte Dormont (Paris-Dauphine) sur l'assurance
+maladie de Lisnard (Public Sénat, 18 décembre), avec l'argument du candidat.
+Institut Montaigne toujours annoncé pour le 1er trimestre 2027. Repère de
+0,4 point inchangé.
+
+Quiz (D bis et D ter) : 2 positions nouvelles et 1 correction, 522 → 524 sur
+960, chacune avec sa preuve (extraits retrouvés mot pour mot dans la page).
+- Aides sociales réservées (28) : Mélenchon absent → −2 (« la préférence
+  nationale est contraire à l'égalité devant la loi », Grand Continent, 21
+  décembre ; même lecture que pour Villepin). 45 → 46.
+- Quitter l'UE (35) : Mélenchon −1 → −2 (« on ne sortira pas de l'Union
+  européenne », même entretien).
+- Plus de pouvoirs aux maires (44) : Le Pen absent → 1 (« On sanctuarise les
+  mairies, on leur rend des libertés », Grand Continent, 9 décembre ; rien sur
+  les hôpitaux, d'où 1). 43 → 44.
+- D bis : les 60 questions passées par mots-clés face aux 4 programmes de
+  `prog/` ; les questions sans position, face aux pages Votons de 14 candidats
+  (554 mesures relevées pour Dupont-Aignan). Rien d'autre d'explicite.
+- Non retenus : Hollande, heures supplémentaires (il regrette de les avoir
+  retaxées, « pas une bonne décision au moment où elle a été prise », LCP,
+  16 septembre : un regret, pas une proposition ; **à trancher par
+  l'utilisateur**) ; Attal, renouvelables (« doivent accélérer », rien sur les
+  subventions), jours de carence (« plan contre la dérive des arrêts
+  maladie »), heures supplémentaires (supprimer le plafond, pas l'impôt) ;
+  Le Pen, budget de l'UE (déjà à −2) ; Lisnard, 65 ans laissé à 2 (son
+  programme fixe l'âge légal à 65 ans, mais il parle aussi d'un âge « choisi
+  librement » : à revoir quand sa réforme sera publiée).
+- Lus sans résultat : 224 pages de mesures d'attalpresident.fr, accueil et
+  vidéos de npolony.fr (le « cahier » contient les avis des visiteurs),
+  nathalie-arthaud.info et accueil de Lutte ouvrière, franceinfo (Polony, 17
+  décembre ; Hollande, 7 septembre), LCP (Riner, Lisnard, Villepin), Public
+  Sénat (retraites), Grand Continent (guide du 24 décembre ; l'entretien de
+  Lisnard est annoncé). Rien de neuf pour Lalanne, Roussel ni Zemmour.
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Bloqués et utiles : observalgerie.com (Hollande sur LCI, 19 novembre),
+  comparattal.fr (comparateur d'Attal), data.assemblee-nationale.fr (votes),
+  politiquematin.fr, bfmtv.com, conseil-constitutionnel.fr, insee.fr,
+  senat.fr, justice.gouv.fr, service-public.gouv.fr.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : sources ajoutées aux 5 dernières questions qui n'en
+avaient pas, 14 (cotisations), 38 (intégration européenne), 44 (maires), 48
+(centres de santé) et 59 (énergies fossiles) : **les 60 questions ont une
+source**. Smic : inchangé au 1er janvier 2027 hors Mayotte, d'après une
+recherche (page officielle bloquée), donc rien à corriger. Budgets 2027 devant
+le Conseil constitutionnel : relire la question 28 après sa décision. Autres
+chiffres non revérifiés, sites officiels bloqués.
+
+Effet sur le classement (mêmes parties avant et après, 10 000 par longueur,
+4 000 en 60, réponses au hasard) : le n°1 change dans 2,0 / 2,5 / 3,0 / 3,1 %
+des parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Mélenchon
+6,7 → 5,7 % en 30. Joueurs calqués sur un candidat (≥ 17 positions, 30 %
+décalées, 30 questions) : bon n°1 94,6 % (94,3 % avant ; 96 à 100 % pour 12
+candidats, Polony 54 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360 parties
+jouées à l'écran sans anomalie, plus 90 pour la famille en tête ; clés de
+`PREUVES`, `PSRC`, `SRC` et `EXPL3` cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
+questions) et `claude/funny-bell-nn5buf` (analyse seulement).
