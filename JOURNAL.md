@@ -1912,3 +1912,112 @@ jouées à l'écran sans anomalie, plus 90 pour la famille en tête ; clés de
 
 Branches non fusionnées signalées : `claude/cool-tesla-f002ov` (partie de 100
 questions) et `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 26 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia, notices de la Commission
+jusqu'au n° 10443). Moyenne franceinfo toujours au 11 décembre, 47 sondages.
+Aucun chiffre modifié. Note de bas de page corrigée : clôture des parrainages
+le **5 mars 2027**, et non le 12 (Élysée, franceinfo, 23 décembre).
+
+Programmes (B) : « Programmes mis à jour le 26 décembre 2026 ». Aucun retrait,
+ralliement ni nouveau candidat trouvé. Hollande : toujours pas déclaré.
+- Le Pen et Dupont-Aignan (Parcoursup), Philippe (uniforme), Lisnard (armée
+  européenne, chômage), Mélenchon (carburants), Villepin (Smic), Roussel
+  (armée européenne) : une ligne ou une précision, avec sa source.
+- Riner : engagements généraux de son site. Son premier meeting a lieu ce soir
+  au Gosier, après cette mise à jour : **à relire demain**. Sa promesse sur
+  l'eau en Guadeloupe (France-Antilles, 25 décembre) n'a été vue que dans des
+  résumés de recherche : pas reprise.
+
+Réalisme (C) : aucune nouvelle analyse indépendante lisible. Institut
+Montaigne toujours annoncé pour le 1er trimestre 2027. Repère inchangé.
+
+Quiz (D bis et D ter) : 5 positions nouvelles et 3 corrections, 524 → 529 sur
+960, chacune avec sa preuve (extraits retrouvés mot pour mot dans la page).
+- **Supprimer Parcoursup (53) : Le Pen −1 → 2** (« Il faut supprimer
+  Parcoursup », vidéo du 16 novembre, AFP ; elle hésitait encore en octobre).
+- **Supprimer Parcoursup (53) : Dupont-Aignan −1 → 2** (franceinfo, 16
+  octobre). La page de son parti dit encore « réformer ».
+- **Uniforme obligatoire (50) : Philippe 1 → −1** (« La décision appartiendra à
+  chaque établissement », site de campagne).
+- Smic à 1 600 € (5) : Villepin absent → −1 (programme, chapitre 12).
+- TVA sur l'énergie et les carburants (9) : Mélenchon absent → −1 (Public
+  Sénat, 23 septembre ; ne parle que des carburants, d'où −1).
+- Chômage limité dans le temps (12) : Lisnard absent → 1 (réforme des durées,
+  sans chiffre, d'où 1 ; site de Nouvelle Énergie, 4 décembre).
+- Intégration européenne (38) : Lisnard absent → −1 (contre le fédéralisme et
+  l'armée européenne, mais pour des projets communs ; L'Express, 18 décembre) ;
+  Roussel absent → −1 (« Je ne vois pas comment il pourrait y avoir une armée
+  européenne », Sud Radio, 26 février 2025 : parle de la défense, contrairement
+  à la phrase écartée le 21 décembre).
+- Totaux : Lisnard 44 → 46, Mélenchon 46 → 47, Roussel 34 → 35, Villepin
+  34 → 35. Riner 7, Lalanne 8, Hollande 16, Polony 19 inchangés.
+- D bis : questions sans position passées par mots-clés face aux pages Votons
+  de 14 candidats (124 pages) : rien d'autre d'explicite.
+- Méthode : Swipe Your President publie, pour chaque candidat, des citations
+  avec leur lien (https://swipeyourpresident.com/candidats/<prénom-nom>).
+  Utilisé **seulement comme piste**, jamais comme preuve. Comparé aux
+  positions du site : c'est ce qui a fait trouver les 3 erreurs.
+- **Pistes sérieuses, page d'origine bloquée** (à ajouter si l'accès s'ouvre) :
+  - Polony, à une position du seuil de 20 : OTAN (elle ne veut pas sortir du
+    commandement intégré, BFMTV, 24 novembre), préférence nationale (contre,
+    Grand Jury, 1er novembre), Ve République (à garder, rtl.fr, 1er novembre) ;
+  - Retailleau : budget de l'UE (réduire la contribution, politico.eu, 13
+    octobre), uniforme « encouragé » (avecretailleau.fr), pensions indexées
+    (capital.fr, 8 décembre), ISF (contre, rmc.bfmtv.com, 2019) ;
+  - Philippe : OTAN (rester dans le commandement intégré, bfmtv.com, 5
+    novembre), baisse des taxes sur les carburants (contre, ladepeche.fr) ;
+  - Zemmour : chômage à un an (capital.fr, 27 novembre) ; Mélenchon : règle
+    d'or et peines planchers (melenchon.fr, refuse la lecture : 403) ; Attal :
+    peines minimales (doc.parti.re), aides aux étrangers (comparattal.fr) ;
+    Roussel : droit du sol (humanite.fr) ; Lisnard : uniforme au choix de
+    l'établissement (extrait introuvable sur la page citée).
+- **À trancher par l'utilisateur** :
+  - Lisnard, nouvelle Constitution (42), laissé à 1 : il juge « solides » les
+    institutions de la Ve (L'Opinion, octobre 2025, non lisible) mais propose
+    une réforme constitutionnelle ; −1 serait peut-être plus juste ;
+  - Retailleau, droit national (39), laissé à 1 : il veut limiter le droit
+    européen par la Constitution, mais écrit qu'il « restera au-dessus de nos
+    lois » ;
+  - Attal, nombre d'immigrés (27), laissé vide : « accueillir moins pour
+    accueillir mieux » (franceinfo, 26 mai, et son site), déjà écarté le 24.
+- Non retenus : Arthaud, TVA sur l'énergie laissée à 2 (elle dénonce la baisse
+  des taxes comme « trompe-l'œil » en septembre, mais veut supprimer toute la
+  TVA) ; Retailleau, OTAN (parle de l'OTAN, pas du commandement intégré) ;
+  Villepin, service civique (idée d'un service volontaire, surtout pour les
+  retraités) ; Attal, Smic (constat, pas de refus) et subventions aux
+  renouvelables (parle d'un moratoire) ; Philippe et Retailleau, RIC (propos de
+  2019) ; Roussel et Glucksmann, usage des armes et prisons (textes du parti).
+- Lus sans résultat : riner2027.fr, 42 pages de npolony.fr, L'Hémicycle
+  (Riner), Public Sénat (Roussel à l'EHPAD), franceinfo (entourage de Lisnard,
+  assurance maladie néerlandaise, vœux de Hollande), Grand Continent
+  (entretiens de Philippe, Retailleau, Glucksmann ; guide du 24 décembre).
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : les 60 questions ont déjà une source. Budgets 2027 :
+aucune décision du Conseil constitutionnel trouvée, donc questions 19 et 28
+inchangées, à relire après sa décision. Durée du chômage (question 12) : un
+résumé de recherche parle de 15 mois pour tous depuis septembre, au lieu de 18 ;
+non vérifiable (Unédic bloqué), rien de modifié. Autres chiffres non
+revérifiés, sites officiels bloqués (insee.fr, senat.fr).
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur,
+3 000 en 60, réponses au hasard) : le n°1 change dans 6,4 / 8,3 / 9,5 / 14,7 %
+des parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Le Pen
+5,9 → 5,2 % en 60. Joueurs calqués sur un candidat (≥ 17 positions, 30 %
+décalées, 30 questions) : bon n°1 95,7 % (95,8 % avant ; 98 à 100 % pour 12
+candidats, Polony 54 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360 parties
+jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et `EXPL3`
+cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembre :
+« Je passe » supprimé, notes rangées par page ; elle touche la ligne des
+parrainages corrigée ici, garder « 5 mars » en la fusionnant),
+`claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
