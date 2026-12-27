@@ -2021,3 +2021,84 @@ Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembr
 parrainages corrigée ici, garder « 5 mars » en la fusionnant),
 `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 27 décembre 2026 – Mise à jour quotidienne (programmes, quiz, sources)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia, notices de la Commission
+jusqu'au n° 10443, relus le 27). Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 27 décembre 2026 ». Aucun retrait,
+ralliement ni nouveau candidat trouvé. Hollande : toujours pas déclaré.
+- Riner : premier meeting du 26 décembre en Guadeloupe (franceinfo avec AFP) :
+  eau, vie chère, chlordécone, aucune mesure précise rapportée.
+- Le Pen : réforme des retraites du 17 novembre et discours de Mayotte du 13
+  décembre (marinelepen.com). Lisnard : pensions de plus de 2 200 €.
+  Retailleau : carburants. Villepin : autoroutes, avance de 400 € aux 18-25 ans
+  (LCP, 17 décembre). Attal : voiture électrique. Glucksmann : Smic à 1 700 €.
+
+Réalisme (C) : aucune nouvelle analyse indépendante trouvée. Institut Montaigne
+toujours annoncé pour le 1er trimestre 2027. Repère inchangé.
+
+Quiz (D bis et D ter) : 2 positions nouvelles et 1 correction, 529 → 531 sur
+960, chacune avec sa preuve (extraits retrouvés mot pour mot dans la page).
+- Pensions toujours indexées (19) : Lisnard absent → −1 (« désindexation
+  partielle et provisoire des pensions au-dessus de 2 200 euros », site de
+  Nouvelle Énergie, 11 décembre ; même lecture que pour Polony). 46 → 47.
+- Pensions toujours indexées (19) : Le Pen 1 → 2 (sa réforme « garantit
+  l'indexation de toute les pensions pendant cinq ans », site de campagne, 24
+  novembre, faute d'accord d'origine gardée). C'est l'engagement qui manquait
+  le 21 décembre. Total inchangé (44).
+- TVA sur l'énergie et les carburants (9) : Retailleau absent → −1 (veut baisser
+  le prix « sans toucher à la TVA », franceinfo, 18 septembre ; ne parle que des
+  carburants, d'où −1, comme Mélenchon). 42 → 43.
+- D bis : questions sans position passées par mots-clés face aux 4 programmes de
+  `prog/` (fichiers inchangés) : aucune correction.
+- Non retenus : Le Pen, capitalisation laissée à 1 (financée par des cotisations
+  patronales réorientées, 1 % logement par exemple, pas des cotisations
+  retraite) ; Philippe, TVA sur les carburants (demande de doubler les aides
+  ciblées, ne dit rien de la TVA) ; Roussel, TVA laissée à 1 (baisse sans
+  taux) ; Arthaud, armée européenne (dénonce le discours, sans position nette) ;
+  Roussel, AME et droit du sol (tribune de 2023 supprimée de pcf.fr, L'Humanité
+  bloquée ; rien dans ses discours de 2025 et 2026).
+- Pistes du 26 décembre recherchées dans les reprises d'Orange, de Yahoo et de
+  Public Sénat, sans succès : Polony (OTAN, préférence nationale, Ve
+  République), Philippe (OTAN), Zemmour (chômage), Retailleau (uniforme). Ces
+  pistes restent ouvertes.
+- Lus sans résultat : site de Riner, npolony.fr (accueil, communiqués), site de
+  Lisnard (RTL, Valeurs actuelles, LEGEND, Lyon, programme), articles récents
+  d'attalpresident.fr, discours de Le Pen à Colmar et à Rome, une trentaine de
+  pages de pcf.fr, Public Sénat et franceinfo sur Glucksmann.
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) :
+- Prisons (30) : 91 511 détenus, 63 434 places, 144,3 %, 9 297 matelas au sol au
+  1er novembre (ministère de la Justice, d'après BFMTV repris par Yahoo).
+- Heures supplémentaires (7) : exonérées d'impôt jusqu'à 7 500 € par an,
+  relèvement à 10 000 € annoncé (LCP, 9 novembre). Pas de confirmation qu'il
+  figure dans le budget adopté.
+- Aides sociales (28) : la condition d'un an de résidence vaut aussi pour les
+  APL (franceinfo). Budgets 2027 : le Conseil constitutionnel ne s'est pas
+  encore prononcé, décision attendue d'ici au 31 décembre ; relire alors 7, 19
+  et 28.
+- Autres chiffres non revérifiés, sites officiels bloqués (insee.fr, senat.fr,
+  justice.gouv.fr, conseil-constitutionnel.fr, unedic.org).
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur,
+3 000 en 60, réponses au hasard) : le n°1 change dans 1,2 / 1,7 / 2,4 / 4,1 %
+des parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Retailleau
+6,9 → 7,3 % en 30. Joueurs calqués sur un candidat (≥ 17 positions, 30 %
+décalées, 30 questions) : bon n°1 97,2 % (97,1 % avant ; 99 à 100 % pour 12
+candidats, Polony 70 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360 parties
+jouées à l'écran sans anomalie ; 107 preuves affichées, liens de 44 px ; clés
+de `PREUVES`, `PSRC`, `SRC` et `EXPL3` cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembre :
+« Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
+fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
