@@ -2102,3 +2102,82 @@ Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembr
 « Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
 fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 28 décembre 2026 – Mise à jour quotidienne (programmes, preuves du quiz)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia, notices de la Commission
+jusqu'au n° 10443, relus le 28). Page de la moyenne franceinfo non relue.
+Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 28 décembre 2026 ». Aucun retrait
+ni nouveau candidat trouvé. Hollande : toujours pas déclaré.
+- Riner : premières mesures (LCP, 28 décembre) : plan pour l'eau outre-mer
+  (2 à 2,5 Md€), prix limités sur dix produits, narcotrafic, école.
+- Lisnard : entretien au Grand Continent et résumé de LCP (28 décembre) :
+  septennat, ordonnances, référendum élargi, charte de l'immigration,
+  dérogation européenne, provinces.
+- Attal : logement et police municipale armée (site de campagne, 26 et 28
+  décembre). Villepin : tribune de soutien de 120 élus et personnalités (La
+  Tribune Dimanche, 27 décembre, d'après Yahoo).
+- Non repris : réactions aux frappes américaines sur Cuba (LCP, franceinfo),
+  des prises de position sur l'actualité et non des mesures.
+
+Réalisme (C) : aucune nouvelle analyse indépendante trouvée. Institut Montaigne
+toujours annoncé pour le 1er trimestre 2027. Repère inchangé.
+
+Quiz (D bis et D ter) : **aucune position changée** (531 sur 960). Deux preuves
+ajoutées à des positions existantes de Lisnard (Grand Continent, 28 décembre,
+extraits retrouvés mot pour mot) :
+- droit national (39), laissé à 1 : la primauté ne vaut que pour les « intérêts
+  vitaux » (immigration, sécurité), pas pour tout le droit européen ;
+- nouvelle Constitution (42), laissé à 1 : plusieurs révisions importantes, mais
+  dans l'esprit de la Ve ; un texte nouveau (« Ve République bis ») n'est que
+  sa troisième voie. Cela répond au doute noté le 26 décembre (−1 écarté).
+- D bis : questions sans position des 4 programmes de `prog/` repassées par
+  mots-clés : aucune correction.
+- Non retenus : Riner, fondamentaux (54) (« lire, écrire, compter » : un
+  principe, rien sur les programmes scolaires) ; Attal, uniforme (50)
+  (généralisation promise le 30 janvier 2024 « si cette expérimentation est
+  concluante », comme Premier ministre : conditionnel, et rien dans son projet) ;
+  Hollande, proportionnelle (41) (tribune du 8 février 2026, sans
+  « intégrale ») ; Polony, heures supplémentaires (7) (exonération de
+  cotisations, sur sa page outre-mer seulement).
+- **Piste importante, page d'origine non lisible** : Polony, départ plus tôt
+  pour pénibilité et carrières longues (21). Elle l'aurait dit au Grand Jury du
+  1er novembre (« nous allons évidemment prendre en compte les carrières longues
+  et la pénibilité », d'après monvote2027.fr, qui renvoie à YouTube ; aussi
+  Ouest-France, bloqué). Ce serait sa 20e position, le seuil pour être classée
+  en 60 questions.
+- Lus sans résultat : npolony.fr (projet, discours du 12 décembre, communiqués ;
+  le « cahier », avis des visiteurs, n'est pas à lire), actualités
+  d'attalpresident.fr, accueil des éditoriaux de Lutte ouvrière, questions
+  fréquentes de lafrancehumaniste.fr, accords de coalition de melenchon2027.fr
+  (texte collectif, pas une preuve), accueil de riner2027.fr. Swipe Your
+  President et monvote2027.fr : pistes seulement.
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : les 60 questions ont déjà une source. Chômage (12) :
+les 15 mois ne valent qu'après une rupture conventionnelle (Boursorama, 3 juin
+2026) ; le texte du site est donc juste, doute du 26 décembre levé. Budgets
+2027 : aucune décision du Conseil constitutionnel trouvée, attendue d'ici au 31
+décembre ; relire alors 7, 19 et 28. Autres chiffres non revérifiés (insee.fr,
+senat.fr, justice.gouv.fr, unedic.org, conseil-constitutionnel.fr bloqués).
+vie-publique.fr et assemblee-nationale.fr répondent, mais les pages de
+vie-publique essayées sont revenues vides.
+
+Effet sur le classement : aucun, aucune position n'a changé. Joueurs calqués sur
+un candidat (≥ 17 positions, 30 % décalées, 30 questions) : bon n°1 94,8 % (97 à
+100 % pour 12 candidats, Polony 55 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 360 parties
+jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et `EXPL3`
+cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembre :
+« Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
+fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
