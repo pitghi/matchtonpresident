@@ -1,0 +1,72 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #0F172A; -webkit-font-smoothing: antialiased; }
+.hb { position: absolute; left: 140px; top: 164px; width: 800px; height: 256px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.t { font-weight: 800; font-size: 64px; line-height: 72px; letter-spacing: -0.02em; white-space: nowrap; }
+.s { font-weight: 600; font-size: 40px; line-height: 50px; letter-spacing: -0.01em; color: #566074; white-space: nowrap; margin-top: 10px; }
+.s + .s { margin-top: 0; }
+.w { display: inline-block; }
+.mw .w { opacity: 0; }
+.ml { opacity: 0; }
+#h2 em, #h4 em, #h6 em { color: #C8102E; }
+em { font-style: normal; color: #1D3FBF; }
+
+  </style>
+  <div id="root" data-composition-id="titres" data-width="1080" data-height="1920">
+
+    <div id="h1" class="clip hb" data-start="0" data-duration="3.11" data-track-index="0" data-beat="accroche">
+      <div class="t" id="h1-t0"><span id="h1t0-0" class="w">Présidentielle</span> <span id="h1t0-1" class="w">2027 :</span></div>
+      <div class="t" id="h1-t1"><span id="h1t1-0" class="w">tu</span> <span id="h1t1-1" class="w">votes</span> <span id="h1t1-2" class="w"><em>pour</em></span> <span id="h1t1-3" class="w"><em>qui ?</em></span></div>
+      
+    </div>
+    <div id="h2" class="clip hb" data-start="3.2" data-duration="2.43" data-track-index="0" data-beat="match">
+      <div class="t mw" id="h2-t0"><span id="h2t0-0" class="w"><em>Fais</em></span> <span id="h2t0-1" class="w"><em>ton</em></span> <span id="h2t0-2" class="w"><em>match</em></span></div>
+      <div class="s ml" id="h2-s0"><span id="h2s0-0" class="w">Tu</span> <span id="h2s0-1" class="w">réponds,</span> <span id="h2s0-2" class="w">on</span> <span id="h2s0-3" class="w">compare.</span></div>
+    </div>
+    <div id="h3" class="clip hb" data-start="5.75" data-duration="2.4" data-track-index="0" data-beat="duree">
+      <div class="t mw" id="h3-t0"><span id="h3t0-0" class="w">10</span> <span id="h3t0-1" class="w">questions,</span></div>
+      <div class="t ml" id="h3-t1"><span id="h3t1-0" class="w"><em>2</em></span> <span id="h3t1-1" class="w"><em>minutes</em></span></div>
+      
+    </div>
+    <div id="h4" class="clip hb" data-start="8.3" data-duration="5.26" data-track-index="0" data-beat="questions">
+      <div class="t mw" id="h4-t0"><span id="h4t0-0" class="w">D’accord</span></div>
+      <div class="t ml" id="h4-t1"><span id="h4t1-0" class="w">ou</span> <span id="h4t1-1" class="w"><em>pas</em></span> <span id="h4t1-2" class="w"><em>d’accord ?</em></span></div>
+      
+    </div>
+    <div id="h5" class="clip hb" data-start="13.8" data-duration="4.78" data-track-index="0" data-beat="resultat">
+      <div class="t mw" id="h5-t0"><span id="h5t0-0" class="w">Découvre</span> <span id="h5t0-1" class="w">qui</span></div>
+      <div class="t mw" id="h5-t1"><span id="h5t1-0" class="w"><em>pense</em></span> <span id="h5t1-1" class="w"><em>comme</em></span> <span id="h5t1-2" class="w"><em>toi</em></span></div>
+      
+    </div>
+    <div id="h6" class="clip hb" data-start="18.95" data-duration="3.88" data-track-index="0" data-beat="programmes">
+      <div class="t mw" id="h6-t0"><span id="h6t0-0" class="w">Compare</span></div>
+      <div class="t ml" id="h6-t1"><span id="h6t1-0" class="w"><em>les</em></span> <span id="h6t1-1" class="w"><em>programmes</em></span></div>
+      
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.utils.toArray('#h2-t0 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 3.25 + i * 0.1));
+      tl.fromTo('#h2-s0', {"opacity":0,"filter":"blur(8px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.18,"ease":"power2.out","immediateRender":false}, 3.75);
+      gsap.utils.toArray('#h3-t0 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 5.8 + i * 0.1));
+      tl.fromTo('#h3-t1', {"opacity":0,"filter":"blur(8px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.18,"ease":"power2.out","immediateRender":false}, 6.25);
+      gsap.utils.toArray('#h4-t0 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 8.35 + i * 0.067));
+      tl.fromTo('#h4-t1', {"opacity":0,"filter":"blur(8px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.18,"ease":"power2.out","immediateRender":false}, 8.75);
+      gsap.utils.toArray('#h5-t0 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 13.85 + i * 0.1));
+      gsap.utils.toArray('#h5-t1 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 14.15 + i * 0.12));
+      gsap.utils.toArray('#h6-t0 .w').forEach((el, i) => tl.fromTo(el, {"opacity":0,"filter":"blur(6px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.13,"ease":"power2.out","immediateRender":false}, 19 + i * 0.067));
+      tl.fromTo('#h6-t1', {"opacity":0,"filter":"blur(8px)"}, {"opacity":1,"filter":"blur(0px)","duration":0.18,"ease":"power2.out","immediateRender":false}, 19.25);
+      gsap.utils.toArray('#h1 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 2.8 + i * 0.025));
+      gsap.utils.toArray('#h2 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 5.3 + i * 0.025));
+      gsap.utils.toArray('#h3 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 7.9 + i * 0.025));
+      gsap.utils.toArray('#h4 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 13.3 + i * 0.025));
+      gsap.utils.toArray('#h5 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 18.3 + i * 0.025));
+      gsap.utils.toArray('#h6 .w').forEach((el, i) => tl.fromTo(el, {opacity: 1, filter: 'blur(0px)'}, {opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', immediateRender: false}, 22.6 + i * 0.025));
+      window.__timelines["titres"] = tl;
+    })();
+  </script>
+</template>

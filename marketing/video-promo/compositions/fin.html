@@ -1,0 +1,39 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #0F172A; -webkit-font-smoothing: antialiased; }
+#f-word { position: absolute; left: 90px; width: 900px; top: 555px; text-align: center; font-weight: 800; font-size: 74px; line-height: 96px; letter-spacing: -0.045em; white-space: nowrap; opacity: 0; }
+#f-word b { color: #1D3FBF; font-weight: 800; } #f-word i { color: #C8102E; font-style: normal; }
+.f-row { position: absolute; left: 340px; display: flex; align-items: center; gap: 26px; font-weight: 800; font-size: 72px; line-height: 88px; letter-spacing: -0.03em; white-space: nowrap; opacity: 0; }
+.f-ck { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+#f-url { position: absolute; left: 150px; width: 780px; top: 1040px; text-align: center; background: #1D3FBF; color: #fff; border-radius: 999px; padding: 28px 0; font-weight: 700; font-size: 50px; line-height: 60px; letter-spacing: -0.02em; opacity: 0; box-shadow: 0 22px 50px rgba(29,63,191,0.35); }
+#f-note { position: absolute; left: 90px; width: 900px; top: 1184px; text-align: center; font-weight: 600; font-size: 32px; line-height: 42px; color: #566074; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="fin" data-width="1080" data-height="1920">
+
+    <div id="f-word"><b>match</b>ton<i>président</i>2027</div>
+    <div id="f-r0" class="f-row" style="top:700px"><span class="f-ck" style="background:#1D3FBF"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Gratuit</span></div>
+    <div id="f-r1" class="f-row" style="top:802px"><span class="f-ck" style="background:#C8102E"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Sans pub</span></div>
+    <div id="f-r2" class="f-row" style="top:904px"><span class="f-ck" style="background:#1D3FBF"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Anonyme</span></div>
+    <div id="f-url">matchtonpresident2027.fr</div>
+    <div id="f-note">Sans inscription · sans consigne de vote</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo('#f-word', { opacity: 0, y: 24, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out', immediateRender: false }, 0.3);
+      tl.fromTo('#f-r0', { opacity: 0, x: -50, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.7)', immediateRender: false }, 1);
+      tl.fromTo('#f-r1', { opacity: 0, x: -50, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.7)', immediateRender: false }, 1.45);
+      tl.fromTo('#f-r2', { opacity: 0, x: -50, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.7)', immediateRender: false }, 1.9);
+      tl.fromTo('#f-url', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: false }, 2.5);
+      tl.fromTo('#f-url', { scale: 1 }, { scale: 1.045, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, 3.7);
+      tl.fromTo('#f-note', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out', immediateRender: false }, 2.9);
+
+      window.__timelines["fin"] = tl;
+    })();
+  </script>
+</template>

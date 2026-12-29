@@ -1,0 +1,8 @@
+node_modules/
+.hyperframes/
+renders/*.mp4
+renders/work-*/
+renders/.*hf-transaction*/
+prep/_voice_tmp/
+renders/*.log
+snap/

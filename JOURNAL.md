@@ -2268,3 +2268,14 @@ Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembr
 « Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
 fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 29 décembre 2026 – Vidéo promo verticale (v1)
+
+- `marketing/video-promo/` : projet HyperFrames d'une vidéo 1080×1920 de 29,5 s,
+  muette (ni voix ni musique), faite avec les vrais écrans mobiles du site.
+  Film plan par plan dans `SPEC.md`, commandes dans `REPRISE.md`. Le MP4 n'est
+  pas versionné. Aucun fichier du site n'a changé.
+- Neutralité : ni nom, ni photo, ni score dans l'accueil et le résultat ; aucun
+  sondage montré ; fiches des programmes floutées.
+- Carton final : « Gratuit · Sans pub · Anonyme » (conforme aux mentions légales).
+  Si le site affiche un jour de la pub ou enregistre les réponses, refaire la vidéo.

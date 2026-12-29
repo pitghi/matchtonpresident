@@ -1,0 +1,29 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+#d-bg { position: absolute; inset: 0; background: #F6F7FB; }
+#d-b { position: absolute; left: -620px; top: 260px; width: 1400px; height: 1400px; border-radius: 50%; background: radial-gradient(circle at center, rgba(37,84,235,0.46) 0%, rgba(37,84,235,0.18400000000000002) 40%, rgba(37,84,235,0) 70%); }
+#d-r { position: absolute; left: 320px; top: 560px; width: 1400px; height: 1400px; border-radius: 50%; background: radial-gradient(circle at center, rgba(225,29,52,0.38) 0%, rgba(225,29,52,0.15200000000000002) 40%, rgba(225,29,52,0) 70%); }
+#d-b2 { position: absolute; left: -100px; top: 1300px; width: 1300px; height: 1300px; border-radius: 50%; background: radial-gradient(circle at center, rgba(37,84,235,0.22) 0%, rgba(37,84,235,0.08800000000000001) 40%, rgba(37,84,235,0) 70%); }
+
+  </style>
+  <div id="root" data-composition-id="decor" data-width="1080" data-height="1920">
+    <div id="d-bg" data-layout-ignore></div>
+    <div id="d-b" data-layout-ignore></div>
+    <div id="d-r" data-layout-ignore></div>
+    <div id="d-b2" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo('#d-b', { y: 0, x: 0 }, { y: 240, x: 90, duration: 14.75, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, 0);
+      tl.fromTo('#d-r', { y: 0, x: 0 }, { y: -260, x: -80, duration: 14.75, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, 0);
+
+      window.__timelines["decor"] = tl;
+    })();
+  </script>
+</template>
