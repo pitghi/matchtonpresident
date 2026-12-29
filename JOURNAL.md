@@ -2181,3 +2181,90 @@ Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembr
 « Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
 fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 29 décembre 2026 – Mise à jour quotidienne (programmes, positions du Match)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr et notices de la Commission jusqu'au n° 10446,
+relus le 29 ; les trois nouvelles sont des baromètres). Moyenne franceinfo
+toujours au 11 décembre, 47 sondages. Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 29 décembre 2026 ». Aucun retrait
+ni nouveau candidat (liste franceinfo identique). Hollande : toujours pas
+déclaré.
+- Attal : politique européenne de l'intelligence artificielle, premiers soins
+  en pharmacie et vaccin contre les papillomavirus (site de campagne, 27 et 29
+  décembre).
+- Philippe : une ligne santé, qui manquait (site de campagne).
+- Le Pen : communes et conseiller territorial (lettre aux maires, novembre).
+- Villepin : métiers de l'enseignement (programme, chapitre 20).
+- Non repris : décompte des promesses de parrainage (franceinfo, 29 décembre),
+  réactions aux frappes sur Cuba.
+
+Réalisme (C) : aucune nouvelle analyse indépendante trouvée. Institut Montaigne
+toujours annoncé pour le 1er trimestre 2027 (sa note « le compromis regagne du
+terrain » est bloquée). Repère inchangé.
+
+Quiz (D bis et D ter) : 2 positions nouvelles et 1 correction, 531 → 533 sur
+960, chacune avec sa preuve (extraits retrouvés mot pour mot dans la page).
+- Assureurs privés (47) : Philippe absent → −2 (« assume ses désaccords avec
+  David Lisnard sur […] la mise en concurrence de la Sécurité sociale avec les
+  assureurs privés », son site, émission « Franc Jeu » du 6 décembre). C'est la
+  déclaration claire qui manquait le 21 décembre. 43 → 44.
+- Enseignants +15 % (51) : Villepin absent → 1 (« au moins 10 % », proposition
+  189 : sous le seuil, d'où 1). Oubliée par les audits précédents alors qu'elle
+  est dans `prog/villepin.json`. 35 → 36.
+- Aides sociales réservées (28) : Roussel −1 → −2 (tribune du 7 avril 2026
+  contre la « préférence nationale » ; même lecture que pour Mélenchon et
+  Villepin). Total inchangé (35).
+- D bis : Villepin et Philippe relus mesure par mesure ; Mélenchon et
+  Dupont-Aignan, questions sans position repassées par mots-clés. Rien d'autre.
+- Non retenus : Philippe, ARS (46) (interrogé dessus, il répond « diviser par
+  deux le nombre d'agences sanitaires », sans dire s'il les supprime),
+  renouvelables (57) (« développer », rien sur les subventions), ISF (0)
+  (seulement l'IFI des logements loués) ; Glucksmann et Attal, aides sociales
+  (28) (débat du 16 novembre : parlent du seul logement social) ; Glucksmann,
+  pensions (19) (petites retraites seulement) ; Retailleau, 65 ans laissé à 1
+  (minimum 63 ans, taux plein à 65) ; Villepin, chômage (12) (« revenu de
+  transition » de deux ans, déjà écarté) ; Glucksmann et Roussel, usage des
+  armes (31) (communiqués de parti) ; Le Pen, grandes fortunes (8) (impôt sur la
+  fortune financière, mais successions allégées).
+- Lus sans résultat : tout edouardphilippe.fr, marinelepen.com et
+  lafrancehumaniste.fr (par mots-clés), nathalie-arthaud.info, npolony.fr
+  (communiqués), riner2027.fr, dix pages de pcf.fr, republicains.fr et
+  debout-la-france.fr (articles de novembre et décembre), Votons (Riner,
+  Zemmour, Lalanne), franceinfo et Sud Radio sur le meeting de Riner. Swipe Your
+  President : pistes seulement.
+- Bloqués et utiles : dupontaignan.fr, ericzemmour.fr, glucks2027.fr,
+  comparattal.fr, doc.parti.re, avecretailleau.fr, fabienroussel2027.fr,
+  la1ere.franceinfo.fr (Riner en Martinique et en Guyane, 28 et 29 décembre).
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés. La piste de Polony
+  sur la pénibilité (21) reste sans page d'origine lisible.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) :
+- **Conseil constitutionnel : décisions sur les deux budgets le mercredi 30
+  décembre** (LCP, 29 décembre). Questions 28 (aides sociales) et 57
+  (renouvelables : contrats photovoltaïques de 2006-2010 résiliés) complétées en
+  ce sens. **À relire demain : 7, 19, 28 et 57.**
+- Smic : inchangé au 1er janvier 2027, d'après plusieurs résumés de recherche.
+  Autres chiffres non revérifiés (insee.fr, senat.fr, unedic.org,
+  service-public.gouv.fr, conseil-constitutionnel.fr bloqués).
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur,
+3 000 en 60, réponses au hasard) : le n°1 change dans 2,5 / 4,0 / 5,1 / 5,5 %
+des parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Villepin
+14,1 → 13,5 % en 30. Joueurs calqués sur un candidat (≥ 17 positions, 30 %
+décalées, 30 questions) : bon n°1 94,6 % (94,8 % avant ; 96 à 100 % pour 12
+candidats, Polony 53 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 390 parties
+jouées à l'écran sans anomalie ; 112 preuves affichées ; clés de `PREUVES`,
+`PSRC`, `SRC` et `EXPL3` cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembre :
+« Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
+fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
