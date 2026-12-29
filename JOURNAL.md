@@ -2279,3 +2279,9 @@ fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
   sondage montré ; fiches des programmes floutées.
 - Carton final : « Gratuit · Sans pub · Anonyme » (conforme aux mentions légales).
   Si le site affiche un jour de la pub ou enregistre les réponses, refaire la vidéo.
+
+## 29 décembre 2026 – Quatre vidéos promo, une par direction artistique
+
+- `marketing/video-da/` : affiche électorale, appli de rencontre, typo géante et
+  isoloir (16,5 à 19 s, muettes). Détails et commandes dans son `README.md`. Les
+  MP4 ne sont pas versionnés. Aucun fichier du site n'a changé.
