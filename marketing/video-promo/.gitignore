@@ -6,3 +6,4 @@ renders/.*hf-transaction*/
 prep/_voice_tmp/
 renders/*.log
 snap/
+*.npy
