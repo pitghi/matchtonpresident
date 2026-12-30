@@ -2268,3 +2268,82 @@ Branches non fusionnées signalées : `claude/dazzling-bell-gp6ssl` (25 décembr
 « Je passe » supprimé, notes rangées par page ; garder « 5 mars » en la
 fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 30 décembre 2026 – Mise à jour quotidienne (programmes, positions du Match)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia et notices de la Commission
+jusqu'au n° 10447, un classement de personnalités, relus le 30). Page de la
+moyenne franceinfo non relue. Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 30 décembre 2026 ». Aucun retrait
+ni nouveau candidat (liste LCP mise à jour le 30 décembre). Hollande : toujours
+pas déclaré.
+- Attal : PME, tabac, garantie Visale (courriers du 11 décembre, publiés du 28
+  au 30) ; énergie, plan « Messmer II », qui manquait (site de campagne).
+- Lisnard : âge de 65 ans présenté comme une étape, projet détaillé annoncé pour
+  janvier, France 2 non privatisée (franceinfo, 30 décembre) ; voile (Grand
+  Continent, 28 décembre) ; accise sur l'électricité (meeting de Lyon).
+- Arthaud : retraite à 60 ans. Polony : meeting à Bordeaux le 16 janvier, pas de
+  mesure nouvelle, rien ajouté.
+
+Réalisme (C) : aucune nouvelle analyse indépendante lisible. Institut Montaigne
+toujours annoncé pour début 2027. The Conversation a publié une analyse du projet
+de Lisnard (site bloqué, non lue). Repère inchangé.
+
+Quiz (D bis et D ter) : 1 position nouvelle et 1 correction, 533 → 534 sur 960,
+extraits retrouvés mot pour mot dans la page.
+- Subventions au solaire et à l'éolien (57) : Attal absent → −2 (« certains
+  veulent stopper leur financement […] Ce contresens historique et scientifique
+  est incompréhensible », L'Info durable, 2 juillet 2025 ; son plan énergie veut
+  aussi les accélérer). C'est la phrase sur le financement qui manquait les 23,
+  25 et 26 décembre. 38 → 39.
+- Retraite à 60 ans (17) : Arthaud 1 → 2 (« une retraite à 60 ans », éditorial
+  signé, 24 juin 2024 ; CNews, 2 octobre 2026 : « défend la retraite à 60 ans
+  avec 40 annuités »). Total inchangé (31).
+- Deux preuves ajoutées à des positions inchangées de Retailleau (entretien du 2
+  septembre) : droit national (39) laissé à 1 et Constitution (42) laissé à 1
+  (« La révision de la Constitution est la mère de toutes les batailles », mais
+  il dit bonnes les institutions de la Ve).
+- D bis : `prog/` n'a pas changé depuis la veille ; seule la pénibilité (21) y a
+  été recherchée de nouveau, sans correction. Les 60 questions ont été
+  confrontées aux citations de Swipe Your President pour 15 candidats (piste
+  seulement).
+- Non retenus : Philippe, budget de l'UE (37) (contre une baisse unilatérale, ne
+  parle pas de hausse) ; Lisnard, TVA (9) (l'accise n'est pas la TVA) ; Attal,
+  pénalités pour les arrêts maladie (rien sur la carence) ; Arthaud, TVA laissée à 2
+  (déjà tranché) ; Mélenchon, peines planchers et expulsions (communiqués de LFI).
+- Pistes sérieuses, page d'origine non lisible : Arthaud, usage des armes (31)
+  (« c'est non, mille fois non », X, 10 septembre) ; Villepin, pensions (19)
+  (« une erreur que de désindexer », LCI, 17 septembre) ; Zemmour, chômage à un an
+  (12) (capital.fr et economiematin.fr, 27 novembre) ; Polony, pénibilité (21) :
+  la page de Public Sénat sur le Grand Jury n'a pas de transcription.
+- Bloqués et utiles : la1ere.franceinfo.fr et franceguyane.fr (Riner en Guyane, 29
+  et 30 décembre), ladepeche.fr, theconversation.com, objectif2027.fr.
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : les 60 questions ont une source. **Conseil
+constitutionnel : décisions sur les budgets attendues ce jour, pas encore parues
+à 17 h 50 (heure de Paris). À relire demain : 7, 19, 28 et 57.** Détenus : le
+chiffre du 1er novembre reste le dernier trouvé. Autres chiffres non revérifiés
+(insee.fr, senat.fr, unedic.org, conseil-constitutionnel.fr bloqués).
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur, 2 666
+en 60, réponses au hasard) : le n°1 change dans 2,7 / 3,9 / 4,7 / 5,4 % des
+parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Arthaud 13,8 → 13,3 % en
+10. Joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées, 30
+questions) : bon n°1 94,8 % (94,9 % avant ; 98 à 100 % pour 12 candidats, Polony
+44 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 390 parties
+jouées à l'écran sans anomalie, plus 90 pour la famille en tête ; clés de
+`PREUVES`, `PSRC`, `SRC` et `EXPL3` cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/vibrant-mayer-bj1jdf` (29 et 30
+décembre : vidéos promo), `claude/dazzling-bell-gp6ssl` (25 décembre : « Je
+passe » supprimé ; garder « 5 mars » en la fusionnant),
+`claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
