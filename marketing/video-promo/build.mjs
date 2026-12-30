@@ -135,7 +135,7 @@ F.heads([
   { id: 'h2', beat: 'match', start: 3.2, t: [['<em>Fais</em> <em>ton</em> <em>match</em>', 'w']], s: [['Tu réponds, on compare.', 'l']] },
   { id: 'h3', beat: 'duree', start: 5.75, t: [['10 questions,', 'w'], ['<em>2</em> <em>minutes</em>', 'l']], s: [] },
   { id: 'h4', beat: 'questions', start: 8.3, t: [['D’accord', 'w'], ['ou <em>pas</em> <em>d’accord_?</em>', 'l']], s: [] },
-  { id: 'h5', beat: 'resultat', start: 13.8, t: [['Découvre qui', 'w'], ['<em>pense</em> <em>comme</em> <em>toi</em>', 'w']], s: [] },
+  { id: 'h5', beat: 'resultat', start: 13.8, t: [['Quel candidat', 'w'], ['<em>pense</em> <em>comme</em> <em>toi_?</em>', 'w']], s: [] },
   { id: 'h6', beat: 'programmes', start: 18.95, t: [['Compare', 'w'], ['<em>les</em> <em>programmes</em>', 'l']], s: [] },
 ], { h1: 2.8, h2: 5.3, h3: 7.9, h4: 13.3, h5: 18.3, h6: 22.6 });
 const { wordsIn, lineIn, headOut } = F;

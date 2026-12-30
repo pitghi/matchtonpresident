@@ -8,7 +8,7 @@
 | 3–5,7 s | Fais ton match | Le bouton sort, tapé à 4,95 s |
 | 5,7–8,2 s | 10 questions, 2 minutes | « 10 questions » tapé à 7,6 s |
 | 8,3–13,7 s | D'accord ou pas d'accord ? | Trois cartes, « D'accord » puis « Pas d'accord » |
-| 13,8–18,6 s | Découvre qui pense comme toi | Résultat, puis classement qui se remplit |
+| 13,8–18,6 s | Quel candidat pense comme toi ? | Résultat, puis classement qui se remplit |
 | 19–22,8 s | Compare les programmes | Thème « Économie » tapé, liste des candidats |
 | 23,2–29,5 s | matchtonprésident2027 | Gratuit · Sans pub · Anonyme, adresse du site |
 

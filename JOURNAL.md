@@ -2285,3 +2285,9 @@ fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 - `marketing/video-da/` : affiche électorale, appli de rencontre, typo géante et
   isoloir (16,5 à 19 s, muettes). Détails et commandes dans son `README.md`. Les
   MP4 ne sont pas versionnés. Aucun fichier du site n'a changé.
+
+## 30 décembre 2026 – Vidéos promo : phrase du résultat
+
+- « Découvre qui pense comme toi » laissait croire qu'on montre les réponses
+  d'autres personnes. Remplacé par « Quel candidat pense comme toi ? » dans
+  `video-promo`, `video-da/rencontre` et `video-da/isoloir`.
