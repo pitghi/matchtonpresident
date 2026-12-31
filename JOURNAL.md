@@ -2347,3 +2347,76 @@ décembre : vidéos promo), `claude/dazzling-bell-gp6ssl` (25 décembre : « Je
 passe » supprimé ; garder « 5 mars » en la fusionnant),
 `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 31 décembre 2026 – Mise à jour quotidienne (programmes, sources du Match)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr, liste Wikipédia et notices de la Commission
+jusqu'au n° 10447, relus le 31). Moyenne franceinfo non relue. Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 31 décembre 2026 ». Aucun retrait
+ni nouveau candidat. Hollande : toujours pas déclaré (vœux du 31 décembre :
+« à la place qui sera la mienne », Sud Radio).
+- Attal : santé mentale (courrier aux psychologues, publié le 31 décembre).
+- Le Pen : reviendrait sur la garantie « émeutes » des contrats d'assurance
+  (CNEWS, 30 décembre).
+- Zemmour : CSG supprimée pour tous les actifs, Arcom supprimée (meeting de
+  Toulon du 21 novembre, franceinfo). Ces deux mesures manquaient.
+- Roussel : candidature maintenue, selon Ian Brossat, son directeur de campagne
+  (franceinfo, 31 décembre).
+- À suivre : Xavier Bertrand doit se déclarer en janvier (Sud Radio) ; pas
+  ajouté tant qu'il ne l'est pas. Les vœux des candidats (Sud Radio) ne
+  contiennent pas de mesure.
+
+Réalisme (C) : aucune nouvelle analyse indépendante trouvée. Institut Montaigne
+toujours annoncé pour le 1er trimestre 2027. Repère inchangé.
+
+Quiz (D bis et D ter) : **aucune position changée** (534 sur 960).
+- D bis : `prog/` inchangé ; questions sans position des 4 programmes complets
+  repassées par mots-clés, sans correction.
+- Non retenus : Lisnard et Retailleau, service civique obligatoire (55)
+  (franceinfo, 18 novembre : « service national obligatoire », sujet voisin déjà
+  écarté le 22 décembre) ; Glucksmann, pensions (19) (faire contribuer les
+  retraités aisés, rien sur l'indexation) ; Lisnard, uniforme (50) (le mot
+  désigne les policiers dans son entretien au Grand Continent) ; Riner, 35 heures
+  (déjà à 1).
+- Hollande, TVA sur l'énergie (9) : revérifiée, 2 confirmé (« sur l'énergie, y
+  compris les carburants […] ramené à 0 % », LCP, août).
+- Parcourus par mots-clés, sans résultat : discours d'Arthaud (juin et 26 sept.),
+  discours de Roussel d'août 2025, de septembre 2025, de mai et d'août 2026,
+  communiqués de Polony, franceinfo (Polony, 17 décembre ; Glucksmann, 27
+  décembre ; service national), Orange, CNEWS et Yahoo sur le livre de Hollande,
+  Sud Radio sur Lisnard. Swipe Your President : pistes seulement, pages pas
+  modifiées depuis le 28 décembre.
+- Pistes toujours sans page d'origine lisible : Zemmour, chômage à douze mois
+  (12) (economiematin.fr, bloqué) ; Arthaud, usage des armes (31) ; Villepin,
+  pensions (19) ; Polony, OTAN (36) et pénibilité (21).
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) : **budgets 2027 validés pour l'essentiel par le Conseil
+constitutionnel le 30 décembre** (LCP, Yahoo, franceinfo).
+- Aides sociales (28) : le délai d'un an de résidence est validé sur le fond.
+  Numéro d'article retiré du texte : les sources divergent (37 ou 64).
+- Renouvelables (57) : résiliation des contrats photovoltaïques validée.
+- Pensions (19) : rien à corriger, toutes restent indexées en 2027.
+- Heures supplémentaires (7) : toujours aucune confirmation que le plafond de
+  10 000 € figure dans la loi votée ; rejeté au Sénat en novembre (résumé de recherche). Texte
+  inchangé, à relire quand la loi sera publiée.
+- Autres chiffres non revérifiés (insee.fr, senat.fr, unedic.org,
+  conseil-constitutionnel.fr bloqués).
+
+Effet sur le classement : aucun, aucune position n'a changé. Joueurs calqués sur
+un candidat (≥ 17 positions, 30 % décalées, 30 questions) : bon n°1 95,7 % (98 à
+100 % pour 12 candidats, Polony 55 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 390 parties
+jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et `EXPL3`
+cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/vibrant-mayer-bj1jdf` (vidéos
+promo), `claude/dazzling-bell-gp6ssl` (« Je passe » supprimé ; garder « 5 mars »
+en la fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
