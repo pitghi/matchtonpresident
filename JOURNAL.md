@@ -2420,3 +2420,83 @@ Branches non fusionnées signalées : `claude/vibrant-mayer-bj1jdf` (vidéos
 promo), `claude/dazzling-bell-gp6ssl` (« Je passe » supprimé ; garder « 5 mars »
 en la fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
 `claude/funny-bell-nn5buf` (analyse seulement).
+
+## 1er janvier 2027 – Mise à jour quotidienne (programmes, positions du Match)
+
+Sondages (A) : rien de nouveau. Dernière enquête : Toluna Harris Interactive
+du 15-17 décembre (sondax.fr « mis à jour le 1er janvier », liste Wikipédia ;
+aucune notice 2027 à la Commission). Moyenne franceinfo relue : toujours au 11
+décembre, 47 sondages. Aucun chiffre modifié.
+
+Programmes (B) : « Programmes mis à jour le 1er janvier 2027 ». Aucun retrait
+ni nouveau candidat. Hollande : toujours pas déclaré. Vœux des candidats
+(franceinfo, 1er janvier) : pas de mesure nouvelle.
+- Attal : taxis et VTC (courrier publié le 1er janvier) ; Smic et semaine de
+  quatre jours (CNEWS, 24 décembre).
+- Retailleau : candidature maintenue et détail de la décote avant 65 ans, selon
+  son porte-parole (franceinfo, 30 décembre).
+- Lisnard : coalition s'il n'a pas de majorité absolue, selon un porte-parole de
+  son parti (Sud Radio, 29 décembre).
+- **À suivre** : un retrait de Retailleau est évoqué par la presse (La Dépêche,
+  reprise par Orange), sans annonce ; Xavier Bertrand doit se déclarer en
+  janvier ; projet chiffré de Polony et projet détaillé de Lisnard annoncés pour
+  janvier. Rien changé aux statuts.
+- Non repris : facture d'électricité de Retailleau (« deux à trois mensualités »
+  de moins) : vue seulement dans un résumé de recherche.
+
+Réalisme (C) : aucune nouvelle analyse indépendante lisible. Institut Montaigne
+toujours annoncé pour le 1er trimestre 2027. Un article du JDD cite un économiste
+de Rexecode sur plusieurs programmes (site qui refuse la lecture). Repère
+inchangé.
+
+Quiz (D bis et D ter) : 1 position nouvelle, 534 → 535 sur 960, extraits
+retrouvés mot pour mot dans la page.
+- Smic à 1 600 € (5) : Attal absent → −1 (« Il ne veut pas augmenter
+  mécaniquement le SMIC mais veut rapprocher le net du brut », CNEWS, 24
+  décembre ; la page « droit au brut » de son site critique aussi un Smic à
+  1 700 €). −1 et non −2 : il a salué la hausse de décembre. C'est le refus qui
+  manquait le 26 décembre. 39 → 40.
+- Preuve ajoutée à une position inchangée : Mélenchon, pénibilité (21), laissé à 1
+  (départ dès 55 ou 57 ans selon les secteurs, CNEWS, 2 octobre ; rien
+  d'équivalent trouvé dans `prog/melenchon.json`).
+- D bis : `prog/` inchangé ; questions sans position des 4 programmes complets
+  repassées par mots-clés, sans correction.
+- Non retenus : Attal, 35 heures (6) (semaine de quatre jours à nombre d'heures
+  constant) ; Retailleau, pénibilité (21), laissé à 1 (renvoyée aux branches).
+- Lus sans résultat : vœux des candidats, sites de Riner, Polony, Le Pen, Arthaud
+  et Lutte ouvrière, Dupont-Aignan (Sud Radio, 21 décembre), Votons (Lalanne,
+  Polony, Zemmour, Riner). Recherches sur Hollande, Lalanne, Riner et Arthaud :
+  aucune déclaration nouvelle. Swipe Your President : pistes seulement, pages
+  pas modifiées depuis le 28 décembre.
+- Pistes toujours sans page d'origine lisible : Zemmour, chômage (12) ; Arthaud,
+  usage des armes (31) ; Villepin, pensions (19) ; Polony, OTAN (36) et
+  pénibilité (21).
+- Riner 7, Lalanne 8, Hollande 16, Polony 19 : inchangés.
+- Pas de nouvelle question, même raison que les jours précédents
+  (`claude/cool-tesla-f002ov` occupe les indices à partir de 60).
+
+Sources et chiffres (E) :
+- Pensions (19) : +1,8 % au 1er janvier 2027 pour toutes les pensions de base
+  (Yahoo, 20 décembre).
+- Smic et assurance chômage : inchangés au 1er janvier, d'après des résumés de
+  recherche. Heures supplémentaires (7) : toujours aucune confirmation du
+  plafond de 10 000 €.
+- Autres chiffres non revérifiés (insee.fr, senat.fr, justice.gouv.fr,
+  unedic.org, legifrance.gouv.fr, conseil-constitutionnel.fr bloqués).
+
+Effet sur le classement (mêmes parties avant et après, 8 000 par longueur,
+3 000 en 60, réponses au hasard) : le n°1 change dans 0,4 / 0,6 / 0,5 / 1,9 %
+des parties en 10 / 20 / 30 / 60 questions ; plus gros écart, Attal 9,3 → 9,1 %
+en 60. Joueurs calqués sur un candidat (≥ 17 positions, 30 % décalées, 30
+questions) : bon n°1 97,2 % (97,1 % avant ; 99 à 100 % pour 12 candidats, Polony
+70 %).
+
+Contrôles : script vérifié (node --check) ; Chromium : aucune erreur JS sur les
+5 vues, à 320, 393 et 1280 px, clair et sombre, sans débordement ; 390 parties
+jouées à l'écran sans anomalie ; clés de `PREUVES`, `PSRC`, `SRC` et `EXPL3`
+cohérentes. CNAME inchangé.
+
+Branches non fusionnées signalées : `claude/vibrant-mayer-bj1jdf` (vidéos
+promo), `claude/dazzling-bell-gp6ssl` (« Je passe » supprimé ; garder « 5 mars »
+en la fusionnant), `claude/cool-tesla-f002ov` (partie de 100 questions) et
+`claude/funny-bell-nn5buf` (analyse seulement).
